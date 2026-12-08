@@ -222,3 +222,9 @@ const ontologyButtons = ontologyTerms.map((term) => {
 });
 ontologyNav.append(...ontologyButtons);
 ontologyButtons[0].click();
+
+window.addEventListener("load", () => {
+  if (location.hash.startsWith("#meldung-")) {
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+  }
+}, { once: true });

@@ -182,9 +182,10 @@ dialog::backdrop { background: #09271dc9; }
   #primary-nav.open { display: grid; gap: 0; }
   #primary-nav a { padding-block: 10px; }
   .header-action { display: none; }
-  .hero { grid-template-columns: 1fr; gap: 24px; padding-block: 31px 18px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 31px 18px; }
   .hero h1 { font-size: clamp(2.85rem, 14.2vw, 5.5rem); }
-  .hero-image { min-height: 220px; aspect-ratio: 1.6; }
+  .hero-image { min-height: 220px; width: 100%; aspect-ratio: 1.6; }
+  .hero-image figcaption { max-width: calc(100% - 36px); }
   .glance { grid-template-columns: 1fr; }
   .glance > div { padding: 11px 15px; gap: 11px; }
   .glance > div + div { border-inline-start: 0; border-top: 1px solid var(--line); }
