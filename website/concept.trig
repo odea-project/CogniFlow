@@ -1,0 +1,289 @@
+@prefix web: <urn:cf:website:> .
+@prefix cf: <https://cogniflow.odea-project.org/cf#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+web:WebsiteConceptDomain {
+  web:WebsiteConceptDomain a cf:ConceptDomain ;
+    cf:definesConcept web:WebsiteSpecification ;
+    cf:definesAttribute web:WebsiteResource, web:Page, web:Section, web:Entry, web:Text, web:Link, web:Key, web:Kind, web:Order, web:NavigationOrder, web:Route, web:Locale, web:BaseUrl, web:Target, web:StartDate, web:EndDate, web:Status, web:PackageName ;
+    cf:definesRelation web:hasWebsiteResource, web:hasPage, web:hasSection, web:hasEntry, web:hasText, web:hasLink, web:hasKey, web:hasKind, web:hasOrder, web:hasNavigationOrder, web:hasRoute, web:hasLocale, web:hasBaseUrl, web:hasTarget, web:hasStartDate, web:hasEndDate, web:hasStatus, web:hasPackageName ;
+    cf:definesShape web:WebsiteConceptShape, web:WebsiteInstanceShape, web:PageShape, web:SectionShape, web:EntryShape, web:TextShape, web:LinkShape, web:KeyShape, web:KindShape, web:OrderShape, web:NavigationOrderShape, web:RouteShape, web:LocaleShape, web:BaseUrlShape, web:TargetShape, web:StartDateShape, web:EndDateShape, web:StatusShape, web:PackageNameShape ;
+    skos:prefLabel "website concept domain";
+    skos:definition "Vocabulary and validation shapes for language-aware website specifications.";
+    skos:scopeNote "Use this domain to describe the content and structure of websites independently of rendering and hosting.";
+    skos:example "A public project portal can have German and English variants of one homepage." .
+
+  web:WebsiteSpecification a owl:Class, cf:Concept ;
+    rdfs:subClassOf web:WebsiteResource ;
+    skos:prefLabel "website specification";
+    skos:definition "A semantic definition of a website and its content.";
+    skos:scopeNote "Keep publication settings and rendering implementation outside the specification.";
+    skos:example "The CogniFlow portal specifies one multilingual homepage and its editorial sections." .
+
+  web:WebsiteResource a owl:Class, cf:Attribute ;
+    skos:prefLabel "website resource" ;
+    skos:definition "Abstract common class for structured website resources." ;
+    skos:scopeNote "Use this class as the domain of relations shared by multiple website resource types." ;
+    skos:example "A page and a section can both carry a keyed text resource." .
+
+  web:Page a owl:Class, cf:Attribute ;
+    rdfs:subClassOf web:WebsiteResource ;
+    skos:prefLabel "page";
+    skos:definition "A page of a website with addressable language variants.";
+    skos:scopeNote "Use the page attribute through web:hasPage.";
+    skos:example "A website specification can refer to a typed web:Page attribute." .
+
+  web:Section a owl:Class, cf:Attribute ;
+    rdfs:subClassOf web:WebsiteResource ;
+    skos:prefLabel "section";
+    skos:definition "An ordered content unit with a stable anchor and a presentation kind.";
+    skos:scopeNote "Use the section attribute through web:hasSection.";
+    skos:example "A website specification can refer to a typed web:Section attribute." .
+
+  web:Entry a owl:Class, cf:Attribute ;
+    rdfs:subClassOf web:WebsiteResource ;
+    skos:prefLabel "entry";
+    skos:definition "A structured item such as an event, milestone, release or module.";
+    skos:scopeNote "Use the entry attribute through web:hasEntry.";
+    skos:example "A website specification can refer to a typed web:Entry attribute." .
+
+  web:Text a owl:Class, cf:Attribute ;
+    rdfs:subClassOf web:WebsiteResource ;
+    skos:prefLabel "text";
+    skos:definition "A keyed text field carrying language-tagged RDF literals.";
+    skos:scopeNote "Use the text attribute through web:hasText.";
+    skos:example "A website specification can refer to a typed web:Text attribute." .
+
+  web:Link a owl:Class, cf:Attribute ;
+    rdfs:subClassOf web:WebsiteResource ;
+    skos:prefLabel "link";
+    skos:definition "A keyed destination for a navigational or source link.";
+    skos:scopeNote "Use the link attribute through web:hasLink.";
+    skos:example "A website specification can refer to a typed web:Link attribute." .
+
+  web:Key a owl:Class, cf:Attribute ;
+    skos:prefLabel "key";
+    skos:definition "A stable machine identifier used for bindings and fragment identifiers.";
+    skos:scopeNote "Use the key attribute through web:hasKey.";
+    skos:example "A website specification can refer to a typed web:Key attribute." .
+
+  web:Kind a owl:Class, cf:Attribute ;
+    skos:prefLabel "kind";
+    skos:definition "A renderer contract identifying a section layout or entry type.";
+    skos:scopeNote "Use the kind attribute through web:hasKind.";
+    skos:example "A website specification can refer to a typed web:Kind attribute." .
+
+  web:Order a owl:Class, cf:Attribute ;
+    skos:prefLabel "order";
+    skos:definition "A non-negative ordinal among sibling resources.";
+    skos:scopeNote "Use the order attribute through web:hasOrder.";
+    skos:example "A website specification can refer to a typed web:Order attribute." .
+
+  web:NavigationOrder a owl:Class, cf:Attribute ;
+    skos:prefLabel "navigation order";
+    skos:definition "A non-negative ordinal for a section shown in primary navigation.";
+    skos:scopeNote "Use the navigation order attribute through web:hasNavigationOrder.";
+    skos:example "A website specification can refer to a typed web:NavigationOrder attribute." .
+
+  web:Route a owl:Class, cf:Attribute ;
+    rdfs:subClassOf web:WebsiteResource ;
+    skos:prefLabel "route";
+    skos:definition "A language-specific relative directory for a page.";
+    skos:scopeNote "Use the route attribute through web:hasRoute.";
+    skos:example "A website specification can refer to a typed web:Route attribute." .
+
+  web:Locale a owl:Class, cf:Attribute ;
+    skos:prefLabel "locale";
+    skos:definition "A BCP 47 language tag supported by a website.";
+    skos:scopeNote "Use the locale attribute through web:hasLocale.";
+    skos:example "A website specification can refer to a typed web:Locale attribute." .
+
+  web:BaseUrl a owl:Class, cf:Attribute ;
+    skos:prefLabel "base url";
+    skos:definition "The absolute canonical base URL of the published website.";
+    skos:scopeNote "Use the base url attribute through web:hasBaseUrl.";
+    skos:example "A website specification can refer to a typed web:BaseUrl attribute." .
+
+  web:Target a owl:Class, cf:Attribute ;
+    skos:prefLabel "target";
+    skos:definition "A destination URI or fragment.";
+    skos:scopeNote "Use the target attribute through web:hasTarget.";
+    skos:example "A website specification can refer to a typed web:Target attribute." .
+
+  web:StartDate a owl:Class, cf:Attribute ;
+    skos:prefLabel "start date";
+    skos:definition "A calendar date identifying publication or the start of an event.";
+    skos:scopeNote "Use the start date attribute through web:hasStartDate.";
+    skos:example "A website specification can refer to a typed web:StartDate attribute." .
+
+  web:EndDate a owl:Class, cf:Attribute ;
+    skos:prefLabel "end date";
+    skos:definition "The inclusive last calendar date of a multi-day event.";
+    skos:scopeNote "Use the end date attribute through web:hasEndDate.";
+    skos:example "A website specification can refer to a typed web:EndDate attribute." .
+
+  web:Status a owl:Class, cf:Attribute ;
+    skos:prefLabel "status";
+    skos:definition "A machine-readable editorial state such as published or planned.";
+    skos:scopeNote "Use the status attribute through web:hasStatus.";
+    skos:example "A website specification can refer to a typed web:Status attribute." .
+
+  web:PackageName a owl:Class, cf:Attribute ;
+    skos:prefLabel "package name";
+    skos:definition "The distribution name associated with a module or release.";
+    skos:scopeNote "Use the package name attribute through web:hasPackageName.";
+    skos:example "A website specification can refer to a typed web:PackageName attribute." .
+
+  web:hasWebsiteResource a rdf:Property, cf:Relation ;
+    rdfs:domain web:WebsiteResource ;
+    rdfs:range web:WebsiteResource ;
+    skos:prefLabel "has website resource" ;
+    skos:definition "Superproperty for containment of website resources." ;
+    skos:scopeNote "Use specialised relations for authoring and this superproperty with RDFS entailment to traverse the website structure uniformly." ;
+    skos:example "A website has a page via hasPage, which entails hasWebsiteResource." .
+
+  web:hasPage a rdf:Property, cf:Relation ;
+    rdfs:subPropertyOf web:hasWebsiteResource ;
+    rdfs:domain web:WebsiteSpecification ;
+    rdfs:range web:Page ;
+    skos:prefLabel "has page";
+    skos:definition "Links a WebsiteSpecification resource to a typed page attribute.";
+    skos:scopeNote "Use this relation only with a web:Page value.";
+    skos:example "A WebsiteSpecification resource can attach a Page via web:hasPage." .
+
+  web:hasSection a rdf:Property, cf:Relation ;
+    rdfs:subPropertyOf web:hasWebsiteResource ;
+    rdfs:domain web:Page ;
+    rdfs:range web:Section ;
+    skos:prefLabel "has section";
+    skos:definition "Links a Page resource to a typed section attribute.";
+    skos:scopeNote "Use this relation only with a web:Section value.";
+    skos:example "A Page resource can attach a Section via web:hasSection." .
+
+  web:hasEntry a rdf:Property, cf:Relation ;
+    rdfs:subPropertyOf web:hasWebsiteResource ;
+    rdfs:domain web:Section ;
+    rdfs:range web:Entry ;
+    skos:prefLabel "has entry";
+    skos:definition "Links a Section resource to a typed entry attribute.";
+    skos:scopeNote "Use this relation only with a web:Entry value.";
+    skos:example "A Section resource can attach a Entry via web:hasEntry." .
+
+  web:hasText a rdf:Property, cf:Relation ;
+    rdfs:subPropertyOf web:hasWebsiteResource ;
+    rdfs:domain web:WebsiteResource ;
+    rdfs:range web:Text ;
+    skos:prefLabel "has text";
+    skos:definition "Links a WebsiteSpecification/Page/Section/Entry resource to a typed text attribute.";
+    skos:scopeNote "Use this relation only with a web:Text value.";
+    skos:example "A WebsiteSpecification resource can attach a Text via web:hasText." .
+
+  web:hasLink a rdf:Property, cf:Relation ;
+    rdfs:subPropertyOf web:hasWebsiteResource ;
+    rdfs:domain web:WebsiteResource ;
+    rdfs:range web:Link ;
+    skos:prefLabel "has link";
+    skos:definition "Links a WebsiteSpecification/Page/Section/Entry resource to a typed link attribute.";
+    skos:scopeNote "Use this relation only with a web:Link value.";
+    skos:example "A WebsiteSpecification resource can attach a Link via web:hasLink." .
+
+  web:hasKey a rdf:Property, cf:Relation ;
+    rdfs:domain web:WebsiteResource ;
+    rdfs:range web:Key ;
+    skos:prefLabel "has key";
+    skos:definition "Links a Page/Section/Entry/Text/Link resource to a typed key attribute.";
+    skos:scopeNote "Use this relation only with a web:Key value.";
+    skos:example "A Page resource can attach a Key via web:hasKey." .
+
+  web:hasKind a rdf:Property, cf:Relation ;
+    rdfs:domain web:WebsiteResource ;
+    rdfs:range web:Kind ;
+    skos:prefLabel "has kind";
+    skos:definition "Links a Section/Entry resource to a typed kind attribute.";
+    skos:scopeNote "Use this relation only with a web:Kind value.";
+    skos:example "A Section resource can attach a Kind via web:hasKind." .
+
+  web:hasOrder a rdf:Property, cf:Relation ;
+    rdfs:domain web:WebsiteResource ;
+    rdfs:range web:Order ;
+    skos:prefLabel "has order";
+    skos:definition "Links a Section/Entry resource to a typed order attribute.";
+    skos:scopeNote "Use this relation only with a web:Order value.";
+    skos:example "A Section resource can attach a Order via web:hasOrder." .
+
+  web:hasNavigationOrder a rdf:Property, cf:Relation ;
+    rdfs:domain web:Section ;
+    rdfs:range web:NavigationOrder ;
+    skos:prefLabel "has navigation order";
+    skos:definition "Links a Section resource to a typed navigation order attribute.";
+    skos:scopeNote "Use this relation only with a web:NavigationOrder value.";
+    skos:example "A Section resource can attach a NavigationOrder via web:hasNavigationOrder." .
+
+  web:hasRoute a rdf:Property, cf:Relation ;
+    rdfs:subPropertyOf web:hasWebsiteResource ;
+    rdfs:domain web:Page ;
+    rdfs:range web:Route ;
+    skos:prefLabel "has route";
+    skos:definition "Links a Page resource to a typed route attribute.";
+    skos:scopeNote "Use this relation only with a web:Route value.";
+    skos:example "A Page resource can attach a Route via web:hasRoute." .
+
+  web:hasLocale a rdf:Property, cf:Relation ;
+    rdfs:domain web:WebsiteResource ;
+    rdfs:range web:Locale ;
+    skos:prefLabel "has locale";
+    skos:definition "Links a WebsiteSpecification/Route resource to a typed locale attribute.";
+    skos:scopeNote "Use this relation only with a web:Locale value.";
+    skos:example "A WebsiteSpecification resource can attach a Locale via web:hasLocale." .
+
+  web:hasBaseUrl a rdf:Property, cf:Relation ;
+    rdfs:domain web:WebsiteSpecification ;
+    rdfs:range web:BaseUrl ;
+    skos:prefLabel "has base url";
+    skos:definition "Links a WebsiteSpecification resource to a typed base url attribute.";
+    skos:scopeNote "Use this relation only with a web:BaseUrl value.";
+    skos:example "A WebsiteSpecification resource can attach a BaseUrl via web:hasBaseUrl." .
+
+  web:hasTarget a rdf:Property, cf:Relation ;
+    rdfs:domain web:WebsiteResource ;
+    rdfs:range web:Target ;
+    skos:prefLabel "has target";
+    skos:definition "Links a Link/Entry resource to a typed target attribute.";
+    skos:scopeNote "Use this relation only with a web:Target value.";
+    skos:example "A Link resource can attach a Target via web:hasTarget." .
+
+  web:hasStartDate a rdf:Property, cf:Relation ;
+    rdfs:domain web:Entry ;
+    rdfs:range web:StartDate ;
+    skos:prefLabel "has start date";
+    skos:definition "Links a Entry resource to a typed start date attribute.";
+    skos:scopeNote "Use this relation only with a web:StartDate value.";
+    skos:example "A Entry resource can attach a StartDate via web:hasStartDate." .
+
+  web:hasEndDate a rdf:Property, cf:Relation ;
+    rdfs:domain web:Entry ;
+    rdfs:range web:EndDate ;
+    skos:prefLabel "has end date";
+    skos:definition "Links a Entry resource to a typed end date attribute.";
+    skos:scopeNote "Use this relation only with a web:EndDate value.";
+    skos:example "A Entry resource can attach a EndDate via web:hasEndDate." .
+
+  web:hasStatus a rdf:Property, cf:Relation ;
+    rdfs:domain web:Entry ;
+    rdfs:range web:Status ;
+    skos:prefLabel "has status";
+    skos:definition "Links a Entry resource to a typed status attribute.";
+    skos:scopeNote "Use this relation only with a web:Status value.";
+    skos:example "A Entry resource can attach a Status via web:hasStatus." .
+
+  web:hasPackageName a rdf:Property, cf:Relation ;
+    rdfs:domain web:Entry ;
+    rdfs:range web:PackageName ;
+    skos:prefLabel "has package name";
+    skos:definition "Links a Entry resource to a typed package name attribute.";
+    skos:scopeNote "Use this relation only with a web:PackageName value.";
+    skos:example "A Entry resource can attach a PackageName via web:hasPackageName." .
+}

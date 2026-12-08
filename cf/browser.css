@@ -25,3 +25,7 @@
 .browser-card th { color: var(--forest); width: 25%; }
 .browser-card td { padding-left: 12px; }
 @media (max-width: 560px) { .browser-filters { grid-template-columns: 1fr; } .ontology-shell { padding-block: 32px 52px; } }
+.ontology-nav a { font-size: .92rem; font-weight: 650; text-underline-offset: 3px; }
+@media (max-width: 470px) {
+  .ontology-nav { display: none; }
+}

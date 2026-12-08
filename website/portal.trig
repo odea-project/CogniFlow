@@ -1,0 +1,534 @@
+@prefix web: <urn:cf:website:> .
+@prefix site: <urn:cf:website:cogniflow:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+site:portal {
+  site:portal a web:WebsiteSpecification ;
+    web:hasBaseUrl [ a web:BaseUrl ; rdf:value <https://cogniflow.odea-project.org/> ] ;
+    web:hasLocale [ a web:Locale ; rdf:value "de" ] ;
+    web:hasLocale [ a web:Locale ; rdf:value "en" ] ;
+    web:hasPage site:home ;
+    web:hasLink [ a web:Link ; web:hasKey [ a web:Key ; rdf:value "timeline" ] ; web:hasTarget [ a web:Target ; rdf:value <https://odea-project.github.io/cogniflow-timeline/> ] ] ;
+    web:hasLink [ a web:Link ; web:hasKey [ a web:Key ; rdf:value "project_data" ] ; web:hasTarget [ a web:Target ; rdf:value <https://odea-project.org/projects/cogniflow.trig> ] ] ;
+    web:hasLink [ a web:Link ; web:hasKey [ a web:Key ; rdf:value "iuta" ] ; web:hasTarget [ a web:Target ; rdf:value <https://www.iuta.de/> ] ] ;
+    web:hasLink [ a web:Link ; web:hasKey [ a web:Key ; rdf:value "ude" ] ; web:hasTarget [ a web:Target ; rdf:value <https://www.uni-due.de/> ] ] ;
+    web:hasLink [ a web:Link ; web:hasKey [ a web:Key ; rdf:value "talks" ] ; web:hasTarget [ a web:Target ; rdf:value <https://talks.odea-project.org/> ] ] ;
+    web:hasLink [ a web:Link ; web:hasKey [ a web:Key ; rdf:value "github" ] ; web:hasTarget [ a web:Target ; rdf:value <https://github.com/odea-project/CogniFlow> ] ] ;
+    web:hasLink [ a web:Link ; web:hasKey [ a web:Key ; rdf:value "odea" ] ; web:hasTarget [ a web:Target ; rdf:value <https://odea-project.org/> ] ] ;
+    web:hasLink [ a web:Link ; web:hasKey [ a web:Key ; rdf:value "module_pypi" ] ; web:hasTarget [ a web:Target ; rdf:value <https://pypi.org/search/?q=cogniflow> ] ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "meta" ] ; rdf:value "CogniFlow ist ein Forschungsprojekt und eine offene Softwareplattform für nachvollziehbare Datenworkflows in der Umweltanalytik."@de, "CogniFlow is a research project and an open software platform for traceable data workflows in environmental analytics."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "site_title" ] ; rdf:value "CogniFlow – Forschungsprojekt für Wasseranalytik"@de, "CogniFlow – Research project for water analytics"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "home_label" ] ; rdf:value "CogniFlow Startseite"@de, "CogniFlow homepage"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "footer_project" ] ; rdf:value "Projekt & Förderung"@de, "Project & funding"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "catalog_title" ] ; rdf:value "CogniFlow-Module"@de, "CogniFlow modules"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "primary_nav" ] ; rdf:value "Hauptnavigation"@de, "Main navigation"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "footer_nav" ] ; rdf:value "Fußnavigation"@de, "Footer navigation"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "skip" ] ; rdf:value "Zum Inhalt"@de, "Skip to content"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "footer_ontology" ] ; rdf:value "Ontologie"@de, "Ontology"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "close" ] ; rdf:value "Schließen"@de, "Close"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "menu" ] ; rdf:value "Menü"@de, "Menu"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "language_nav" ] ; rdf:value "Sprache"@de, "Language"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "spec_link" ] ; rdf:value "Website-Spezifikation (RDF)"@de, "Website specification (RDF)"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "planned" ] ; rdf:value "Geplant"@de, "Planned"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "done" ] ; rdf:value "Erreicht"@de, "Reached"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "no_upcoming" ] ; rdf:value "Noch keine Termine veröffentlicht"@de, "No upcoming events announced"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "upcoming_detail" ] ; rdf:value "Sobald Termine bestätigt sind, erscheinen hier Workshops, Projektdemos und Vorträge."@de, "Workshops, project demos and talks will appear here when dates are confirmed."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "subscribe" ] ; rdf:value "RSS-Feed abonnieren"@de, "Subscribe to the RSS feed"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "no_past" ] ; rdf:value "Das Veranstaltungsarchiv ist leer."@de, "There are no past events in the archive."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "copied" ] ; rdf:value "Kopiert"@de, "Copied"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "copy_ok" ] ; rdf:value "Installationsbefehl kopiert."@de, "Installation command copied."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "copy_select" ] ; rdf:value "Der Befehl ist ausgewählt und kann manuell kopiert werden."@de, "The command is selected and can be copied manually."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "tutorials_ready" ] ; rdf:value "Tutorials öffnen"@de, "Open tutorials"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "tutorials_available" ] ; rdf:value "Anleitungen und praktische Beispiele für CogniFlow."@de, "Guides and practical examples for CogniFlow."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "ontology_entry" ] ; rdf:value "Ontologie-Eintrag ansehen"@de, "View ontology entry"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "feed_description" ] ; rdf:value "Nachrichten und Veröffentlichungen aus dem CogniFlow-Förderprojekt."@de, "News and publications from the CogniFlow research project."@en ] ;
+    skos:prefLabel "CogniFlow project portal";
+    skos:definition "The bilingual public information site of the CogniFlow research project.";
+    skos:scopeNote "Maintain editorial copy and entries in Stonecastle and render the public site from this specification.";
+    skos:example "The same homepage is available in German and in English." .
+
+  site:home a web:Page ;
+    web:hasKey [ a web:Key ; rdf:value "home" ] ;
+    web:hasRoute [ a web:Route ; web:hasLocale [ a web:Locale ; rdf:value "de" ] ; rdf:value "" ] ;
+    web:hasRoute [ a web:Route ; web:hasLocale [ a web:Locale ; rdf:value "en" ] ; rdf:value "en/" ] ;
+    web:hasSection site:section-hero, site:section-glance, site:section-news, site:section-project, site:section-roadmap, site:section-events, site:section-module, site:section-resources ;
+    skos:prefLabel "Project homepage";
+    skos:definition "The public homepage of the CogniFlow research project.";
+    skos:scopeNote "Use the stable section identifiers for navigation in both languages.";
+    skos:example "Visitors browse the roadmap at /#roadmap or /en/#roadmap." .
+
+  site:section-hero a web:Section ;
+    web:hasKey [ a web:Key ; rdf:value "hero" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "hero" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 1 ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "research_period" ] ; rdf:value "Forschungsprojekt · 2025–2028"@de, "Research project · 2025–2028"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "hero_line_1" ] ; rdf:value "Wasserdaten"@de, "Water data"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "hero_line_2" ] ; rdf:value "im"@de, "in"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "hero_emphasis" ] ; rdf:value "Fluss."@de, "motion."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "hero_lede" ] ; rdf:value "CogniFlow entwickelt offene Software, um Abwasserqualität mit maschinellem Lernen zu überwachen und Analysen nachvollziehbar zu machen."@de, "CogniFlow develops open software to monitor wastewater quality with machine learning and make analyses traceable."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "hero_project" ] ; rdf:value "Projekt kennenlernen"@de, "Explore the project"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "hero_roadmap" ] ; rdf:value "Roadmap ansehen"@de, "View the roadmap"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "hero_alt" ] ; rdf:value "Illustration eines Flussbogens aus der Luft mit eingezeichneten Datenpunkten und Konturlinien"@de, "Aerial illustration of a river bend with data points and contour lines"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "hero_caption" ] ; rdf:value "Wasseranalytik & Datenworkflows"@de, "Water analytics & data workflows"@en ] ;
+    skos:prefLabel "Hero";
+    skos:definition "The portal's hero section.";
+    skos:scopeNote "Render the section at its specified position on the page.";
+    skos:example "See the hero presentation on the public homepage." .
+
+  site:section-glance a web:Section ;
+    web:hasKey [ a web:Key ; rdf:value "glance" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "glance" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 2 ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "project_at_glance" ] ; rdf:value "Projekt auf einen Blick"@de, "Project at a glance"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "duration" ] ; rdf:value "Laufzeit"@de, "Duration"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "short_duration" ] ; rdf:value "Okt. 2025 – Sept. 2028"@de, "Oct 2025 – Sep 2028"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "partners" ] ; rdf:value "Projektpartner"@de, "Project partners"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "short_partners" ] ; rdf:value "IUTA & Universität Duisburg-Essen"@de, "IUTA & University of Duisburg-Essen"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "funding" ] ; rdf:value "Förderung"@de, "Funding"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "short_funder" ] ; rdf:value "Umweltministerium NRW"@de, "North Rhine-Westphalia Ministry of the Environment"@en ] ;
+    skos:prefLabel "Glance";
+    skos:definition "The portal's glance section.";
+    skos:scopeNote "Render the section at its specified position on the page.";
+    skos:example "See the glance presentation on the public homepage." .
+
+  site:section-news a web:Section ;
+    web:hasKey [ a web:Key ; rdf:value "news" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "news" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 3 ] ;
+    web:hasNavigationOrder [ a web:NavigationOrder ; rdf:value 3 ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "nav" ] ; rdf:value "News"@de, "News"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "news_kicker" ] ; rdf:value "Aktuelles"@de, "News"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "news_title" ] ; rdf:value "Neues aus dem Projekt"@de, "Project updates"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "rss" ] ; rdf:value "RSS-Feed"@de, "RSS feed"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "release_kicker" ] ; rdf:value "Auf PyPI verfügbar"@de, "Available on PyPI"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "release_title" ] ; rdf:value "Aktuelle Softwareversion"@de, "Current software release"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "release_description" ] ; rdf:value "Der öffentliche Launcher installiert CogniFlow und verwaltet lokale Instanzen."@de, "The public launcher installs CogniFlow and manages local instances."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "copy" ] ; rdf:value "Installationsbefehl kopieren"@de, "Copy installation command"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "release_details" ] ; rdf:value "Versionsdetails auf PyPI"@de, "Release details on PyPI"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "news_label" ] ; rdf:value "Meldungen"@de, "Updates"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "continue_reading" ] ; rdf:value "Weiterlesen in der"@de, "Read more in the"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "public_timeline" ] ; rdf:value "öffentlichen Entwicklungschronik"@de, "public development timeline"@en ] ;
+    web:hasEntry site:release, site:launcher-0-1-28, site:mwas-2026, site:entwicklungsbericht-w34 ;
+    skos:prefLabel "News";
+    skos:definition "The portal's news section.";
+    skos:scopeNote "Render the section at its specified position on the page.";
+    skos:example "See the news presentation on the public homepage." .
+
+  site:section-project a web:Section ;
+    web:hasKey [ a web:Key ; rdf:value "projekt" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "project" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 4 ] ;
+    web:hasNavigationOrder [ a web:NavigationOrder ; rdf:value 1 ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "nav" ] ; rdf:value "Projekt"@de, "Project"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "project_kicker" ] ; rdf:value "Das Förderprojekt"@de, "The research project"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "project_title_1" ] ; rdf:value "Vom Messsignal"@de, "From measurement"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "project_title_2" ] ; rdf:value "zur Auswertung."@de, "to analysis."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "project_body_1" ] ; rdf:value "CogniFlow entsteht im Forschungsprojekt zur datengestützten Überwachung der Abwasserqualität. Die Plattform verbindet einzelne Analyseschritte zu wiederverwendbaren Workflows. So lassen sich etwa Messdaten einlesen, Signale verarbeiten und Ergebnisse strukturiert ablegen."@de, "CogniFlow is being developed in a research project on data-driven monitoring of wastewater quality. The platform connects individual analysis steps into reusable workflows that can read measurements, process signals and store results in a structured format."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "project_body_2" ] ; rdf:value "Die Workflows werden semantisch beschrieben. Das hält fest, welche Schritte zusammengehören und welche Daten zwischen ihnen fließen."@de, "Semantic descriptions record how the steps fit together and which data passes between them."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "official_data" ] ; rdf:value "Offizielle Projektdaten (TriG)"@de, "Official project data (TriG)"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "iuta_label" ] ; rdf:value "Institut für Umwelt & Energie, Technik & Analytik e. V. (IUTA)"@de, "Institute of Environment & Energy, Technology & Analytics (IUTA)"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "ude_label" ] ; rdf:value "Universität Duisburg-Essen (UDE)"@de, "University of Duisburg-Essen (UDE)"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "associated" ] ; rdf:value "Assoziierte Partner"@de, "Associated partners"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "associated_names" ] ; rdf:value "Emschergenossenschaft, Ruhrverband und Linksniederrheinische Entwässerungs-Genossenschaft (LINEG)"@de, "Emschergenossenschaft, Ruhrverband and Linksniederrheinische Entwässerungs-Genossenschaft (LINEG)"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "funder" ] ; rdf:value "Fördergeber"@de, "Funder"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "funder_name" ] ; rdf:value "Ministerium für Umwelt, Naturschutz und Verkehr des Landes Nordrhein-Westfalen (MUNV NRW)"@de, "Ministry of the Environment, Nature Conservation and Transport of North Rhine-Westphalia (MUNV NRW)"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "project_duration" ] ; rdf:value "Projektlaufzeit"@de, "Project duration"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "long_duration" ] ; rdf:value "1. Oktober 2025 bis 30. September 2028"@de, "1 October 2025 to 30 September 2028"@en ] ;
+    skos:prefLabel "Project";
+    skos:definition "The portal's project section.";
+    skos:scopeNote "Render the section at its specified position on the page.";
+    skos:example "See the project presentation on the public homepage." .
+
+  site:section-roadmap a web:Section ;
+    web:hasKey [ a web:Key ; rdf:value "roadmap" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "roadmap" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 5 ] ;
+    web:hasNavigationOrder [ a web:NavigationOrder ; rdf:value 2 ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "nav" ] ; rdf:value "Roadmap"@de, "Roadmap"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "roadmap_kicker" ] ; rdf:value "Projektverlauf"@de, "Project progress"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "roadmap_title" ] ; rdf:value "Roadmap & Meilensteine"@de, "Roadmap & milestones"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "timeline" ] ; rdf:value "Entwicklungschronik"@de, "Development timeline"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "milestone_select" ] ; rdf:value "Meilenstein auswählen"@de, "Select a milestone"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "milestones_noscript" ] ; rdf:value "Die Meilensteine sind in der öffentlichen Entwicklungschronik dokumentiert."@de, "The public development timeline documents the milestones."@en ] ;
+    web:hasEntry site:kickoff, site:prototype, site:public-release, site:funding-end ;
+    skos:prefLabel "Roadmap";
+    skos:definition "The portal's roadmap section.";
+    skos:scopeNote "Render the section at its specified position on the page.";
+    skos:example "See the roadmap presentation on the public homepage." .
+
+  site:section-events a web:Section ;
+    web:hasKey [ a web:Key ; rdf:value "termine" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "events" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 6 ] ;
+    web:hasNavigationOrder [ a web:NavigationOrder ; rdf:value 4 ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "nav" ] ; rdf:value "Termine"@de, "Events"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "events_kicker" ] ; rdf:value "Veranstaltungen"@de, "Events"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "events_title" ] ; rdf:value "Termine & Tagungen"@de, "Events & conferences"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "events_filter" ] ; rdf:value "Termine filtern"@de, "Filter events"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "upcoming" ] ; rdf:value "Bevorstehend"@de, "Upcoming"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "archive" ] ; rdf:value "Rückblick"@de, "Past events"@en ] ;
+    web:hasEntry site:mwas-2026-event, site:wasser-2026, site:cdt-2026 ;
+    skos:prefLabel "Events";
+    skos:definition "The portal's events section.";
+    skos:scopeNote "Render the section at its specified position on the page.";
+    skos:example "See the events presentation on the public homepage." .
+
+  site:section-module a web:Section ;
+    web:hasKey [ a web:Key ; rdf:value "modul" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "module" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 7 ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "module_intro" ] ; rdf:value "Jeden Monat rückt ein anderes CogniFlow-Modul in den Fokus."@de, "Get to know a different CogniFlow module each month."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "module_browse" ] ; rdf:value "Alle Module ansehen"@de, "Browse all modules"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "workflow_example" ] ; rdf:value "Im Workflow"@de, "In a workflow"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "module_details" ] ; rdf:value "Paketdetails auf PyPI"@de, "Package details on PyPI"@en ] ;
+    web:hasEntry site:cf-concept-service, site:cf-concept-installation, site:cf-package-registry, site:cf-service-client, site:cf-bootstrap-source-local, site:cf-runtime ;
+    skos:prefLabel "Module";
+    skos:definition "The portal's module section.";
+    skos:scopeNote "Render the section at its specified position on the page.";
+    skos:example "See the module presentation on the public homepage." .
+
+  site:section-resources a web:Section ;
+    web:hasKey [ a web:Key ; rdf:value "ressourcen" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "resources" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 8 ] ;
+    web:hasNavigationOrder [ a web:NavigationOrder ; rdf:value 5 ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "nav" ] ; rdf:value "Ressourcen"@de, "Resources"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "materials" ] ; rdf:value "Materialien"@de, "Resources"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "resources_title" ] ; rdf:value "Zum Weiterlesen & Ausprobieren"@de, "Read more & try it out"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "talks_title" ] ; rdf:value "Präsentationen"@de, "Presentations"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "talks_body" ] ; rdf:value "Folien und Vortragsmaterialien im ODEA-Talks-Portal."@de, "Slides and presentation materials on ODEA Talks."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "talks_link" ] ; rdf:value "Talks öffnen"@de, "Open ODEA Talks"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "tutorials_soon" ] ; rdf:value "Hier werden die CogniFlow-Anleitungen verlinkt, sobald das Tutorial-Portal verfügbar ist."@de, "CogniFlow tutorials will be linked here once the tutorial site is available."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "oss_body" ] ; rdf:value "Öffentliches Projekt-Repository mit Lizenz und Hinweisen zur Mitarbeit."@de, "Public project repository with the licence and contribution guidelines."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "github_link" ] ; rdf:value "GitHub öffnen"@de, "Open GitHub"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "ontology_title" ] ; rdf:value "CogniFlow-Ontologie"@de, "CogniFlow ontology"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "ontology_body" ] ; rdf:value "Die Ontologie definiert das Vokabular für Verarbeitungseinheiten, Dienste und Installationsprofile. Wähle einen Begriff, um seine Definition anzusehen."@de, "The ontology defines the vocabulary for processing units, services and installation profiles. Select a term to see its definition."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "ontology_browse" ] ; rdf:value "Ontologie-Browser öffnen"@de, "Browse the ontology"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "ontology_select" ] ; rdf:value "Begriff auswählen"@de, "Select a term"@en ] ;
+    web:hasEntry site:tutorial-site, site:processing-unit, site:service-operation, site:installation-profile ;
+    skos:prefLabel "Resources";
+    skos:definition "The portal's resources section.";
+    skos:scopeNote "Render the section at its specified position on the page.";
+    skos:example "See the resources presentation on the public homepage." .
+}
+
+
+@prefix web: <urn:cf:website:> .
+@prefix site: <urn:cf:website:cogniflow:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+site:editorial {
+  site:launcher-0-1-28 a web:Entry ;
+    web:hasKey [ a web:Key ; rdf:value "launcher-0-1-28" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "news" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 1 ] ;
+    web:hasStartDate [ a web:StartDate ; rdf:value "2026-11-23"^^xsd:date ] ;
+    web:hasTarget [ a web:Target ; rdf:value <https://pypi.org/project/cogniflow/0.1.28/> ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "type" ] ; rdf:value "Release"@de, "Release"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "title" ] ; rdf:value "CogniFlow 0.1.28 auf PyPI"@de, "CogniFlow 0.1.28 on PyPI"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "description" ] ; rdf:value "Die öffentliche Distribution des CogniFlow-Launchers ist als Python-Paket verfügbar."@de, "The public CogniFlow launcher is available as a Python package."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "link" ] ; rdf:value "Release ansehen"@de, "View release"@en ] ;
+    skos:prefLabel "CogniFlow 0.1.28 on PyPI";
+    skos:definition "Editorial news entry in the CogniFlow project portal.";
+    skos:scopeNote "Use the language-tagged copy on matching website routes.";
+    skos:example "Refer to site:launcher-0-1-28 from the corresponding section." .
+
+  site:mwas-2026 a web:Entry ;
+    web:hasKey [ a web:Key ; rdf:value "mwas-2026" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "news" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 2 ] ;
+    web:hasStartDate [ a web:StartDate ; rdf:value "2026-09-17"^^xsd:date ] ;
+    web:hasTarget [ a web:Target ; rdf:value <https://doi.org/10.5281/zenodo.19511534> ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "type" ] ; rdf:value "Transfer"@de, "Outreach"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "title" ] ; rdf:value "Posterpreis beim Mülheimer Wasseranalytischen Seminar"@de, "Poster prize at the Mülheim Water Analysis Seminar"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "description" ] ; rdf:value "Der vorgestellte qAlgorithms-Workflow zur automatisierten Signalerkennung in HPLC-HRMS-Daten erhielt den zweiten Posterpreis."@de, "The qAlgorithms workflow for automated feature detection in HPLC-HRMS data received second prize."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "link" ] ; rdf:value "Poster ansehen"@de, "View poster"@en ] ;
+    skos:prefLabel "Poster prize at the Mülheim Water Analysis Seminar";
+    skos:definition "Editorial news entry in the CogniFlow project portal.";
+    skos:scopeNote "Use the language-tagged copy on matching website routes.";
+    skos:example "Refer to site:mwas-2026 from the corresponding section." .
+
+  site:entwicklungsbericht-w34 a web:Entry ;
+    web:hasKey [ a web:Key ; rdf:value "entwicklungsbericht-w34" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "news" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 3 ] ;
+    web:hasStartDate [ a web:StartDate ; rdf:value "2026-08-23"^^xsd:date ] ;
+    web:hasTarget [ a web:Target ; rdf:value <https://odea-project.github.io/cogniflow-timeline/> ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "type" ] ; rdf:value "Entwicklung"@de, "Development"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "title" ] ; rdf:value "Installationen interaktiv verwalten"@de, "Manage installations interactively"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "description" ] ; rdf:value "Der öffentliche Wochenbericht dokumentiert die Einrichtung über eine Terminal-Oberfläche und die vollständige Deinstallation."@de, "The public weekly report documents terminal-based setup and complete removal of installations."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "link" ] ; rdf:value "Chronik öffnen"@de, "Open the timeline"@en ] ;
+    skos:prefLabel "Manage installations interactively";
+    skos:definition "Editorial news entry in the CogniFlow project portal.";
+    skos:scopeNote "Use the language-tagged copy on matching website routes.";
+    skos:example "Refer to site:entwicklungsbericht-w34 from the corresponding section." .
+
+  site:kickoff a web:Entry ;
+    web:hasKey [ a web:Key ; rdf:value "kickoff" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "milestones" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 1 ] ;
+    web:hasStartDate [ a web:StartDate ; rdf:value "2025-10-01"^^xsd:date ] ;
+    web:hasTarget [ a web:Target ; rdf:value <https://odea-project.org/projects/cogniflow.trig> ] ;
+    web:hasStatus [ a web:Status ; rdf:value "done" ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "period" ] ; rdf:value "Okt. 2025"@de, "Oct 2025"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "label" ] ; rdf:value "Projektstart"@de, "Project kickoff"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "title" ] ; rdf:value "Start des Förderprojekts"@de, "The research project begins"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "description" ] ; rdf:value "IUTA und Universität Duisburg-Essen starten das Vorhaben zur datengestützten Überwachung der Abwasserqualität."@de, "IUTA and the University of Duisburg-Essen launch the project on data-driven monitoring of wastewater quality."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "link" ] ; rdf:value "Projektdaten"@de, "Project data"@en ] ;
+    skos:prefLabel "The research project begins";
+    skos:definition "Editorial milestones entry in the CogniFlow project portal.";
+    skos:scopeNote "Use the language-tagged copy on matching website routes.";
+    skos:example "Refer to site:kickoff from the corresponding section." .
+
+  site:prototype a web:Entry ;
+    web:hasKey [ a web:Key ; rdf:value "prototype" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "milestones" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 2 ] ;
+    web:hasStartDate [ a web:StartDate ; rdf:value "2025-11-16"^^xsd:date ] ;
+    web:hasTarget [ a web:Target ; rdf:value <https://raw.githubusercontent.com/odea-project/cogniflow-timeline/main/data/weeks/2025-W46.json> ] ;
+    web:hasStatus [ a web:Status ; rdf:value "done" ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "period" ] ; rdf:value "Nov. 2025"@de, "Nov 2025"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "label" ] ; rdf:value "Workflow-Prototyp"@de, "Workflow prototype"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "title" ] ; rdf:value "Vom virtuellen Instrument zum Ergebnis"@de, "From a virtual instrument to results"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "description" ] ; rdf:value "Ein virtueller LC–MS-Messplatz liefert Daten per OPC UA. Die frühe CogniFlow-Architektur verarbeitet diese Daten und legt Ergebnisse ab."@de, "A virtual LC–MS instrument supplies data over OPC UA. An early CogniFlow prototype processes that data and saves the results."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "link" ] ; rdf:value "Wochenbericht"@de, "Weekly report"@en ] ;
+    skos:prefLabel "From a virtual instrument to results";
+    skos:definition "Editorial milestones entry in the CogniFlow project portal.";
+    skos:scopeNote "Use the language-tagged copy on matching website routes.";
+    skos:example "Refer to site:prototype from the corresponding section." .
+
+  site:public-release a web:Entry ;
+    web:hasKey [ a web:Key ; rdf:value "public-release" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "milestones" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 3 ] ;
+    web:hasStartDate [ a web:StartDate ; rdf:value "2026-11-23"^^xsd:date ] ;
+    web:hasTarget [ a web:Target ; rdf:value <https://pypi.org/project/cogniflow/0.1.28/> ] ;
+    web:hasStatus [ a web:Status ; rdf:value "done" ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "period" ] ; rdf:value "Nov. 2026"@de, "Nov 2026"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "label" ] ; rdf:value "Öffentlicher Release"@de, "Public release"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "title" ] ; rdf:value "CogniFlow 0.1.28 veröffentlicht"@de, "CogniFlow 0.1.28 released"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "description" ] ; rdf:value "Der Launcher ist auf PyPI verfügbar und bietet einen Einstieg in die Installation und Verwaltung von CogniFlow."@de, "The launcher is available on PyPI for installing and managing CogniFlow."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "link" ] ; rdf:value "Release auf PyPI"@de, "Release on PyPI"@en ] ;
+    skos:prefLabel "CogniFlow 0.1.28 released";
+    skos:definition "Editorial milestones entry in the CogniFlow project portal.";
+    skos:scopeNote "Use the language-tagged copy on matching website routes.";
+    skos:example "Refer to site:public-release from the corresponding section." .
+
+  site:funding-end a web:Entry ;
+    web:hasKey [ a web:Key ; rdf:value "funding-end" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "milestones" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 4 ] ;
+    web:hasStartDate [ a web:StartDate ; rdf:value "2028-09-30"^^xsd:date ] ;
+    web:hasTarget [ a web:Target ; rdf:value <https://odea-project.org/projects/cogniflow.trig> ] ;
+    web:hasStatus [ a web:Status ; rdf:value "plan" ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "period" ] ; rdf:value "Sept. 2028"@de, "Sep 2028"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "label" ] ; rdf:value "Ende der Förderlaufzeit"@de, "End of funding period"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "title" ] ; rdf:value "Vorgesehenes Ende der Förderlaufzeit"@de, "Scheduled end of the funding period"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "description" ] ; rdf:value "Die offiziell veröffentlichte Projektlaufzeit endet am 30. September 2028."@de, "The published project period ends on 30 September 2028."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "link" ] ; rdf:value "Projektdaten"@de, "Project data"@en ] ;
+    skos:prefLabel "Scheduled end of the funding period";
+    skos:definition "Editorial milestones entry in the CogniFlow project portal.";
+    skos:scopeNote "Use the language-tagged copy on matching website routes.";
+    skos:example "Refer to site:funding-end from the corresponding section." .
+
+  site:mwas-2026-event a web:Entry ;
+    web:hasKey [ a web:Key ; rdf:value "mwas-2026-event" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "events" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 1 ] ;
+    web:hasStartDate [ a web:StartDate ; rdf:value "2026-09-16"^^xsd:date ] ;
+    web:hasEndDate [ a web:EndDate ; rdf:value "2026-09-17"^^xsd:date ] ;
+    web:hasTarget [ a web:Target ; rdf:value <https://doi.org/10.5281/zenodo.19511534> ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "period" ] ; rdf:value "16.–17. Sept. 2026"@de, "16–17 Sep 2026"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "type" ] ; rdf:value "Fachseminar · Poster"@de, "Seminar · poster"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "title" ] ; rdf:value "Mülheimer Wasseranalytisches Seminar"@de, "Mülheim Water Analysis Seminar"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "description" ] ; rdf:value "Vorstellung des qAlgorithms-Workflows zur Signalerkennung im Non-Target Screening. Mülheim an der Ruhr."@de, "Presentation of the qAlgorithms feature detection workflow for non-target screening. Mülheim an der Ruhr."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "link" ] ; rdf:value "Poster auf Zenodo"@de, "Poster on Zenodo"@en ] ;
+    skos:prefLabel "Mülheim Water Analysis Seminar";
+    skos:definition "Editorial events entry in the CogniFlow project portal.";
+    skos:scopeNote "Use the language-tagged copy on matching website routes.";
+    skos:example "Refer to site:mwas-2026-event from the corresponding section." .
+
+  site:wasser-2026 a web:Entry ;
+    web:hasKey [ a web:Key ; rdf:value "wasser-2026" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "events" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 2 ] ;
+    web:hasStartDate [ a web:StartDate ; rdf:value "2026-05-10"^^xsd:date ] ;
+    web:hasEndDate [ a web:EndDate ; rdf:value "2026-05-13"^^xsd:date ] ;
+    web:hasTarget [ a web:Target ; rdf:value <https://doi.org/10.5281/zenodo.19511534> ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "period" ] ; rdf:value "10.–13. Mai 2026"@de, "10–13 May 2026"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "type" ] ; rdf:value "Tagung · Poster"@de, "Conference · poster"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "title" ] ; rdf:value "Wasser 2026"@de, "Wasser 2026"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "description" ] ; rdf:value "Das Poster zur automatisierten Signalerkennung in HPLC-HRMS-Daten erhielt den Best Poster Award. Kiel."@de, "The poster on automated feature detection in HPLC-HRMS data received the Best Poster Award. Kiel."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "link" ] ; rdf:value "Poster auf Zenodo"@de, "Poster on Zenodo"@en ] ;
+    skos:prefLabel "Wasser 2026";
+    skos:definition "Editorial events entry in the CogniFlow project portal.";
+    skos:scopeNote "Use the language-tagged copy on matching website routes.";
+    skos:example "Refer to site:wasser-2026 from the corresponding section." .
+
+  site:cdt-2026 a web:Entry ;
+    web:hasKey [ a web:Key ; rdf:value "cdt-2026" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "events" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 3 ] ;
+    web:hasStartDate [ a web:StartDate ; rdf:value "2026-03-02"^^xsd:date ] ;
+    web:hasTarget [ a web:Target ; rdf:value <https://www.gdch.de/fileadmin/downloads/Netzwerk_und_Strukturen/Fachgruppen/ADUC/CDT_Programm_2026.pdf#page=6> ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "type" ] ; rdf:value "Tagung · Vortrag"@de, "Conference · talk"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "title" ] ; rdf:value "Chemiedozententagung 2026"@de, "Chemiedozententagung 2026"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "description" ] ; rdf:value "Vortrag zur FAIR-orientierten Datenverarbeitung mit CogniFlow. Im Programm genannt sind Gerrit Renner, Ricardo Cunha und Torsten C. Schmidt. Essen."@de, "A talk on FAIR data processing with CogniFlow. The programme lists Gerrit Renner, Ricardo Cunha and Torsten C. Schmidt. Essen."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "link" ] ; rdf:value "Tagungsprogramm (PDF)"@de, "Conference programme (PDF)"@en ] ;
+    skos:prefLabel "Chemiedozententagung 2026";
+    skos:definition "Editorial events entry in the CogniFlow project portal.";
+    skos:scopeNote "Use the language-tagged copy on matching website routes.";
+    skos:example "Refer to site:cdt-2026 from the corresponding section." .
+
+  site:cf-concept-service a web:Entry ;
+    web:hasKey [ a web:Key ; rdf:value "cf-concept-service" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "modules" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 1 ] ;
+    web:hasPackageName [ a web:PackageName ; rdf:value "cf-concept-service" ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "title" ] ; rdf:value "Service-Vokabular"@de, "Service vocabulary"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "category" ] ; rdf:value "Semantik"@de, "Semantics"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "description" ] ; rdf:value "Beschreibt die Begriffe und Beziehungen, mit denen CogniFlow die Fähigkeiten und Operationen von Diensten modelliert."@de, "Defines the terms and relationships CogniFlow uses to model service capabilities and operations."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "example" ] ; rdf:value "Eine Analysekomponente beschreibt ihre Operation so, dass andere Teile des Systems sie anhand ihrer Fähigkeit finden können."@de, "An analysis component describes its operation so that other components can discover it by its capability."@en ] ;
+    skos:prefLabel "Service vocabulary";
+    skos:definition "Editorial modules entry in the CogniFlow project portal.";
+    skos:scopeNote "Use the language-tagged copy on matching website routes.";
+    skos:example "Refer to site:cf-concept-service from the corresponding section." .
+
+  site:cf-concept-installation a web:Entry ;
+    web:hasKey [ a web:Key ; rdf:value "cf-concept-installation" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "modules" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 2 ] ;
+    web:hasPackageName [ a web:PackageName ; rdf:value "cf-concept-installation" ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "title" ] ; rdf:value "Installations-Vokabular"@de, "Installation vocabulary"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "category" ] ; rdf:value "Semantik"@de, "Semantics"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "description" ] ; rdf:value "Definiert das semantische Vokabular für Installationsprofile und die Regeln für ihre Validierung."@de, "Defines the vocabulary and validation rules for installation profiles."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "example" ] ; rdf:value "Ein Profil hält fest, welche Fähigkeiten eine CogniFlow-Installation für ihren vorgesehenen Einsatz braucht."@de, "A profile records which capabilities a CogniFlow installation needs for its intended use."@en ] ;
+    skos:prefLabel "Installation vocabulary";
+    skos:definition "Editorial modules entry in the CogniFlow project portal.";
+    skos:scopeNote "Use the language-tagged copy on matching website routes.";
+    skos:example "Refer to site:cf-concept-installation from the corresponding section." .
+
+  site:cf-package-registry a web:Entry ;
+    web:hasKey [ a web:Key ; rdf:value "cf-package-registry" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "modules" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 3 ] ;
+    web:hasPackageName [ a web:PackageName ; rdf:value "cf-package-registry" ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "title" ] ; rdf:value "Paketregister"@de, "Package registry"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "category" ] ; rdf:value "Erweiterungen"@de, "Extensions"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "description" ] ; rdf:value "Unterstützt die Suche nach geprüften Paketen und das Lesen ihrer veröffentlichten semantischen Beschreibungen."@de, "Supports discovery of reviewed packages and access to their published semantic descriptions."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "example" ] ; rdf:value "Ein Entwicklungsteam kann nach registrierten Paketen suchen, die eine benötigte Fähigkeit bereitstellen."@de, "A development team can find registered packages that provide a capability it needs."@en ] ;
+    skos:prefLabel "Package registry";
+    skos:definition "Editorial modules entry in the CogniFlow project portal.";
+    skos:scopeNote "Use the language-tagged copy on matching website routes.";
+    skos:example "Refer to site:cf-package-registry from the corresponding section." .
+
+  site:cf-service-client a web:Entry ;
+    web:hasKey [ a web:Key ; rdf:value "cf-service-client" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "modules" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 4 ] ;
+    web:hasPackageName [ a web:PackageName ; rdf:value "cf-service-client" ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "title" ] ; rdf:value "Service Client"@de, "Service Client"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "category" ] ; rdf:value "Integration"@de, "Integration"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "description" ] ; rdf:value "Stellt eine Python-Schnittstelle für den Aufruf von CogniFlow-Diensten bereit."@de, "Provides a Python interface for calling CogniFlow services."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "example" ] ; rdf:value "Ein Paket kann eine beschriebene Operation mit strukturierten Eingabewerten aufrufen und ihr Ergebnis auswerten."@de, "A package can invoke a described operation with structured inputs and inspect its result."@en ] ;
+    skos:prefLabel "Service Client";
+    skos:definition "Editorial modules entry in the CogniFlow project portal.";
+    skos:scopeNote "Use the language-tagged copy on matching website routes.";
+    skos:example "Refer to site:cf-service-client from the corresponding section." .
+
+  site:cf-bootstrap-source-local a web:Entry ;
+    web:hasKey [ a web:Key ; rdf:value "cf-bootstrap-source-local" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "modules" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 5 ] ;
+    web:hasPackageName [ a web:PackageName ; rdf:value "cf-bootstrap-source-local" ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "title" ] ; rdf:value "Lokaler Paketbau"@de, "Local package build"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "category" ] ; rdf:value "Installation"@de, "Installation"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "description" ] ; rdf:value "Erstellt aus einem Stonecastle-Quellstand die Artefakte für eine Offline-Installation mit einem ausgewählten Profil."@de, "Builds artefacts from a Stonecastle checkout for offline installation under a selected profile."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "example" ] ; rdf:value "Ein Entwicklungsteam kann eine lokale Änderung in einer getrennten CogniFlow-Installation prüfen."@de, "A development team can test a local change in a separate CogniFlow installation."@en ] ;
+    skos:prefLabel "Local package build";
+    skos:definition "Editorial modules entry in the CogniFlow project portal.";
+    skos:scopeNote "Use the language-tagged copy on matching website routes.";
+    skos:example "Refer to site:cf-bootstrap-source-local from the corresponding section." .
+
+  site:cf-runtime a web:Entry ;
+    web:hasKey [ a web:Key ; rdf:value "cf-runtime" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "modules" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 6 ] ;
+    web:hasPackageName [ a web:PackageName ; rdf:value "cf-runtime" ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "title" ] ; rdf:value "Runtime"@de, "Runtime"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "category" ] ; rdf:value "Laufzeit"@de, "Runtime"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "description" ] ; rdf:value "Definiert die Identität und Dateistruktur von CogniFlow-Instanzen und unterstützt die Verwaltung ihrer Prozesse."@de, "Defines the identity and directory layout of CogniFlow instances and supports process management."@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "example" ] ; rdf:value "Zwei Installationen können eigene Arbeitsverzeichnisse und Verbindungseinstellungen verwenden."@de, "Two installations can use separate working directories and connection settings."@en ] ;
+    skos:prefLabel "Runtime";
+    skos:definition "Editorial modules entry in the CogniFlow project portal.";
+    skos:scopeNote "Use the language-tagged copy on matching website routes.";
+    skos:example "Refer to site:cf-runtime from the corresponding section." .
+
+  site:release a web:Entry ;
+    web:hasKey [ a web:Key ; rdf:value "release" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "release" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 0 ] ;
+    web:hasStartDate [ a web:StartDate ; rdf:value "2026-11-23"^^xsd:date ] ;
+    web:hasTarget [ a web:Target ; rdf:value <https://pypi.org/project/cogniflow/0.1.28/> ] ;
+    web:hasPackageName [ a web:PackageName ; rdf:value "cogniflow" ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "version" ] ; rdf:value "0.1.28"@de, "0.1.28"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "period" ] ; rdf:value "23. November 2026"@de, "23 November 2026"@en ] ;
+    skos:prefLabel "Launcher release";
+    skos:definition "Fallback release information for the public launcher.";
+    skos:scopeNote "Use when live release information is unavailable.";
+    skos:example "CogniFlow 0.1.28 was published on PyPI." .
+
+  site:tutorial-site a web:Entry ;
+    web:hasKey [ a web:Key ; rdf:value "tutorial-site" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "tutorial" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 0 ] ;
+    web:hasStatus [ a web:Status ; rdf:value "planned" ] ;
+    web:hasTarget [ a web:Target ; rdf:value <https://tutorials.odea-project.org/> ] ;
+    skos:prefLabel "Tutorial site";
+    skos:definition "Publication status and planned URL of the tutorial site.";
+    skos:scopeNote "Switch the status to available when tutorials can be opened.";
+    skos:example "The portal lists the tutorial site with a planned status." .
+
+  site:processing-unit a web:Entry ;
+    web:hasKey [ a web:Key ; rdf:value "processing-unit" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "ontology" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 1 ] ;
+    web:hasTarget [ a web:Target ; rdf:value <https://cogniflow.odea-project.org/cf#ProcessingUnit> ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "title" ] ; rdf:value "Processing Unit"@de, "Processing Unit"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "label" ] ; rdf:value "Verarbeitung"@de, "Processing"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "description" ] ; rdf:value "Eine Verarbeitungseinheit beschreibt einen Arbeitsschritt mit Datenanschlüssen und Parametern."@de, "A processing unit describes a workflow step with data ports and parameters."@en ] ;
+    skos:prefLabel "Processing Unit";
+    skos:definition "Ontology term featured in the portal's ontology preview.";
+    skos:scopeNote "Keep the canonical concept IRI in the target attribute.";
+    skos:example "Open the corresponding definition in the Stonecastle browser." .
+
+  site:service-operation a web:Entry ;
+    web:hasKey [ a web:Key ; rdf:value "service-operation" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "ontology" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 2 ] ;
+    web:hasTarget [ a web:Target ; rdf:value <https://cogniflow.odea-project.org/cf#ServiceOperation> ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "title" ] ; rdf:value "Service Operation"@de, "Service Operation"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "label" ] ; rdf:value "Dienste"@de, "Services"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "description" ] ; rdf:value "Eine Dienstoperation beschreibt eine ausführbare Aktion und die dafür erwarteten Eingaben und Ausgaben."@de, "A service operation describes an action and the inputs and outputs it expects."@en ] ;
+    skos:prefLabel "Service Operation";
+    skos:definition "Ontology term featured in the portal's ontology preview.";
+    skos:scopeNote "Keep the canonical concept IRI in the target attribute.";
+    skos:example "Open the corresponding definition in the Stonecastle browser." .
+
+  site:installation-profile a web:Entry ;
+    web:hasKey [ a web:Key ; rdf:value "installation-profile" ] ;
+    web:hasKind [ a web:Kind ; rdf:value "ontology" ] ;
+    web:hasOrder [ a web:Order ; rdf:value 3 ] ;
+    web:hasTarget [ a web:Target ; rdf:value <urn:cf:profile:InstallationProfile> ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "title" ] ; rdf:value "Installation Profile"@de, "Installation Profile"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "label" ] ; rdf:value "Installation"@de, "Installation"@en ] ;
+    web:hasText [ a web:Text ; web:hasKey [ a web:Key ; rdf:value "description" ] ; rdf:value "Ein Installationsprofil beschreibt, welche Fähigkeiten eine CogniFlow-Installation für ihren Einsatzzweck benötigt."@de, "An installation profile describes the capabilities a CogniFlow installation needs for its intended use."@en ] ;
+    skos:prefLabel "Installation Profile";
+    skos:definition "Ontology term featured in the portal's ontology preview.";
+    skos:scopeNote "Keep the canonical concept IRI in the target attribute.";
+    skos:example "Open the corresponding definition in the Stonecastle browser." .
+}

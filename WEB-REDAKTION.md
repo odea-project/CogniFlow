@@ -12,24 +12,23 @@ CogniFlow verbindet Wasseranalytik mit offenen, nachvollziehbaren Datenworkflows
 | Helles Grünweiß für den Seitenhintergrund | `#F6F7F1` |
 | Dunkle Schrift | `#142A21` |
 
-DM Sans trägt Überschriften, Fließtext und Navigation. IBM Plex Mono kennzeichnet Daten, Versionsnummern und Paketnamen. Beide Schriften werden lokal geladen. Abstände, Farben und Radien stehen als CSS-Variablen in `styles.css`. Förder- und Partnernamen erscheinen als Text.
+DM Sans trägt Überschriften, Fließtext und Navigation. IBM Plex Mono kennzeichnet Daten, Versionsnummern und Paketnamen. Beide Schriften werden lokal geladen.
 
-## Redaktion
+## Redaktion in Stonecastle
 
-- `content.js` enthält Meldungen, Roadmap, Termine, Einzelmodule und den Tutorial-Link. Verwendet für Termine ISO-Daten in der Zeitzone Europe/Berlin. Mehrtägige Termine können ein Enddatum erhalten.
-- `index.html` enthält den Projekttext, die Partnerangaben und die zugängliche Rückfallversion für den Software-Release. Der Browser fragt die aktuelle Launcher-Version bei PyPI ab.
-- Die Modulliste wird einmal deterministisch gemischt. Der Kalendermonat wählt daraus die Ausgabe, die alle Besucher in diesem Monat sehen.
-- Der RSS-Feed übernimmt Meldungen aus `content.js`. Nach einer Änderung `node tools/generate_feed.cjs` im Repository ausführen.
-- Für Tutorials ist `tutorials.odea-project.org` eingerichtet. Sobald das Portal erreichbar ist, kann `available` in `content.js` aktiviert werden.
+Die beiden CF-Module `cf-concept-website` und `cf-website-cogniflow` liegen im Stonecastle-Quellrepository. Die Website-Spezifikation und die Redaktion werden im Spezifikationsmodul als TriG gepflegt. Texte tragen Sprach-Tags `@de` und `@en`. Termine, URLs und Eintrags-IDs gelten für beide Sprachfassungen.
 
-## Ontologie
+- `portal.trig` enthält den Aufbau der Seite sowie die Projekttexte und Links.
+- `editorial.trig` enthält Meldungen, Roadmap, Termine, Modulpakete, Release-Angaben und den Freigabestatus des Tutorial-Links.
+- `website/portal.trig` ist der öffentliche RDF-Export aus beiden benannten Graphen. `website/concept.trig` und `website/shapes.trig` beschreiben das Vokabular und seine SHACL-Regeln.
 
-Der Browser unter `/cf/` stammt aus dem Stonecastle-Quellstand zu CogniFlow 0.1.28. Er zeigt das Kernvokabular und neun Fachdomänen mit SHACL-Regeln. Die ursprünglichen TriG-Dateien stehen neben den generierten HTML-Seiten unter `cf/stonecastle/`. Paket-Metadaten und Instanzgraphen gehören nicht zu diesem Export.
+## GitHub-Pages-Build
 
-Für einen neuen Build ist Python mit RDFLib erforderlich. Aus dem öffentlichen Pages-Repository ausführen und den Pfad zum geprüften Stonecastle-Checkout einsetzen.
+Die Vorschau und GitHub Pages verwenden die statische Ausgabe von `cf-build-website`. Der Builder prüft die Spezifikation und erzeugt HTML, redaktionelle JavaScript-Daten und RSS pro Sprache. Die README des Stonecastle-Spezifikationsmoduls enthält den vollständigen Build-Aufruf. Die generierten Dateien in diesem Repository werden mit der neuen Ausgabe überschrieben.
 
-```powershell
-python tools/generate_ontology.py <Stonecastle-Checkout> . cf/resolver-map.json
-```
+| Sprache | Projektportal | Ontologie | RSS |
+| --- | --- | --- | --- |
+| Deutsch | `/` | `/cf/` | `/feed.xml` |
+| Englisch | `/en/` | `/en/cf/` | `/en/feed.xml` |
 
-Der Browser löst aktuelle Begriffe unter ihren kanonischen Hash-IRIs auf. Alte Sandcastle-Begriffe behalten ihre Ziele unter `cf/entity/`. Die bisherigen Index- und Topic-Seiten dienen als Archiv. Die GitHub-Pages-Domain ist in `CNAME` konfiguriert.
+Der Ontologie-Browser zeigt RDF-Definitionen in der Sprache, in der sie in Stonecastle vorliegen. Die bisherigen Sandcastle-Entitäts- und Indexseiten gehören zum Archiv auf GitHub Pages. `CNAME` enthält die öffentliche Domain.

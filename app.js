@@ -1,10 +1,12 @@
 "use strict";
 
 const $ = (selector) => document.querySelector(selector);
+const t = (key) => portal.labels[key];
+const uiLocale = portal.locale === "en" ? "en-GB" : portal.locale;
 const berlin = "Europe/Berlin";
-const dateFormat = new Intl.DateTimeFormat("de-DE", { dateStyle: "long", timeZone: berlin });
+const dateFormat = new Intl.DateTimeFormat(uiLocale, { dateStyle: "long", timeZone: berlin });
 const calendarFormat = new Intl.DateTimeFormat("en", { timeZone: berlin, year: "numeric", month: "2-digit", day: "2-digit" });
-const monthFormat = new Intl.DateTimeFormat("de-DE", { timeZone: berlin, month: "long", year: "numeric" });
+const monthFormat = new Intl.DateTimeFormat(uiLocale, { timeZone: berlin, month: "long", year: "numeric" });
 
 function dateParts(now) {
   return Object.fromEntries(calendarFormat.formatToParts(now).map(({ type, value }) => [type, value]));
@@ -66,7 +68,7 @@ function renderRoadmap() {
       setPressed(buttons, button);
       const planned = entry.state === "plan";
       detail.replaceChildren(
-        element("span", planned ? "tag planned" : "tag", planned ? "Geplant" : "Erreicht"),
+        element("span", planned ? "tag planned" : "tag", planned ? t("planned") : t("done")),
         element("h3", "", entry.title), element("p", "", entry.description), link(entry.url, entry.link)
       );
     });
@@ -90,10 +92,10 @@ function renderEvents(filter) {
   list.replaceChildren(...events.map((entry) => row(entry)));
   if (!events.length) {
     list.append(row(upcoming ? {
-      title: "Noch keine Termine veröffentlicht",
-      description: "Sobald Termine bestätigt sind, erscheinen hier Workshops, Projektdemos und Vorträge.",
-      url: "feed.xml", link: "RSS-Feed abonnieren"
-    } : { title: "Das Veranstaltungsarchiv ist leer." }));
+      title: t("no_upcoming"),
+      description: t("upcoming_detail"),
+      url: "feed.xml", link: t("subscribe")
+    } : { title: t("no_past") }));
   }
 }
 
@@ -125,7 +127,7 @@ function renderModule(now = new Date()) {
 
 async function refreshRelease() {
   try {
-    const response = await fetch("https://pypi.org/pypi/cogniflow/json", { signal: AbortSignal.timeout(6000) });
+    const response = await fetch("https://pypi.org/pypi/" + encodeURIComponent(portal.package) + "/json", { signal: AbortSignal.timeout(6000) });
     if (!response.ok) return;
     const { info, urls } = await response.json();
     const version = info?.version;
@@ -134,11 +136,22 @@ async function refreshRelease() {
     $("#release-version").textContent = "v" + version;
     $("#release-date").textContent = dateLabel(date);
     $("#release-date").dateTime = date;
-    $("#release-link").href = "https://pypi.org/project/cogniflow/" + encodeURIComponent(version) + "/";
+    $("#release-link").href = moduleUrl(portal.package) + encodeURIComponent(version) + "/";
   } catch {
-    // Die redaktionell geprüfte Version bleibt bei einem Netzfehler verfügbar.
+    // Keep the verified release from the specification if PyPI is unavailable.
   }
 }
+
+document.querySelectorAll("a[data-language]").forEach((anchor) => {
+  anchor.addEventListener("click", (event) => {
+    if (anchor.getAttribute("aria-current") === "page" || !location.hash || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    location.assign(anchor.href + location.hash);
+  });
+});
+document.querySelectorAll("[data-format-date]").forEach((entry) => {
+  entry.textContent = dateLabel(entry.dateTime);
+});
 
 const menu = $(".menu-button");
 const nav = $("#primary-nav");
@@ -162,11 +175,11 @@ $(".copy").addEventListener("click", async (event) => {
   try {
     await navigator.clipboard.writeText($(".command code").textContent);
     button.classList.add("copied");
-    $("#copy-status").textContent = "Installationsbefehl kopiert.";
-    button.title = "Kopiert";
+    $("#copy-status").textContent = t("copy_ok");
+    button.title = t("copied");
     setTimeout(() => {
       button.classList.remove("copied");
-      button.title = "Installationsbefehl kopieren";
+      button.title = t("copy");
       $("#copy-status").textContent = "";
     }, 2000);
   } catch {
@@ -175,18 +188,13 @@ $(".copy").addEventListener("click", async (event) => {
     range.selectNodeContents($(".command code"));
     selection.removeAllRanges();
     selection.addRange(range);
-    $("#copy-status").textContent = "Der Befehl ist ausgewählt und kann manuell kopiert werden.";
+    $("#copy-status").textContent = t("copy_select");
   }
 });
 
 const dialog = $("#module-dialog");
 $("#module-open").addEventListener("click", () => dialog.showModal());
 $("#module-catalog").append(...portal.modules.map((entry) => row({ ...entry, url: moduleUrl(entry.package), link: "PyPI" })));
-const tutorialStatus = $("#tutorial-status");
-if (portal.links.tutorials.available) {
-  tutorialStatus.replaceWith(link(portal.links.tutorials.url, "Tutorials öffnen"));
-}
-$("#news-list").append(...[...portal.news].sort((a, b) => b.date.localeCompare(a.date)).map((entry) => row(entry, "meldung-")));
 eventButtons.forEach((button) => button.addEventListener("click", () => {
   setPressed(eventButtons, button);
   renderEvents(button.dataset.events);
@@ -202,11 +210,7 @@ renderEvents("upcoming");
 renderModule();
 refreshRelease();
 
-const ontologyTerms = [
-  { title: "Processing Unit", label: "Verarbeitung", description: "Eine Verarbeitungseinheit beschreibt einen Arbeitsschritt mit Datenanschlüssen und Parametern.", fragment: "ProcessingUnit" },
-  { title: "Service Operation", label: "Dienste", description: "Eine Dienstoperation beschreibt eine ausführbare Aktion und die dafür erwarteten Eingaben und Ausgaben.", fragment: "ServiceOperation" },
-  { title: "Installation Profile", label: "Installation", description: "Ein Installationsprofil beschreibt, welche Fähigkeiten eine CogniFlow-Installation für ihren Einsatzzweck benötigt.", fragment: "urn:cf:profile:InstallationProfile" }
-];
+const ontologyTerms = portal.ontology;
 const ontologyNav = $("#ontology-nav");
 const ontologyDetail = $("#ontology-detail");
 const ontologyButtons = ontologyTerms.map((term) => {
@@ -216,7 +220,7 @@ const ontologyButtons = ontologyTerms.map((term) => {
   button.addEventListener("click", () => {
     setPressed(ontologyButtons, button);
     ontologyDetail.replaceChildren(element("h4", "", term.title), element("p", "", term.description),
-      link("cf/#" + encodeURIComponent(term.fragment), "Ontologie-Eintrag ansehen"));
+      link("cf/#" + encodeURIComponent(term.fragment), t("ontology_entry")));
   });
   return button;
 });
