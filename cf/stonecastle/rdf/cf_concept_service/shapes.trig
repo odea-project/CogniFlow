@@ -1,0 +1,71 @@
+@prefix cf: <https://cogniflow.odea-project.org/cf#> .
+@prefix cfservice: <https://cogniflow.odea-project.org/cf#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+cfservice:ServiceShapes {
+    cfservice:ServiceConceptShape
+        a sh:NodeShape, cf:Shape, cf:ConceptShape ;
+        sh:targetNode cfservice:Service ;
+        sh:property [ sh:path rdf:type ; sh:hasValue owl:Class ] ;
+        sh:property [ sh:path rdf:type ; sh:hasValue cf:Concept ] ;
+        sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ] ;
+        sh:property [ sh:path skos:definition ; sh:minCount 1 ] ;
+        sh:property [ sh:path skos:scopeNote ; sh:minCount 1 ] ;
+        sh:property [ sh:path skos:example ; sh:minCount 1 ] ;
+        skos:prefLabel "service concept shape" ;
+        skos:definition "Validates the vocabulary-level definition of the service concept." ;
+        skos:scopeNote "Use this shape to check that cfservice:Service is documented as the single concept of the service domain." ;
+        skos:example "cfservice:Service should be typed as owl:Class and cf:Concept and documented with SKOS metadata." .
+
+    cfservice:ServiceInstanceShape
+        a sh:NodeShape, cf:Shape, cf:InstanceShape ;
+        sh:targetClass cfservice:Service ;
+        sh:or (
+            [ sh:property [ sh:path cfservice:hasServiceOperation ; sh:minCount 1 ] ]
+            [ sh:property [ sh:path cfservice:hasServiceClient ; sh:minCount 1 ] ]
+            [ sh:property [ sh:path cfservice:hasServiceGateway ; sh:minCount 1 ] ]
+            [ sh:property [ sh:path cfservice:hasServiceProtocol ; sh:minCount 1 ] ]
+        ) ;
+        sh:property [ sh:path cfservice:hasServiceOperation ; sh:class cfservice:ServiceOperation ] ;
+        sh:property [ sh:path cfservice:hasServiceClient ; sh:class cfservice:ServiceClient ] ;
+        sh:property [ sh:path cfservice:hasServiceGateway ; sh:class cfservice:ServiceGateway ] ;
+        sh:property [ sh:path cfservice:hasServiceProtocol ; sh:class cfservice:ServiceProtocol ; sh:node [ sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( cfservice:McpProtocol ) ] ] ] ;
+        skos:prefLabel "service instance shape" ;
+        skos:definition "Validates concrete service instances represented with service attributes and hasX relations." ;
+        skos:scopeNote "Use this shape for service descriptions before projecting them through clients, gateways, or tools." ;
+        skos:example "A valid service can have an MCP protocol, a gateway, and a gateway operation." .
+
+    cfservice:ServiceOperationShape
+        a sh:NodeShape, cf:Shape ;
+        sh:targetClass cfservice:ServiceOperation ;
+        sh:property [ sh:path cfservice:hasToolName ; sh:class cfservice:ToolName ; sh:minCount 1 ; sh:maxCount 1 ; sh:node [ sh:property [ sh:path rdf:value ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ;
+        sh:property [ sh:path cfservice:hasToolTitle ; sh:class cfservice:ToolTitle ; sh:maxCount 1 ; sh:node [ sh:property [ sh:path rdf:value ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ;
+        sh:property [ sh:path cfservice:hasToolDescription ; sh:class cfservice:ToolDescription ; sh:minCount 1 ; sh:maxCount 1 ; sh:node [ sh:property [ sh:path rdf:value ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ;
+        sh:property [ sh:path cfservice:hasInputSchema ; sh:class cfservice:InputSchema ; sh:maxCount 1 ; sh:node [ sh:property [ sh:path rdf:value ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ;
+        sh:property [ sh:path cfservice:hasOutputSchema ; sh:class cfservice:OutputSchema ; sh:maxCount 1 ; sh:node [ sh:property [ sh:path rdf:value ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ;
+        sh:property [ sh:path cfservice:hasOperationCapability ; sh:class cfservice:OperationCapability ; sh:minCount 1 ; sh:node [ sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ;
+        sh:property [ sh:path cfservice:hasOperationConstraint ; sh:class cfservice:OperationConstraint ] ;
+        sh:property [ sh:path cfservice:hasServiceInterface ; sh:class cfservice:ServiceInterface ; sh:minCount 1 ; sh:maxCount 1 ] ;
+        sh:property [ sh:path cfservice:hasExecutionAffordance ; sh:class cfservice:ExecutionAffordance ; sh:minCount 1 ; sh:maxCount 1 ] ;
+        skos:prefLabel "service operation shape" ;
+        skos:definition "Validates service-operation attributes represented with tool metadata, semantic interfaces, execution affordances, capabilities, and constraints." ;
+        skos:scopeNote "Use this shape for operation descriptions embedded under a service." ;
+        skos:example "A valid service operation has a tool name, tool description, semantic interface, execution affordance, and at least one capability." .
+
+    cfservice:OperationConstraintShape
+        a sh:NodeShape, cf:Shape ;
+        sh:targetClass cfservice:OperationConstraint ;
+        sh:property [ sh:path cfservice:hasConstraintPredicate ; sh:class cfservice:ConstraintPredicate ; sh:minCount 1 ; sh:maxCount 1 ; sh:node [ sh:property [ sh:path rdf:value ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ;
+        sh:xone (
+            [ sh:property [ sh:path cfservice:hasConstraintObjectValue ; sh:class cfservice:ConstraintObjectValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:node [ sh:property [ sh:path rdf:value ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ; sh:property [ sh:path cfservice:hasConstraintLiteralValue ; sh:maxCount 0 ] ]
+            [ sh:property [ sh:path cfservice:hasConstraintLiteralValue ; sh:class cfservice:ConstraintLiteralValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:node [ sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ; sh:property [ sh:path cfservice:hasConstraintObjectValue ; sh:maxCount 0 ] ]
+        ) ;
+        skos:prefLabel "operation constraint shape" ;
+        skos:definition "Validates operation constraints with a predicate and exactly one object or literal value." ;
+        skos:scopeNote "Use this shape for selection constraints attached to service operations." ;
+        skos:example "A template-name constraint has a predicate attribute and one literal-value attribute." .
+}

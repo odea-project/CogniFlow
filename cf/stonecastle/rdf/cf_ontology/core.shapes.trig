@@ -1,0 +1,433 @@
+@prefix cf: <https://cogniflow.odea-project.org/cf#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+cf:CoreShapes {
+
+    cf:ConceptDomainDefinitionShape
+        a sh:NodeShape, cf:Shape ;
+        sh:targetClass cf:ConceptDomain ;
+
+        sh:property [
+            sh:path cf:definesConcept ;
+            sh:class cf:Concept ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+        ] ;
+
+        sh:property [
+            sh:path cf:definesAttribute ;
+            sh:class cf:Attribute ;
+        ] ;
+
+        sh:property [
+            sh:path cf:definesRelation ;
+            sh:class cf:Relation ;
+        ] ;
+
+        sh:property [
+            sh:path cf:definesControlledValue ;
+            sh:class cf:ControlledValue ;
+        ] ;
+
+        sh:property [
+            sh:path cf:definesShape ;
+            sh:class cf:Shape ;
+        ] ;
+
+        sh:property [
+            sh:path cf:definesShape ;
+            sh:qualifiedValueShape [
+                sh:class cf:ConceptShape ;
+            ] ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedMaxCount 1 ;
+        ] ;
+
+        sh:property [
+            sh:path cf:definesShape ;
+            sh:qualifiedValueShape [
+                sh:class cf:InstanceShape ;
+            ] ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedMaxCount 1 ;
+        ] ;
+
+        sh:sparql [
+            sh:message "A concept domain must define at least as many relations as attributes." ;
+            sh:select """
+                PREFIX cf: <https://cogniflow.odea-project.org/cf#>
+
+                SELECT $this
+                WHERE {
+                    {
+                        SELECT $this
+                               (COUNT(DISTINCT ?attribute) AS ?attributeCount)
+                               (COUNT(DISTINCT ?relation) AS ?relationCount)
+                        WHERE {
+                            OPTIONAL { $this cf:definesAttribute ?attribute . }
+                            OPTIONAL { $this cf:definesRelation ?relation . }
+                        }
+                        GROUP BY $this
+                    }
+
+                    FILTER(?relationCount < ?attributeCount)
+                }
+            """ ;
+        ] ;
+
+        sh:sparql [
+            sh:message "Every attribute defined by a concept domain must be the range of at least one relation defined by the same concept domain." ;
+            sh:select """
+                PREFIX cf: <https://cogniflow.odea-project.org/cf#>
+                PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+                SELECT $this ?attribute
+                WHERE {
+                    $this cf:definesAttribute ?attribute .
+
+                    FILTER NOT EXISTS {
+                        $this cf:definesRelation ?relation .
+                        ?relation rdfs:range ?attribute .
+                    }
+                }
+            """ ;
+        ] ;
+
+        sh:sparql [
+            sh:message "Every relation defined by a concept domain must have an rdfs:domain that is either the domain concept or one of the domain attributes." ;
+            sh:select """
+                PREFIX cf: <https://cogniflow.odea-project.org/cf#>
+                PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+                SELECT $this ?relation ?relationDomain
+                WHERE {
+                    $this cf:definesRelation ?relation .
+                    ?relation rdfs:domain ?relationDomain .
+
+                    FILTER NOT EXISTS { $this cf:definesConcept ?relationDomain . }
+                    FILTER NOT EXISTS { $this cf:definesAttribute ?relationDomain . }
+                }
+            """ ;
+        ] ;
+
+        sh:sparql [
+            sh:message "Every relation defined by a concept domain must have an rdfs:range that is one of the domain attributes." ;
+            sh:select """
+                PREFIX cf: <https://cogniflow.odea-project.org/cf#>
+                PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+                SELECT $this ?relation ?relationRange
+                WHERE {
+                    $this cf:definesRelation ?relation .
+                    ?relation rdfs:range ?relationRange .
+
+                    FILTER NOT EXISTS { $this cf:definesAttribute ?relationRange . }
+                }
+            """ ;
+        ] ;
+
+        sh:sparql [
+            sh:message "The concept shape defined by a concept domain must target the concept defined by that same concept domain via sh:targetNode." ;
+            sh:select """
+                PREFIX cf: <https://cogniflow.odea-project.org/cf#>
+                PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+                SELECT $this ?conceptShape ?concept
+                WHERE {
+                    $this cf:definesConcept ?concept .
+                    $this cf:definesShape ?conceptShape .
+                    ?conceptShape a cf:ConceptShape .
+
+                    FILTER NOT EXISTS {
+                        ?conceptShape sh:targetNode ?concept .
+                    }
+                }
+            """ ;
+        ] ;
+
+        sh:sparql [
+            sh:message "The instance shape defined by a concept domain must target the concept defined by that same concept domain via sh:targetClass." ;
+            sh:select """
+                PREFIX cf: <https://cogniflow.odea-project.org/cf#>
+                PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+                SELECT $this ?instanceShape ?concept
+                WHERE {
+                    $this cf:definesConcept ?concept .
+                    $this cf:definesShape ?instanceShape .
+                    ?instanceShape a cf:InstanceShape .
+
+                    FILTER NOT EXISTS {
+                        ?instanceShape sh:targetClass ?concept .
+                    }
+                }
+            """ ;
+        ] ;
+
+        sh:sparql [
+            sh:message "Every controlled value used by an attribute of a concept domain must be defined by that same concept domain." ;
+            sh:select """
+                PREFIX cf: <https://cogniflow.odea-project.org/cf#>
+
+                SELECT $this ?attribute ?controlledValue
+                WHERE {
+                    $this cf:definesAttribute ?attribute .
+                    ?attribute cf:allowedValue ?controlledValue .
+
+                    FILTER NOT EXISTS {
+                        $this cf:definesControlledValue ?controlledValue .
+                    }
+                }
+            """ ;
+        ] ;
+
+        skos:prefLabel "concept domain definition shape" ;
+        skos:definition "Validates that a concept domain defines exactly one concept, one concept shape, one instance shape, and a consistent set of attributes, relations, shapes, and controlled values." ;
+        skos:scopeNote "Use this shape to validate concept-domain vocabulary definitions against the minimal Cogniflow ontology grammar." ;
+        skos:example "A processing-unit concept domain should define exactly one concept such as cfproc:ProcessingUnit, attributes such as cfproc:Port, relations such as cfproc:hasPort, and one concept shape plus one instance shape." .
+
+
+    cf:ConceptDefinitionShape
+        a sh:NodeShape, cf:Shape ;
+        sh:targetClass cf:Concept ;
+
+        sh:property [
+            sh:path rdf:type ;
+            sh:hasValue owl:Class ;
+        ] ;
+
+        sh:property [
+            sh:path skos:prefLabel ;
+            sh:minCount 1 ;
+        ] ;
+
+        sh:property [
+            sh:path skos:definition ;
+            sh:minCount 1 ;
+        ] ;
+
+        skos:prefLabel "concept definition shape" ;
+        skos:definition "Validates that a concept is an OWL class with required documentation." ;
+        skos:scopeNote "Use this shape for central domain-level abstractions defined by concept domains. Structural descriptors should usually be attributes instead of concepts." ;
+        skos:example "cfproc:ProcessingUnit can be validated as a concept because it is an OWL class and a central abstraction of a processing-unit concept domain." .
+
+
+    cf:AttributeDefinitionShape
+        a sh:NodeShape, cf:Shape ;
+        sh:targetClass cf:Attribute ;
+
+        sh:property [
+            sh:path rdf:type ;
+            sh:hasValue owl:Class ;
+        ] ;
+
+        sh:property [
+            sh:path skos:prefLabel ;
+            sh:minCount 1 ;
+        ] ;
+
+        sh:property [
+            sh:path skos:definition ;
+            sh:minCount 1 ;
+        ] ;
+
+        sh:property [
+            sh:path cf:allowedValue ;
+            sh:class cf:ControlledValue ;
+        ] ;
+
+        skos:prefLabel "attribute definition shape" ;
+        skos:definition "Validates that an attribute is an OWL class, is documented, and only allows controlled values through cf:allowedValue." ;
+        skos:scopeNote "Use this shape for structural parts of a concept or of another attribute. Attributes must be reachable as the range of at least one relation in their defining concept domain." ;
+        skos:example "cfproc:Port can be validated as an attribute because it is an OWL class and is structurally reached from cfproc:ProcessingUnit through cfproc:hasPort." .
+
+
+    cf:RelationDefinitionShape
+        a sh:NodeShape, cf:Shape ;
+        sh:targetClass cf:Relation ;
+
+        sh:property [
+            sh:path rdf:type ;
+            sh:hasValue rdf:Property ;
+        ] ;
+
+        sh:property [
+            sh:path rdfs:domain ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:or (
+                [ sh:class cf:Concept ]
+                [ sh:class cf:Attribute ]
+            ) ;
+        ] ;
+
+        sh:property [
+            sh:path rdfs:range ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:class cf:Attribute ;
+        ] ;
+
+        sh:sparql [
+            sh:message "A relation local name must be has<RangeAttributeLocalName> or an explicitly established canonical service/profile name." ;
+            sh:select """
+                PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+                PREFIX cf: <https://cogniflow.odea-project.org/cf#>
+                PREFIX profile: <urn:cf:profile:>
+
+                SELECT $this ?expectedLocalName ?actualLocalName ?rangeAttribute
+                WHERE {
+                    $this rdfs:range ?rangeAttribute .
+
+                    BIND(REPLACE(STR($this), "^.*[#/:]", "") AS ?actualLocalName)
+                    BIND(REPLACE(STR(?rangeAttribute), "^.*[#/:]", "") AS ?rangeLocalName)
+                    BIND(CONCAT("has", ?rangeLocalName) AS ?expectedLocalName)
+
+                    FILTER(?actualLocalName != ?expectedLocalName &&
+                        !(($this = cf:hasArgumentKey && ?rangeAttribute = cf:ServiceArgumentKey) ||
+                          ($this = cf:hasValueKind && ?rangeAttribute = cf:ServiceValueKind) ||
+                          ($this = cf:hasRequiredFlag && ?rangeAttribute = cf:ServiceRequiredFlag) ||
+                          ($this = cf:hasDefaultValue && ?rangeAttribute = cf:ServiceDefaultValue) ||
+                          ($this = profile:hasProfileEntry && ?rangeAttribute = profile:ProfileCatalogEntry)))
+                }
+            """ ;
+        ] ;
+
+        sh:property [
+            sh:path skos:prefLabel ;
+            sh:minCount 1 ;
+        ] ;
+
+        sh:property [
+            sh:path skos:definition ;
+            sh:minCount 1 ;
+        ] ;
+
+        skos:prefLabel "relation definition shape" ;
+        skos:definition "Validates that a relation is an RDF property named hasX and structurally connects a concept or attribute to an attribute." ;
+        skos:scopeNote "Use relations only as structural ownership edges from a concept or attribute to an attribute. The local relation name must be has followed by the local name of the range attribute, except the five explicitly enumerated existing service/profile IRIs. Their range must still match exactly." ;
+        skos:example "A relation with range cfproc:Port must be named cfproc:hasPort." .
+
+
+    cf:ControlledValueDefinitionShape
+        a sh:NodeShape, cf:Shape ;
+        sh:targetClass cf:ControlledValue ;
+
+        sh:property [
+            sh:path skos:prefLabel ;
+            sh:minCount 1 ;
+        ] ;
+
+        sh:property [
+            sh:path skos:definition ;
+            sh:minCount 1 ;
+        ] ;
+
+        skos:prefLabel "controlled value definition shape" ;
+        skos:definition "Validates required documentation for controlled values." ;
+        skos:scopeNote "Use this shape for named values that are allowed by attributes through cf:allowedValue. Controlled values are not subclasses of the attributes they classify." ;
+        skos:example "cfproc:Input can be validated as a controlled value allowed by the cfproc:PortRole attribute." .
+
+
+    cf:ShapeDefinitionShape
+        a sh:NodeShape, cf:Shape ;
+        sh:targetClass cf:Shape ;
+
+        sh:property [
+            sh:path rdf:type ;
+            sh:hasValue sh:NodeShape ;
+        ] ;
+
+        sh:property [
+            sh:path skos:prefLabel ;
+            sh:minCount 1 ;
+        ] ;
+
+        sh:property [
+            sh:path skos:definition ;
+            sh:minCount 1 ;
+        ] ;
+
+        skos:prefLabel "shape definition shape" ;
+        skos:definition "Validates that a Cogniflow shape is a documented SHACL node shape." ;
+        skos:scopeNote "Use this shape for general SHACL-based validation resources. Domain-specific concept and instance shapes are specializations of cf:Shape." ;
+        skos:example "cf:DocumentedSemanticResourceShape can be validated as a general cf:Shape because it is a documented SHACL node shape." .
+
+
+    cf:ConceptShapeDefinitionShape
+        a sh:NodeShape, cf:Shape ;
+        sh:targetClass cf:ConceptShape ;
+
+        sh:property [
+            sh:path rdf:type ;
+            sh:hasValue cf:Shape ;
+        ] ;
+
+        sh:property [
+            sh:path rdf:type ;
+            sh:hasValue sh:NodeShape ;
+        ] ;
+
+        sh:property [
+            sh:path sh:targetNode ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:class cf:Concept ;
+        ] ;
+
+        sh:property [
+            sh:path skos:prefLabel ;
+            sh:minCount 1 ;
+        ] ;
+
+        sh:property [
+            sh:path skos:definition ;
+            sh:minCount 1 ;
+        ] ;
+
+        skos:prefLabel "concept shape definition shape" ;
+        skos:definition "Validates that a concept shape is a documented SHACL node shape targeting exactly one concept definition." ;
+        skos:scopeNote "Use this shape for validation shapes that check vocabulary-level concept definitions. A concept shape should target the concept resource itself with sh:targetNode." ;
+        skos:example "cfproc:ProcessingUnitConceptShape can be validated as a concept shape because it targets cfproc:ProcessingUnit with sh:targetNode." .
+
+
+    cf:InstanceShapeDefinitionShape
+        a sh:NodeShape, cf:Shape ;
+        sh:targetClass cf:InstanceShape ;
+
+        sh:property [
+            sh:path rdf:type ;
+            sh:hasValue cf:Shape ;
+        ] ;
+
+        sh:property [
+            sh:path rdf:type ;
+            sh:hasValue sh:NodeShape ;
+        ] ;
+
+        sh:property [
+            sh:path sh:targetClass ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:class cf:Concept ;
+        ] ;
+
+        sh:property [
+            sh:path skos:prefLabel ;
+            sh:minCount 1 ;
+        ] ;
+
+        sh:property [
+            sh:path skos:definition ;
+            sh:minCount 1 ;
+        ] ;
+
+        skos:prefLabel "instance shape definition shape" ;
+        skos:definition "Validates that an instance shape is a documented SHACL node shape targeting exactly one concept class." ;
+        skos:scopeNote "Use this shape for validation shapes that check concrete instances of a concept. An instance shape should target the concept class with sh:targetClass." ;
+        skos:example "cfproc:ProcessingUnitInstanceShape can be validated as an instance shape because it targets cfproc:ProcessingUnit with sh:targetClass." .
+}

@@ -1,0 +1,200 @@
+@prefix cf: <https://cogniflow.odea-project.org/cf#> .
+@prefix cfproc: <https://cogniflow.odea-project.org/cf#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+cfproc:DataProcessingConceptDomain {
+    cfproc:DataProcessingConceptDomain
+        a cf:ConceptDomain ;
+        cf:definesConcept cfproc:ProcessingUnit ;
+        cf:definesAttribute cfproc:Port ;
+        cf:definesAttribute cfproc:PortRole ;
+        cf:definesAttribute cfproc:PortKey ;
+        cf:definesAttribute cfproc:PipelineNode ;
+        cf:definesAttribute cfproc:RunTarget ;
+        cf:definesAttribute cfproc:ProcessingConnection ;
+        cf:definesRelation cfproc:hasPort ;
+        cf:definesRelation cfproc:hasPortRole ;
+        cf:definesRelation cfproc:hasPortKey ;
+        cf:definesRelation cfproc:hasPipelineNode ;
+        cf:definesRelation cfproc:hasRunTarget, cfproc:hasProcessingConnection ;
+        cf:definesControlledValue cfproc:Input ;
+        cf:definesControlledValue cfproc:Output ;
+        cf:definesControlledValue cfproc:Parameter ;
+        cf:definesShape cfproc:ProcessingUnitConceptShape ;
+        cf:definesShape cfproc:ProcessingUnitInstanceShape ;
+        skos:prefLabel "data processing concept domain" ;
+        skos:definition "Concept domain for reusable processing units, atomic steps, pipelines, and their structural attributes." .
+
+    cfproc:ProcessingUnit
+        a owl:Class, cf:Concept ;
+        skos:prefLabel "processing unit" ;
+        skos:definition "Reusable data-processing entity with a structured interface." ; .
+
+    cfproc:ProcessingStep
+        a owl:Class ;
+        rdfs:subClassOf cfproc:ProcessingUnit ;
+        skos:prefLabel "processing step" ;
+        skos:definition "An atomic processing unit that is not decomposed into pipeline nodes within the processing model." .
+
+    cfproc:ProcessingPipeline
+        a owl:Class ;
+        rdfs:subClassOf cfproc:ProcessingUnit ;
+        skos:prefLabel "processing pipeline" ;
+        skos:definition "A composite processing unit composed of pipeline nodes and connections." ; .
+
+    cfproc:Port
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "port" ;
+        skos:definition "Structured interface attribute of a processing unit." ; .
+
+    cfproc:hasPort
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfproc:ProcessingUnit ;
+        rdfs:range cfproc:Port ;
+        skos:prefLabel "has port" ;
+        skos:definition "Links a processing unit to one of its port descriptors." .
+
+    cfproc:PortRole
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "port role" ;
+        skos:definition "Role of a port in the interface of a processing unit." ;
+        cf:allowedValue cfproc:Input ;
+        cf:allowedValue cfproc:Output ;
+        cf:allowedValue cfproc:Parameter .
+
+    cfproc:hasPortRole
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfproc:Port ;
+        rdfs:range cfproc:PortRole ;
+        skos:prefLabel "has port role" ;
+        skos:definition "Links a port descriptor to its role." .
+
+    cfproc:PortKey
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "port key" ;
+        skos:definition "Stable key identifying a port within a processing unit interface." ; .
+
+    cfproc:portKey
+        a rdf:Property ;
+        rdfs:domain cfproc:Port ;
+        skos:prefLabel "port key" ;
+        skos:definition "Links a port descriptor to its stable key." .
+
+    cfproc:Input
+        a cf:ControlledValue ;
+        skos:prefLabel "input" ;
+        skos:definition "Port role for data consumed by a processing unit." .
+
+    cfproc:Output
+        a cf:ControlledValue ;
+        skos:prefLabel "output" ;
+        skos:definition "Port role for data produced by a processing unit." .
+
+    cfproc:Parameter
+        a cf:ControlledValue ;
+        skos:prefLabel "parameter" ;
+        skos:definition "Port role for configuration values consumed by a processing unit." .
+
+    cfproc:PipelineNode
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "pipeline node" ;
+        skos:definition "Structured attribute representing one use of a processing unit inside a pipeline." ; .
+
+    cfproc:RunTarget
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "run target" ;
+        skos:definition "The processing unit executed by a pipeline node." ; .
+
+    cfproc:ProcessingConnection
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "processing connection" ;
+        skos:definition "Structured attribute representing a data flow connection in a processing pipeline." .
+
+    cfproc:hasNode
+        a rdf:Property ;
+        rdfs:domain cfproc:ProcessingPipeline ;
+        rdfs:range cfproc:PipelineNode ;
+        skos:prefLabel "has node" ;
+        skos:definition "Links a processing pipeline to one of its pipeline node descriptors." .
+
+    cfproc:runs
+        a rdf:Property ;
+        rdfs:domain cfproc:PipelineNode ;
+        rdfs:range cfproc:ProcessingUnit ;
+        skos:prefLabel "runs" ;
+        skos:definition "Links a pipeline node to the processing unit it executes." .
+
+    cfproc:hasPortKey a rdf:Property, cf:Relation ; rdfs:domain cfproc:Port ; rdfs:range cfproc:PortKey ; skos:prefLabel "has port key" ; skos:definition "Binds a port to its structured key descriptor." .
+    cfproc:hasPipelineNode a rdf:Property, cf:Relation ; rdfs:domain cfproc:ProcessingUnit ; rdfs:range cfproc:PipelineNode ; skos:prefLabel "has pipeline node" ; skos:definition "Binds a processing unit to a contained pipeline node." .
+    cfproc:hasRunTarget a rdf:Property, cf:Relation ; rdfs:domain cfproc:PipelineNode ; rdfs:range cfproc:RunTarget ; skos:prefLabel "has run target" ; skos:definition "Binds a pipeline node to a run-target descriptor whose value identifies the executed unit." .
+    cfproc:hasProcessingConnection a rdf:Property, cf:Relation ; rdfs:domain cfproc:ProcessingUnit ; rdfs:range cfproc:ProcessingConnection ; skos:prefLabel "has processing connection" ; skos:definition "Binds a processing unit to a data-flow connection descriptor." .
+}
+
+<urn:cf:documentation:cf_concept_processing> {
+  cfproc:DataProcessingConceptDomain skos:definition "Data Processing Concept Domain: cf:ConceptDomain resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use DataProcessingConceptDomain in the cf_concept_processing contract as cf:ConceptDomain; its identity is stable independently of a running installation." ; skos:example "cfproc:DataProcessingConceptDomain a cf:ConceptDomain ." .
+  cfproc:ProcessingUnit skos:definition "Processing Unit: owl:Class resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use ProcessingUnit in the cf_concept_processing contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "cfproc:ProcessingUnit a owl:Class ." .
+  cfproc:ProcessingStep skos:definition "Processing Step: owl:Class resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use ProcessingStep in the cf_concept_processing contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "cfproc:ProcessingStep a owl:Class ." .
+  cfproc:ProcessingPipeline skos:definition "Processing Pipeline: owl:Class resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use ProcessingPipeline in the cf_concept_processing contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "cfproc:ProcessingPipeline a owl:Class ." .
+  cfproc:Port skos:definition "Port: owl:Class resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use Port in the cf_concept_processing contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "cfproc:Port a owl:Class ." .
+  cfproc:hasPort skos:definition "has Port: rdf:Property resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use hasPort in the cf_concept_processing contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "cfproc:hasPort a rdf:Property ." .
+  cfproc:PortRole skos:definition "Port Role: owl:Class resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use PortRole in the cf_concept_processing contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "cfproc:PortRole a owl:Class ." .
+  cfproc:hasPortRole skos:definition "has Port Role: rdf:Property resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use hasPortRole in the cf_concept_processing contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "cfproc:hasPortRole a rdf:Property ." .
+  cfproc:PortKey skos:definition "Port Key: owl:Class resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use PortKey in the cf_concept_processing contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "cfproc:PortKey a owl:Class ." .
+  cfproc:portKey skos:definition "port Key: rdf:Property resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use portKey in the cf_concept_processing contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "cfproc:portKey a rdf:Property ." .
+  cfproc:Input skos:definition "Input: cf:ControlledValue resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use Input in the cf_concept_processing contract as cf:ControlledValue; its identity is stable independently of a running installation." ; skos:example "cfproc:Input a cf:ControlledValue ." .
+  cfproc:Output skos:definition "Output: cf:ControlledValue resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use Output in the cf_concept_processing contract as cf:ControlledValue; its identity is stable independently of a running installation." ; skos:example "cfproc:Output a cf:ControlledValue ." .
+  cfproc:Parameter skos:definition "Parameter: cf:ControlledValue resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use Parameter in the cf_concept_processing contract as cf:ControlledValue; its identity is stable independently of a running installation." ; skos:example "cfproc:Parameter a cf:ControlledValue ." .
+  cfproc:PipelineNode skos:definition "Pipeline Node: owl:Class resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use PipelineNode in the cf_concept_processing contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "cfproc:PipelineNode a owl:Class ." .
+  cfproc:RunTarget skos:definition "Run Target: owl:Class resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use RunTarget in the cf_concept_processing contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "cfproc:RunTarget a owl:Class ." .
+  cfproc:ProcessingConnection skos:definition "Processing Connection: owl:Class resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use ProcessingConnection in the cf_concept_processing contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "cfproc:ProcessingConnection a owl:Class ." .
+  cfproc:hasNode skos:definition "has Node: rdf:Property resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use hasNode in the cf_concept_processing contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "cfproc:hasNode a rdf:Property ." .
+  cfproc:runs skos:definition "runs: rdf:Property resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use runs in the cf_concept_processing contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "cfproc:runs a rdf:Property ." .
+  cfproc:hasPortKey skos:scopeNote "Use hasPortKey in the cf_concept_processing contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "cfproc:hasPortKey a rdf:Property ." .
+  cfproc:hasPipelineNode skos:scopeNote "Use hasPipelineNode in the cf_concept_processing contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "cfproc:hasPipelineNode a rdf:Property ." .
+  cfproc:hasRunTarget skos:scopeNote "Use hasRunTarget in the cf_concept_processing contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "cfproc:hasRunTarget a rdf:Property ." .
+  cfproc:hasProcessingConnection skos:scopeNote "Use hasProcessingConnection in the cf_concept_processing contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "cfproc:hasProcessingConnection a rdf:Property ." .
+}
+
+cfproc:ProcessingCompatibilityVocabulary {
+  cfproc:portKey rdfs:seeAlso cfproc:hasPortKey .
+  cfproc:hasNode rdfs:seeAlso cfproc:hasPipelineNode .
+  cfproc:runs rdfs:seeAlso cfproc:hasRunTarget .
+}
+cfproc:ProcessingEndpointVocabulary {
+cfproc:DataProcessingConceptDomain cf:definesAttribute cfproc:ConnectionSourceNodeReference ; cf:definesRelation cfproc:hasConnectionSourceNodeReference .
+cfproc:ConnectionSourceNodeReference a owl:Class, cf:Attribute ; skos:prefLabel "ConnectionSourceNodeReference" ; skos:definition "Source node occurrence of a flat connection." ; skos:scopeNote "Bounded flat DAG candidate; optional on drafts, required by execution validation." ; skos:example "A typed ConnectionSourceNodeReference descriptor carries rdf:value." .
+cfproc:hasConnectionSourceNodeReference a rdf:Property, cf:Relation ; rdfs:domain cfproc:ProcessingConnection ; rdfs:range cfproc:ConnectionSourceNodeReference ; skos:prefLabel "has ConnectionSourceNodeReference" ; skos:definition "Binds the owned ConnectionSourceNodeReference descriptor." ; skos:scopeNote "No cross-domain relation or runtime transport is introduced." ; skos:example "A ProcessingConnection uses hasConnectionSourceNodeReference." .
+cfproc:DataProcessingConceptDomain cf:definesAttribute cfproc:ConnectionSourcePortReference ; cf:definesRelation cfproc:hasConnectionSourcePortReference .
+cfproc:ConnectionSourcePortReference a owl:Class, cf:Attribute ; skos:prefLabel "ConnectionSourcePortReference" ; skos:definition "Output port on the source occurrence unit." ; skos:scopeNote "Bounded flat DAG candidate; optional on drafts, required by execution validation." ; skos:example "A typed ConnectionSourcePortReference descriptor carries rdf:value." .
+cfproc:hasConnectionSourcePortReference a rdf:Property, cf:Relation ; rdfs:domain cfproc:ProcessingConnection ; rdfs:range cfproc:ConnectionSourcePortReference ; skos:prefLabel "has ConnectionSourcePortReference" ; skos:definition "Binds the owned ConnectionSourcePortReference descriptor." ; skos:scopeNote "No cross-domain relation or runtime transport is introduced." ; skos:example "A ProcessingConnection uses hasConnectionSourcePortReference." .
+cfproc:DataProcessingConceptDomain cf:definesAttribute cfproc:ConnectionTargetNodeReference ; cf:definesRelation cfproc:hasConnectionTargetNodeReference .
+cfproc:ConnectionTargetNodeReference a owl:Class, cf:Attribute ; skos:prefLabel "ConnectionTargetNodeReference" ; skos:definition "Target node occurrence of a flat connection." ; skos:scopeNote "Bounded flat DAG candidate; optional on drafts, required by execution validation." ; skos:example "A typed ConnectionTargetNodeReference descriptor carries rdf:value." .
+cfproc:hasConnectionTargetNodeReference a rdf:Property, cf:Relation ; rdfs:domain cfproc:ProcessingConnection ; rdfs:range cfproc:ConnectionTargetNodeReference ; skos:prefLabel "has ConnectionTargetNodeReference" ; skos:definition "Binds the owned ConnectionTargetNodeReference descriptor." ; skos:scopeNote "No cross-domain relation or runtime transport is introduced." ; skos:example "A ProcessingConnection uses hasConnectionTargetNodeReference." .
+cfproc:DataProcessingConceptDomain cf:definesAttribute cfproc:ConnectionTargetPortReference ; cf:definesRelation cfproc:hasConnectionTargetPortReference .
+cfproc:ConnectionTargetPortReference a owl:Class, cf:Attribute ; skos:prefLabel "ConnectionTargetPortReference" ; skos:definition "Input port on the target occurrence unit." ; skos:scopeNote "Bounded flat DAG candidate; optional on drafts, required by execution validation." ; skos:example "A typed ConnectionTargetPortReference descriptor carries rdf:value." .
+cfproc:hasConnectionTargetPortReference a rdf:Property, cf:Relation ; rdfs:domain cfproc:ProcessingConnection ; rdfs:range cfproc:ConnectionTargetPortReference ; skos:prefLabel "has ConnectionTargetPortReference" ; skos:definition "Binds the owned ConnectionTargetPortReference descriptor." ; skos:scopeNote "No cross-domain relation or runtime transport is introduced." ; skos:example "A ProcessingConnection uses hasConnectionTargetPortReference." .
+cfproc:DataProcessingConceptDomain cf:definesAttribute cfproc:PortSemanticType ; cf:definesRelation cfproc:hasPortSemanticType .
+cfproc:PortSemanticType a owl:Class, cf:Attribute ; skos:prefLabel "PortSemanticType" ; skos:definition "Reference to a shared DataContract revision, or a legacy exact opaque symbolic type; no implicit coercion or ABI inference." ; skos:scopeNote "Bounded flat DAG candidate; optional on drafts, required by execution validation." ; skos:example "A typed PortSemanticType descriptor carries rdf:value." .
+cfproc:hasPortSemanticType a rdf:Property, cf:Relation ; rdfs:domain cfproc:Port ; rdfs:range cfproc:PortSemanticType ; skos:prefLabel "has PortSemanticType" ; skos:definition "Binds the owned PortSemanticType descriptor." ; skos:scopeNote "No cross-domain relation or runtime transport is introduced." ; skos:example "A Port uses hasPortSemanticType." .
+cfproc:DataProcessingConceptDomain cf:definesAttribute cfproc:PortRequired ; cf:definesRelation cfproc:hasPortRequired .
+cfproc:PortRequired a owl:Class, cf:Attribute ; skos:prefLabel "PortRequired" ; skos:definition "Whether an input must be connected for execution eligibility." ; skos:scopeNote "Bounded flat DAG candidate; optional on drafts, required by execution validation." ; skos:example "A typed PortRequired descriptor carries rdf:value." .
+cfproc:hasPortRequired a rdf:Property, cf:Relation ; rdfs:domain cfproc:Port ; rdfs:range cfproc:PortRequired ; skos:prefLabel "has PortRequired" ; skos:definition "Binds the owned PortRequired descriptor." ; skos:scopeNote "No cross-domain relation or runtime transport is introduced." ; skos:example "A Port uses hasPortRequired." .
+}
+
+cf:ProcessingBoundaryVocabulary {
+cf:DataProcessingConceptDomain cf:definesAttribute cf:PipelineBoundaryMapping ; cf:definesRelation cf:hasPipelineBoundaryMapping .
+cf:PipelineBoundaryMapping a owl:Class, cf:Attribute ; skos:prefLabel "PipelineBoundaryMapping" ; skos:definition "A frozen pipeline boundary port mapped to one contextual internal node port." ; skos:scopeNote "POST-37B candidate; mappings resolve in occurrence context, never global node identity." ; skos:example "See the nested pipeline fixtures in test_pipeline_occurrences.py." .
+cf:hasPipelineBoundaryMapping a rdf:Property, cf:Relation ; rdfs:domain cf:ProcessingUnit ; rdfs:range cf:PipelineBoundaryMapping ; skos:prefLabel "PipelineBoundaryMapping" ; skos:definition "A frozen pipeline boundary port mapped to one contextual internal node port." ; skos:scopeNote "POST-37B candidate; mappings resolve in occurrence context, never global node identity." ; skos:example "See the nested pipeline fixtures in test_pipeline_occurrences.py." .
+cf:DataProcessingConceptDomain cf:definesAttribute cf:BoundaryExternalPortReference ; cf:definesRelation cf:hasBoundaryExternalPortReference .
+cf:BoundaryExternalPortReference a owl:Class, cf:Attribute ; skos:prefLabel "BoundaryExternalPortReference" ; skos:definition "External port owned by this pipeline." ; skos:scopeNote "POST-37B candidate; mappings resolve in occurrence context, never global node identity." ; skos:example "See the nested pipeline fixtures in test_pipeline_occurrences.py." .
+cf:hasBoundaryExternalPortReference a rdf:Property, cf:Relation ; rdfs:domain cf:PipelineBoundaryMapping ; rdfs:range cf:BoundaryExternalPortReference ; skos:prefLabel "BoundaryExternalPortReference" ; skos:definition "External port owned by this pipeline." ; skos:scopeNote "POST-37B candidate; mappings resolve in occurrence context, never global node identity." ; skos:example "See the nested pipeline fixtures in test_pipeline_occurrences.py." .
+cf:DataProcessingConceptDomain cf:definesAttribute cf:BoundaryNodeReference ; cf:definesRelation cf:hasBoundaryNodeReference .
+cf:BoundaryNodeReference a owl:Class, cf:Attribute ; skos:prefLabel "BoundaryNodeReference" ; skos:definition "Direct child occurrence node, resolved under the complete parent chain." ; skos:scopeNote "POST-37B candidate; mappings resolve in occurrence context, never global node identity." ; skos:example "See the nested pipeline fixtures in test_pipeline_occurrences.py." .
+cf:hasBoundaryNodeReference a rdf:Property, cf:Relation ; rdfs:domain cf:PipelineBoundaryMapping ; rdfs:range cf:BoundaryNodeReference ; skos:prefLabel "BoundaryNodeReference" ; skos:definition "Direct child occurrence node, resolved under the complete parent chain." ; skos:scopeNote "POST-37B candidate; mappings resolve in occurrence context, never global node identity." ; skos:example "See the nested pipeline fixtures in test_pipeline_occurrences.py." .
+cf:DataProcessingConceptDomain cf:definesAttribute cf:BoundaryInternalPortReference ; cf:definesRelation cf:hasBoundaryInternalPortReference .
+cf:BoundaryInternalPortReference a owl:Class, cf:Attribute ; skos:prefLabel "BoundaryInternalPortReference" ; skos:definition "Internal port of that child unit." ; skos:scopeNote "POST-37B candidate; mappings resolve in occurrence context, never global node identity." ; skos:example "See the nested pipeline fixtures in test_pipeline_occurrences.py." .
+cf:hasBoundaryInternalPortReference a rdf:Property, cf:Relation ; rdfs:domain cf:PipelineBoundaryMapping ; rdfs:range cf:BoundaryInternalPortReference ; skos:prefLabel "BoundaryInternalPortReference" ; skos:definition "Internal port of that child unit." ; skos:scopeNote "POST-37B candidate; mappings resolve in occurrence context, never global node identity." ; skos:example "See the nested pipeline fixtures in test_pipeline_occurrences.py." .
+}

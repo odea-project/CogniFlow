@@ -1,0 +1,38 @@
+@prefix cf: <https://cogniflow.odea-project.org/cf#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+cf:SemanticDocumentationShapes {
+
+    cf:DocumentedSemanticResourceShape
+        a sh:NodeShape, cf:Shape ;
+        skos:prefLabel "documented semantic resource shape" ;
+        skos:definition "Requires every Cogniflow-owned named semantic resource to provide a definition, a scope note, and an example." ;
+        skos:scopeNote "Use this shape as a semantic documentation quality invariant for Cogniflow-owned named resources, but not external vocabulary terms or blank nodes." ;
+        skos:example "A concept such as cf:ConceptDomain should state what it means, where it should be used, and provide a concrete usage example." ;
+
+        sh:targetSubjectsOf rdf:type ;
+
+        sh:sparql [
+            sh:message "Cogniflow-owned named semantic resources must provide skos:definition, skos:scopeNote, and skos:example." ;
+            sh:select """
+              PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+              SELECT $this
+              WHERE {
+                FILTER(
+                  STRSTARTS(STR($this), "https://cogniflow.odea-project.org/cf#") ||
+                  STRSTARTS(STR($this), "urn:cogniflow:") ||
+                  STRSTARTS(STR($this), "urn:cf:")
+                )
+
+                FILTER(
+                  NOT EXISTS { $this skos:definition ?definition . } ||
+                  NOT EXISTS { $this skos:scopeNote ?scopeNote . } ||
+                  NOT EXISTS { $this skos:example ?example . }
+                )
+              }
+            """ ;
+        ] .
+}

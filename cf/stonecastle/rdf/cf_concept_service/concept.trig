@@ -1,0 +1,547 @@
+@prefix cf: <https://cogniflow.odea-project.org/cf#> .
+@prefix cfservice: <https://cogniflow.odea-project.org/cf#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+cfservice:ServiceConceptDomain {
+    cfservice:ServiceConceptDomain
+        a cf:ConceptDomain ;
+        cf:definesConcept cfservice:Service ;
+        cf:definesAttribute
+            cfservice:ServiceOperation,
+            cfservice:ServiceClient,
+            cfservice:ServiceGateway,
+            cfservice:ServiceProtocol,
+            cfservice:ToolName,
+            cfservice:ToolTitle,
+            cfservice:ToolDescription,
+            cfservice:InputSchema,
+            cfservice:OutputSchema,
+            cfservice:OperationCapability,
+            cfservice:OperationConstraint,
+            cfservice:ConstraintPredicate,
+            cfservice:ConstraintObjectValue,
+            cfservice:ConstraintLiteralValue,
+            cfservice:ServiceInterface,
+            cfservice:ServiceInput,
+            cfservice:ServiceParameter,
+            cfservice:ServiceOutput,
+            cfservice:ServiceArgumentKey,
+            cfservice:ServiceValueKind,
+            cfservice:ServiceRequiredFlag,
+            cfservice:ServiceDefaultValue,
+            cfservice:ServiceDescription,
+            cfservice:ServiceSemanticType,
+            cfservice:ExecutionAffordance,
+            cfservice:ExecutorProtocol,
+            cfservice:ExecutorModule,
+            cfservice:ExecutorFunction ;
+        cf:definesRelation
+            cfservice:hasServiceOperation,
+            cfservice:hasServiceClient,
+            cfservice:hasServiceGateway,
+            cfservice:hasServiceProtocol,
+            cfservice:hasToolName,
+            cfservice:hasToolTitle,
+            cfservice:hasToolDescription,
+            cfservice:hasInputSchema,
+            cfservice:hasOutputSchema,
+            cfservice:hasOperationCapability,
+            cfservice:hasOperationConstraint,
+            cfservice:hasConstraintPredicate,
+            cfservice:hasConstraintObjectValue,
+            cfservice:hasConstraintLiteralValue,
+            cfservice:hasServiceInterface,
+            cfservice:hasServiceInput,
+            cfservice:hasServiceParameter,
+            cfservice:hasServiceOutput,
+            cfservice:hasArgumentKey,
+            cfservice:hasValueKind,
+            cfservice:hasRequiredFlag,
+            cfservice:hasDefaultValue,
+            cfservice:hasServiceDescription,
+            cfservice:hasServiceSemanticType,
+            cfservice:hasExecutionAffordance,
+            cfservice:hasExecutorProtocol,
+            cfservice:hasExecutorModule,
+            cfservice:hasExecutorFunction ;
+        cf:definesControlledValue cfservice:McpProtocol, cfservice:PythonFunctionExecutorV1 ;
+        cf:definesShape cfservice:ServiceConceptShape, cfservice:ServiceInstanceShape, cfservice:ServiceOperationShape, cfservice:OperationConstraintShape ;
+        skos:prefLabel "Cogniflow service concept domain" ;
+        skos:definition "Concept domain for semantic service specifications and their clients, gateways, protocols, operations, schemas, capabilities, and constraints." ;
+        skos:scopeNote "Use this domain to describe durable service specifications. Runtime dispatch mechanics and provider execution bindings are outside this concept domain." ;
+        skos:example "A validation service can contain a service operation with tool metadata and constraints, while an MCP gateway service can contain a gateway, protocol, and gateway operation." .
+
+    cfservice:Service
+        a owl:Class, cf:Concept ;
+        skos:prefLabel "service" ;
+        skos:definition "A semantic specification for a Cogniflow service, described through structured attributes such as operations, clients, gateways, and protocols." ;
+        skos:scopeNote "Use service as the central concept for concrete service descriptions. Put operation, client, gateway, and protocol details in attributes of the service." ;
+        skos:example "A package validation service can be represented as a service with one validation operation." .
+
+    cfservice:ServiceOperation
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "service operation" ;
+        skos:definition "Structured attribute representing an operation of a service." ;
+        skos:scopeNote "Use this attribute for operation-level tool metadata, schemas, capabilities, and constraints." ;
+        skos:example "A validation operation can be attached to a service with cfservice:hasServiceOperation." .
+
+    cfservice:ServiceClient
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "service client" ;
+        skos:definition "Structured attribute representing a client surface for calling services." ;
+        skos:scopeNote "Use this attribute to describe client-side service access, not backend resolution or dispatch internals." ;
+        skos:example "A Python package that calls services over MCP can contribute a service specification with a service-client attribute." .
+
+    cfservice:ServiceGateway
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "service gateway" ;
+        skos:definition "Structured attribute representing a gateway surface through which service calls are exposed." ;
+        skos:scopeNote "Use this attribute for protocol boundary descriptions such as an MCP gateway." ;
+        skos:example "An MCP server can contribute a service specification with a service-gateway attribute." .
+
+    cfservice:ServiceProtocol
+        a owl:Class, cf:Attribute ;
+        cf:allowedValue cfservice:McpProtocol ;
+        skos:prefLabel "service protocol" ;
+        skos:definition "Attribute representing the protocol used by a service client, gateway, or service specification." ;
+        skos:scopeNote "Use controlled values such as cfservice:McpProtocol as values of service-protocol attribute nodes." ;
+        skos:example "A service protocol attribute can carry cfservice:McpProtocol." .
+
+    cfservice:ToolName
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "tool name" ;
+        skos:definition "Stable machine-readable name used when a service operation is projected as a tool." ;
+        skos:scopeNote "Use this attribute for tool identifiers such as MCP or API operation names." ;
+        skos:example "A tool name attribute can carry cf_call_service." .
+
+    cfservice:ToolTitle
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "tool title" ;
+        skos:definition "Human-readable title for a service operation when presented as a tool." ;
+        skos:scopeNote "Use this attribute for display labels rather than stable machine identifiers." ;
+        skos:example "A tool title attribute can carry Validate package." .
+
+    cfservice:ToolDescription
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "tool description" ;
+        skos:definition "Human-readable description of what a service operation does when projected as a tool." ;
+        skos:scopeNote "Use this attribute for concise consumer-facing operation descriptions." ;
+        skos:example "A tool description can explain that the operation checks a package against a template." .
+
+    cfservice:InputSchema
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "input schema" ;
+        skos:definition "Structured attribute representing the accepted input schema for a service operation." ;
+        skos:scopeNote "Deprecated compatibility metadata. New service operations should use ServiceInterface, ServiceInput, ServiceParameter, and ServiceOutput instead of service-specific JSON Schemas." ;
+        skos:example "An input schema can describe the request object accepted by a validation operation." .
+
+    cfservice:OutputSchema
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "output schema" ;
+        skos:definition "Structured attribute representing the produced output schema for a service operation." ;
+        skos:scopeNote "Deprecated compatibility metadata. New service operations should use ServiceInterface, ServiceInput, ServiceParameter, and ServiceOutput instead of service-specific JSON Schemas." ;
+        skos:example "An output schema can describe a validation report." .
+
+    cfservice:OperationCapability
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "operation capability" ;
+        skos:definition "Attribute representing a capability offered by a service operation." ;
+        skos:scopeNote "Use this attribute for semantic capability matching during operation discovery." ;
+        skos:example "An operation capability can state that an operation validates packages." .
+
+    cfservice:OperationConstraint
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "operation constraint" ;
+        skos:definition "Structured attribute representing one semantic constraint used to select or describe a service operation." ;
+        skos:scopeNote "Use this attribute to group a constraint predicate with either an object value or literal value." ;
+        skos:example "An operation constraint can require a specific package-template name." .
+
+    cfservice:ConstraintPredicate
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "constraint predicate" ;
+        skos:definition "Attribute representing the RDF predicate constrained by an operation constraint." ;
+        skos:scopeNote "Use this attribute inside operation constraints to identify the constrained semantic property." ;
+        skos:example "A constraint predicate can identify the package-template-name relation being constrained." .
+
+    cfservice:ConstraintObjectValue
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "constraint object value" ;
+        skos:definition "Attribute representing an IRI object value required by an operation constraint." ;
+        skos:scopeNote "Use this attribute when the constrained value is a resource rather than a literal." ;
+        skos:example "A constraint object value can point to a controlled value or package resource." .
+
+    cfservice:ConstraintLiteralValue
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "constraint literal value" ;
+        skos:definition "Attribute representing a literal value required by an operation constraint." ;
+        skos:scopeNote "Use this attribute when the constrained value is represented as a literal." ;
+        skos:example "A constraint literal value can carry a package template name." .
+
+    cfservice:ServiceInterface
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "service interface" ;
+        skos:definition "Structured service-operation interface expressed as semantic inputs, parameters, and outputs." ;
+        skos:scopeNote "Use this as the source of truth for operation-specific arguments instead of service-specific JSON Schema." ;
+        skos:example "An addition interface declares inputs a and b and output result." .
+
+    cfservice:ServiceInput
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "service input" ;
+        skos:definition "Structured input accepted by a service operation." ;
+        skos:scopeNote "Use input for data passed to the executor after operation selection." ;
+        skos:example "An addition operation has input a." .
+
+    cfservice:ServiceParameter
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "service parameter" ;
+        skos:definition "Structured parameter accepted by a service operation." ;
+        skos:scopeNote "Use parameter for execution options that are not operation-selection constraints." ;
+        skos:example "A validation operation has repository_root as a parameter." .
+
+    cfservice:ServiceOutput
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "service output" ;
+        skos:definition "Structured output produced by a service operation." ;
+        skos:scopeNote "Use output declarations to describe result envelope entries." ;
+        skos:example "An addition operation has output result." .
+
+    cfservice:ServiceArgumentKey
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "service argument key" ;
+        skos:definition "Stable key for a service input, parameter, or output." ;
+        skos:scopeNote "Use this attribute node with rdf:value containing the envelope key string." ;
+        skos:example "An input key can be package_path." .
+
+    cfservice:ServiceValueKind
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "service value kind" ;
+        skos:definition "Value-envelope kind accepted or produced by a service argument." ;
+        skos:scopeNote "Initial services should use the json kind." ;
+        skos:example "A numeric addition input has value kind json." .
+
+    cfservice:ServiceRequiredFlag
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "service required flag" ;
+        skos:definition "Boolean flag indicating whether an input or parameter is required." ;
+        skos:scopeNote "Required inputs and parameters must be present in the universal call envelope." ;
+        skos:example "Input a has required flag true." .
+
+    cfservice:ServiceDefaultValue
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "service default value" ;
+        skos:definition "Default value for an optional service parameter." ;
+        skos:scopeNote "Use only when an omitted parameter has a semantic default." ;
+        skos:example "A timeout parameter can declare a default value." .
+
+    cfservice:ServiceDescription
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "service description" ;
+        skos:definition "Human-readable description for an interface argument." ;
+        skos:scopeNote "Use to document an input, parameter, or output." ;
+        skos:example "package_path describes the package root to validate." .
+
+    cfservice:ServiceSemanticType
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "service semantic type" ;
+        skos:definition "Semantic type associated with a service argument." ;
+        skos:scopeNote "Use rdf:value to reference the same shared DataContract revision as Processing PortSemanticType, or retain legacy opaque meanings. Argument identity and the JSON executor envelope remain independent." ;
+        skos:example "A package_path input can point to a package-path semantic type." .
+
+    cfservice:ExecutionAffordance
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "execution affordance" ;
+        skos:definition "Controlled execution description for a service operation." ;
+        skos:scopeNote "Use this to declare how the authority may execute an operation after semantic resolution." ;
+        skos:example "A Python operation uses PythonFunctionExecutorV1 with a module and function." .
+
+    cfservice:ExecutorProtocol
+        a owl:Class, cf:Attribute ;
+        cf:allowedValue cfservice:PythonFunctionExecutorV1 ;
+        skos:prefLabel "executor protocol" ;
+        skos:definition "Controlled executor protocol for an execution affordance." ;
+        skos:scopeNote "Use controlled values such as PythonFunctionExecutorV1." ;
+        skos:example "executor_protocol rdf:value cfservice:PythonFunctionExecutorV1." .
+
+    cfservice:ExecutorModule
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "executor module" ;
+        skos:definition "Python module containing an executor function." ;
+        skos:scopeNote "Use with PythonFunctionExecutorV1." ;
+        skos:example "cf_package_example_arithmetic.service_executor." .
+
+    cfservice:ExecutorFunction
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "executor function" ;
+        skos:definition "Function name to call inside the executor module." ;
+        skos:scopeNote "Use with PythonFunctionExecutorV1." ;
+        skos:example "execute." .
+
+    cfservice:hasServiceOperation
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:Service ;
+        rdfs:range cfservice:ServiceOperation ;
+        skos:prefLabel "has service operation" ;
+        skos:definition "Links a service to one of its service-operation attributes." ;
+        skos:scopeNote "Use this relation to attach invokable operation specifications to a service." ;
+        skos:example "svc:package_validation cfservice:hasServiceOperation svc:validate_package." .
+
+    cfservice:hasServiceClient
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:Service ;
+        rdfs:range cfservice:ServiceClient ;
+        skos:prefLabel "has service client" ;
+        skos:definition "Links a service to one of its service-client attributes." ;
+        skos:scopeNote "Use this relation to attach client access specifications to a service." ;
+        skos:example "svc:client_service cfservice:hasServiceClient svc:python_client." .
+
+    cfservice:hasServiceGateway
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:Service ;
+        rdfs:range cfservice:ServiceGateway ;
+        skos:prefLabel "has service gateway" ;
+        skos:definition "Links a service to one of its service-gateway attributes." ;
+        skos:scopeNote "Use this relation to attach gateway access specifications to a service." ;
+        skos:example "svc:mcp_gateway cfservice:hasServiceGateway svc:gateway." .
+
+    cfservice:hasServiceProtocol
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:Service ;
+        rdfs:range cfservice:ServiceProtocol ;
+        skos:prefLabel "has service protocol" ;
+        skos:definition "Links a service, service client, or service gateway to a protocol attribute." ;
+        skos:scopeNote "Use this relation to state the protocol associated with a service specification or one of its access surfaces." ;
+        skos:example "svc:mcp_gateway cfservice:hasServiceProtocol svc:mcp_protocol." .
+
+    cfservice:hasToolName
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:ServiceOperation ;
+        rdfs:range cfservice:ToolName ;
+        skos:prefLabel "has tool name" ;
+        skos:definition "Links a service operation to its tool-name attribute." ;
+        skos:scopeNote "Use this relation to attach the stable machine-readable tool identifier to a service operation." ;
+        skos:example "svc:call_service cfservice:hasToolName svc:call_service_tool_name." .
+
+    cfservice:hasToolTitle
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:ServiceOperation ;
+        rdfs:range cfservice:ToolTitle ;
+        skos:prefLabel "has tool title" ;
+        skos:definition "Links a service operation to its tool-title attribute." ;
+        skos:scopeNote "Use this relation to attach a short human-readable display title to a service operation." ;
+        skos:example "svc:call_service cfservice:hasToolTitle svc:call_service_tool_title." .
+
+    cfservice:hasToolDescription
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:ServiceOperation ;
+        rdfs:range cfservice:ToolDescription ;
+        skos:prefLabel "has tool description" ;
+        skos:definition "Links a service operation to its tool-description attribute." ;
+        skos:scopeNote "Use this relation to attach the description exposed to tool consumers." ;
+        skos:example "svc:call_service cfservice:hasToolDescription svc:call_service_tool_description." .
+
+    cfservice:hasInputSchema
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:ServiceOperation ;
+        rdfs:range cfservice:InputSchema ;
+        skos:prefLabel "has input schema" ;
+        skos:definition "Links a service operation to its input-schema attribute." ;
+        skos:scopeNote "Use this relation to attach the machine-readable input schema." ;
+        skos:example "svc:call_service cfservice:hasInputSchema svc:call_service_input_schema." .
+
+    cfservice:hasOutputSchema
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:ServiceOperation ;
+        rdfs:range cfservice:OutputSchema ;
+        skos:prefLabel "has output schema" ;
+        skos:definition "Links a service operation to its output-schema attribute." ;
+        skos:scopeNote "Use this relation to attach an optional machine-readable output schema." ;
+        skos:example "svc:call_service cfservice:hasOutputSchema svc:call_service_output_schema." .
+
+    cfservice:hasOperationCapability
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:ServiceOperation ;
+        rdfs:range cfservice:OperationCapability ;
+        skos:prefLabel "has operation capability" ;
+        skos:definition "Links a service operation to one of its operation-capability attributes." ;
+        skos:scopeNote "Use this relation for primary semantic operation matching." ;
+        skos:example "svc:validate_package cfservice:hasOperationCapability svc:validate_package_capability." .
+
+    cfservice:hasOperationConstraint
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:ServiceOperation ;
+        rdfs:range cfservice:OperationConstraint ;
+        skos:prefLabel "has operation constraint" ;
+        skos:definition "Links a service operation to one of its operation-constraint attributes." ;
+        skos:scopeNote "Use this relation for additional semantic selection constraints." ;
+        skos:example "svc:validate_package cfservice:hasOperationConstraint svc:template_name_constraint." .
+
+    cfservice:hasConstraintPredicate
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:OperationConstraint ;
+        rdfs:range cfservice:ConstraintPredicate ;
+        skos:prefLabel "has constraint predicate" ;
+        skos:definition "Links an operation constraint to its constraint-predicate attribute." ;
+        skos:scopeNote "Use this relation to identify which semantic predicate is constrained." ;
+        skos:example "svc:template_name_constraint cfservice:hasConstraintPredicate svc:template_name_predicate." .
+
+    cfservice:hasConstraintObjectValue
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:OperationConstraint ;
+        rdfs:range cfservice:ConstraintObjectValue ;
+        skos:prefLabel "has constraint object value" ;
+        skos:definition "Links an operation constraint to its object-value attribute." ;
+        skos:scopeNote "Use this relation when the constrained value is an IRI resource." ;
+        skos:example "svc:capability_constraint cfservice:hasConstraintObjectValue svc:capability_value." .
+
+    cfservice:hasConstraintLiteralValue
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:OperationConstraint ;
+        rdfs:range cfservice:ConstraintLiteralValue ;
+        skos:prefLabel "has constraint literal value" ;
+        skos:definition "Links an operation constraint to its literal-value attribute." ;
+        skos:scopeNote "Use this relation when the constrained value is a literal." ;
+        skos:example "svc:template_name_constraint cfservice:hasConstraintLiteralValue svc:template_name_value." .
+
+    cfservice:hasServiceInterface
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:ServiceOperation ;
+        rdfs:range cfservice:ServiceInterface ;
+        skos:prefLabel "has service interface" ;
+        skos:definition "Links a service operation to its semantic service interface." ;
+        skos:scopeNote "Use this relation to attach inputs, parameters, and outputs." ;
+        skos:example "svc:add cfservice:hasServiceInterface svc:add_interface." .
+
+    cfservice:hasServiceInput
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:ServiceInterface ;
+        rdfs:range cfservice:ServiceInput ;
+        skos:prefLabel "has service input" ;
+        skos:definition "Links a service interface to one input." ;
+        skos:scopeNote "Use this relation for data passed to executors." ;
+        skos:example "svc:add_interface cfservice:hasServiceInput svc:a." .
+
+    cfservice:hasServiceParameter
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:ServiceInterface ;
+        rdfs:range cfservice:ServiceParameter ;
+        skos:prefLabel "has service parameter" ;
+        skos:definition "Links a service interface to one parameter." ;
+        skos:scopeNote "Use this relation for non-selection execution options." ;
+        skos:example "svc:validate_interface cfservice:hasServiceParameter svc:repository_root." .
+
+    cfservice:hasServiceOutput
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:ServiceInterface ;
+        rdfs:range cfservice:ServiceOutput ;
+        skos:prefLabel "has service output" ;
+        skos:definition "Links a service interface to one output." ;
+        skos:scopeNote "Use this relation to describe result envelope outputs." ;
+        skos:example "svc:add_interface cfservice:hasServiceOutput svc:result." .
+
+    cfservice:hasArgumentKey
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:ServiceInput ;
+        rdfs:range cfservice:ServiceArgumentKey ;
+        skos:prefLabel "has argument key" ;
+        skos:definition "Links an input, parameter, or output to its envelope key." ;
+        skos:scopeNote "Use on service input, parameter, or output nodes." ;
+        skos:example "svc:a cfservice:hasArgumentKey svc:a_key." .
+
+    cfservice:hasValueKind
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:ServiceInput ;
+        rdfs:range cfservice:ServiceValueKind ;
+        skos:prefLabel "has value kind" ;
+        skos:definition "Links an input, parameter, or output to its value-envelope kind." ;
+        skos:scopeNote "Use json for initial services." ;
+        skos:example "svc:a cfservice:hasValueKind svc:a_kind." .
+
+    cfservice:hasRequiredFlag
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:ServiceInput ;
+        rdfs:range cfservice:ServiceRequiredFlag ;
+        skos:prefLabel "has required flag" ;
+        skos:definition "Links an input or parameter to its required flag." ;
+        skos:scopeNote "Required true means the call envelope must include the key." ;
+        skos:example "svc:a cfservice:hasRequiredFlag svc:a_required." .
+
+    cfservice:hasDefaultValue
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:ServiceParameter ;
+        rdfs:range cfservice:ServiceDefaultValue ;
+        skos:prefLabel "has default value" ;
+        skos:definition "Links an optional parameter to its default value." ;
+        skos:scopeNote "Use only when the default is semantically defined." ;
+        skos:example "svc:timeout cfservice:hasDefaultValue svc:timeout_default." .
+
+    cfservice:hasServiceDescription
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:ServiceInput ;
+        rdfs:range cfservice:ServiceDescription ;
+        skos:prefLabel "has service description" ;
+        skos:definition "Links an argument to its human-readable description." ;
+        skos:scopeNote "Use on service input, parameter, or output nodes." ;
+        skos:example "svc:path cfservice:hasServiceDescription svc:path_description." .
+
+    cfservice:hasServiceSemanticType
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:ServiceInput ;
+        rdfs:range cfservice:ServiceSemanticType ;
+        skos:prefLabel "has service semantic type" ;
+        skos:definition "Links an argument to a domain semantic type." ;
+        skos:scopeNote "Use this to add semantics without changing the envelope." ;
+        skos:example "svc:path cfservice:hasServiceSemanticType svc:package_path_type." .
+
+    cfservice:hasExecutionAffordance
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:ServiceOperation ;
+        rdfs:range cfservice:ExecutionAffordance ;
+        skos:prefLabel "has execution affordance" ;
+        skos:definition "Links a service operation to its controlled execution affordance." ;
+        skos:scopeNote "Use this after selection to execute generically." ;
+        skos:example "svc:add cfservice:hasExecutionAffordance svc:add_execution." .
+
+    cfservice:hasExecutorProtocol
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:ExecutionAffordance ;
+        rdfs:range cfservice:ExecutorProtocol ;
+        skos:prefLabel "has executor protocol" ;
+        skos:definition "Links an execution affordance to its controlled protocol." ;
+        skos:scopeNote "Use PythonFunctionExecutorV1 for Python function execution." ;
+        skos:example "svc:exec cfservice:hasExecutorProtocol svc:exec_protocol." .
+
+    cfservice:hasExecutorModule
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:ExecutionAffordance ;
+        rdfs:range cfservice:ExecutorModule ;
+        skos:prefLabel "has executor module" ;
+        skos:definition "Links an execution affordance to a Python module name." ;
+        skos:scopeNote "Use with PythonFunctionExecutorV1." ;
+        skos:example "svc:exec cfservice:hasExecutorModule svc:exec_module." .
+
+    cfservice:hasExecutorFunction
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfservice:ExecutionAffordance ;
+        rdfs:range cfservice:ExecutorFunction ;
+        skos:prefLabel "has executor function" ;
+        skos:definition "Links an execution affordance to a function name." ;
+        skos:scopeNote "Use with PythonFunctionExecutorV1." ;
+        skos:example "svc:exec cfservice:hasExecutorFunction svc:exec_function." .
+
+    cfservice:McpProtocol
+        a cf:ControlledValue ;
+        skos:prefLabel "MCP protocol" ;
+        skos:definition "Controlled value representing the Model Context Protocol as a service access protocol." ;
+        skos:scopeNote "Use this value as rdf:value of a cfservice:ServiceProtocol attribute node." ;
+        skos:example "svc:mcp_protocol rdf:value cfservice:McpProtocol." .
+
+    cfservice:PythonFunctionExecutorV1
+        a cf:ControlledValue ;
+        skos:prefLabel "Python function executor v1" ;
+        skos:definition "Controlled executor protocol for invoking a Python module function with a universal executor request envelope." ;
+        skos:scopeNote "The function receives cf.service.executor.v1 and returns cf.service.result.v1." ;
+        skos:example "executor_protocol rdf:value cfservice:PythonFunctionExecutorV1." .
+}

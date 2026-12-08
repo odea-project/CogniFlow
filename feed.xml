@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>CogniFlow News</title>
+    <description>Nachrichten und Veröffentlichungen aus dem CogniFlow-Förderprojekt.</description>
+    <language>de</language>
+    <link>https://cogniflow.odea-project.org/#news</link>
+    <atom:link href="https://cogniflow.odea-project.org/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>CogniFlow 0.1.28 auf PyPI</title>
+      <link>https://cogniflow.odea-project.org/#meldung-launcher-0-1-28</link>
+      <guid>https://cogniflow.odea-project.org/#meldung-launcher-0-1-28</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
+      <category>Release</category>
+      <description>Die öffentliche Distribution des CogniFlow-Launchers ist als Python-Paket verfügbar.</description>
+    </item>
+    <item>
+      <title>Posterpreis beim Mülheimer Wasseranalytischen Seminar</title>
+      <link>https://cogniflow.odea-project.org/#meldung-mwas-2026</link>
+      <guid>https://cogniflow.odea-project.org/#meldung-mwas-2026</guid>
+      <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
+      <category>Transfer</category>
+      <description>Der vorgestellte qAlgorithms-Workflow zur automatisierten Signalerkennung in HPLC-HRMS-Daten erhielt den zweiten Posterpreis.</description>
+    </item>
+    <item>
+      <title>Installationen interaktiv verwalten</title>
+      <link>https://cogniflow.odea-project.org/#meldung-entwicklungsbericht-w34</link>
+      <guid>https://cogniflow.odea-project.org/#meldung-entwicklungsbericht-w34</guid>
+      <pubDate>Sun, 23 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Entwicklung</category>
+      <description>Der öffentliche Wochenbericht dokumentiert die Einrichtung über eine Terminal-Oberfläche und die vollständige Deinstallation.</description>
+    </item>
+  </channel>
+</rss>

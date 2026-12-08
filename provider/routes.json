@@ -1,0 +1,29 @@
+{
+  "current": {
+    "ArtifactKind": "/cf/stonecastle/terms/provider/ArtifactKind-78c3c42002/",
+    "ArtifactShape": "/cf/stonecastle/terms/provider/ArtifactShape-acfa6b1a1b/",
+    "Compatibility": "/cf/stonecastle/terms/provider/Compatibility-19c5470f30/",
+    "CompatibilityDimension": "/cf/stonecastle/terms/provider/CompatibilityDimension-68fd590baa/",
+    "CompatibilityExpression": "/cf/stonecastle/terms/provider/CompatibilityExpression-e3c4e78568/",
+    "CompatibilityShape": "/cf/stonecastle/terms/provider/CompatibilityShape-2c89a93fe5/",
+    "InstallableArtifact": "/cf/stonecastle/terms/provider/InstallableArtifact-b21399d87e/",
+    "OwningPackage": "/cf/stonecastle/terms/provider/OwningPackage-b2eb8db8ac/",
+    "PlatformMachine": "/cf/stonecastle/terms/provider/PlatformMachine-7b79d7e3e4/",
+    "PlatformSystem": "/cf/stonecastle/terms/provider/PlatformSystem-35d75d3eb4/",
+    "Provider": "/cf/stonecastle/terms/provider/Provider-ddcb0b5389/",
+    "ProviderConceptDomain": "/cf/stonecastle/terms/provider/ProviderConceptDomain-855b9edc01/",
+    "ProviderConceptShape": "/cf/stonecastle/terms/provider/ProviderConceptShape-c006dc1bca/",
+    "ProviderInstanceShape": "/cf/stonecastle/terms/provider/ProviderInstanceShape-8bd8d15e68/",
+    "PythonVersion": "/cf/stonecastle/terms/provider/PythonVersion-457979fd54/",
+    "RealizedOperation": "/cf/stonecastle/terms/provider/RealizedOperation-42a27659a7/",
+    "RuntimeImplementation": "/cf/stonecastle/terms/provider/RuntimeImplementation-7cd56c506f/",
+    "Wheel": "/cf/stonecastle/terms/provider/Wheel-36db764c4b/",
+    "hasArtifactKind": "/cf/stonecastle/terms/provider/hasArtifactKind-48735f37b2/",
+    "hasCompatibility": "/cf/stonecastle/terms/provider/hasCompatibility-12b6090950/",
+    "hasCompatibilityDimension": "/cf/stonecastle/terms/provider/hasCompatibilityDimension-726487969f/",
+    "hasCompatibilityExpression": "/cf/stonecastle/terms/provider/hasCompatibilityExpression-912f65e7df/",
+    "hasInstallableArtifact": "/cf/stonecastle/terms/provider/hasInstallableArtifact-084365bb29/",
+    "hasOwningPackage": "/cf/stonecastle/terms/provider/hasOwningPackage-42cb164e97/",
+    "hasRealizedOperation": "/cf/stonecastle/terms/provider/hasRealizedOperation-307cae0980/"
+  }
+}

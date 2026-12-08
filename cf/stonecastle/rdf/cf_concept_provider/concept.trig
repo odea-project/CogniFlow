@@ -1,0 +1,141 @@
+@prefix cf: <https://cogniflow.odea-project.org/cf#> .
+@prefix provider: <https://cogniflow.odea-project.org/provider#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+provider:ProviderConceptDomain {
+  provider:ProviderConceptDomain a cf:ConceptDomain ;
+    cf:definesConcept provider:Provider ;
+    cf:definesAttribute provider:OwningPackage, provider:RealizedOperation, provider:InstallableArtifact, provider:ArtifactKind, provider:Compatibility, provider:CompatibilityDimension, provider:CompatibilityExpression ;
+    cf:definesRelation provider:hasOwningPackage, provider:hasRealizedOperation, provider:hasInstallableArtifact, provider:hasArtifactKind, provider:hasCompatibility, provider:hasCompatibilityDimension, provider:hasCompatibilityExpression ;
+    cf:definesControlledValue provider:Wheel, provider:PythonVersion, provider:RuntimeImplementation, provider:PlatformSystem, provider:PlatformMachine ;
+    cf:definesShape provider:ProviderConceptShape, provider:ProviderInstanceShape, provider:ArtifactShape, provider:CompatibilityShape ;
+    skos:prefLabel "provider concept domain" ;
+    skos:definition "Canonical realization links between service operations and installable packages." ;
+    skos:scopeNote "Vocabulary and concrete admitted provider graphs remain separate." ;
+    skos:example "A workspace provider realizes the existing workspace health operation." .
+
+  provider:Provider a owl:Class, cf:Concept ;
+    skos:prefLabel "provider" ;
+    skos:definition "Stable semantic identity realizing one or more service operations through one owning package." ;
+    skos:scopeNote "Multiple providers of the same capability are valid alternatives, not vocabulary changes." ;
+    skos:example "urn:cf:provider:workspace-store" .
+
+  provider:OwningPackage a owl:Class, cf:Attribute ;
+    skos:prefLabel "OwningPackage" ;
+    skos:definition "IRI reference to the existing CfPackage that owns this provider." ;
+    skos:scopeNote "Use rdf:value to reference a described CfPackage, never a distribution-name lookup." ;
+    skos:example "urn:cf:pkg:cf_workspace_store" .
+  provider:hasOwningPackage a rdf:Property, cf:Relation ;
+    rdfs:domain provider:Provider ; rdfs:range provider:OwningPackage ;
+    skos:prefLabel "has OwningPackage" ;
+    skos:definition "Binds Provider to its OwningPackage attribute." ;
+    skos:scopeNote "Use typed OwningPackage descriptors rather than parallel package or capability values." ;
+    skos:example "A Provider has a OwningPackage descriptor." .
+
+  provider:RealizedOperation a owl:Class, cf:Attribute ;
+    skos:prefLabel "RealizedOperation" ;
+    skos:definition "IRI reference to an existing ServiceOperation realized by the provider." ;
+    skos:scopeNote "Capabilities and execution affordances remain exclusively on the referenced operation." ;
+    skos:example "urn:cf:service:workspace_store_health" .
+  provider:hasRealizedOperation a rdf:Property, cf:Relation ;
+    rdfs:domain provider:Provider ; rdfs:range provider:RealizedOperation ;
+    skos:prefLabel "has RealizedOperation" ;
+    skos:definition "Binds Provider to its RealizedOperation attribute." ;
+    skos:scopeNote "Use typed RealizedOperation descriptors rather than parallel package or capability values." ;
+    skos:example "A Provider has a RealizedOperation descriptor." .
+
+  provider:InstallableArtifact a owl:Class, cf:Attribute ;
+    skos:prefLabel "InstallableArtifact" ;
+    skos:definition "Installable artifact family realized by the owning package manifest." ;
+    skos:scopeNote "Reuse cf:hasPackageManifest with the exact owning manifest; no wheel hash or URL self-authority." ;
+    skos:example "A wheel family for the package version in its manifest." .
+  provider:hasInstallableArtifact a rdf:Property, cf:Relation ;
+    rdfs:domain provider:Provider ; rdfs:range provider:InstallableArtifact ;
+    skos:prefLabel "has InstallableArtifact" ;
+    skos:definition "Binds Provider to its InstallableArtifact attribute." ;
+    skos:scopeNote "Use typed InstallableArtifact descriptors rather than parallel package or capability values." ;
+    skos:example "A Provider has a InstallableArtifact descriptor." .
+
+  provider:ArtifactKind a owl:Class, cf:Attribute ;
+    cf:allowedValue provider:Wheel ;
+    skos:prefLabel "ArtifactKind" ;
+    skos:definition "Kind of installable artifact family." ;
+    skos:scopeNote "Wheel is the initial supported kind; future kinds require validated vocabulary and evaluator support." ;
+    skos:example "provider:Wheel" .
+  provider:hasArtifactKind a rdf:Property, cf:Relation ;
+    rdfs:domain provider:InstallableArtifact ; rdfs:range provider:ArtifactKind ;
+    skos:prefLabel "has ArtifactKind" ;
+    skos:definition "Binds InstallableArtifact to its ArtifactKind attribute." ;
+    skos:scopeNote "Use typed ArtifactKind descriptors rather than parallel package or capability values." ;
+    skos:example "A InstallableArtifact has a ArtifactKind descriptor." .
+
+  provider:Compatibility a owl:Class, cf:Attribute ;
+    skos:prefLabel "Compatibility" ;
+    skos:definition "One declarative eligibility constraint on the target environment." ;
+    skos:scopeNote "All constraints are conjunctive; absence of a platform constraint means platform independent." ;
+    skos:example "Python version must satisfy >=3.13." .
+  provider:hasCompatibility a rdf:Property, cf:Relation ;
+    rdfs:domain provider:InstallableArtifact ; rdfs:range provider:Compatibility ;
+    skos:prefLabel "has Compatibility" ;
+    skos:definition "Binds InstallableArtifact to its Compatibility attribute." ;
+    skos:scopeNote "Use typed Compatibility descriptors rather than parallel package or capability values." ;
+    skos:example "A InstallableArtifact has a Compatibility descriptor." .
+
+  provider:CompatibilityDimension a owl:Class, cf:Attribute ;
+    cf:allowedValue provider:PythonVersion, provider:RuntimeImplementation, provider:PlatformSystem, provider:PlatformMachine ;
+    skos:prefLabel "CompatibilityDimension" ;
+    skos:definition "Semantic identity of a target-environment dimension." ;
+    skos:scopeNote "Unknown dimensions fail closed in this contract version." ;
+    skos:example "provider:PythonVersion" .
+  provider:hasCompatibilityDimension a rdf:Property, cf:Relation ;
+    rdfs:domain provider:Compatibility ; rdfs:range provider:CompatibilityDimension ;
+    skos:prefLabel "has CompatibilityDimension" ;
+    skos:definition "Binds Compatibility to its CompatibilityDimension attribute." ;
+    skos:scopeNote "Use typed CompatibilityDimension descriptors rather than parallel package or capability values." ;
+    skos:example "A Compatibility has a CompatibilityDimension descriptor." .
+
+  provider:CompatibilityExpression a owl:Class, cf:Attribute ;
+    skos:prefLabel "CompatibilityExpression" ;
+    skos:definition "Constraint expression for the declared dimension." ;
+    skos:scopeNote "PythonVersion uses nonempty PEP 440 specifiers; other dimensions use exact lowercase ASCII tokens." ;
+    skos:example ">=3.13" .
+  provider:hasCompatibilityExpression a rdf:Property, cf:Relation ;
+    rdfs:domain provider:Compatibility ; rdfs:range provider:CompatibilityExpression ;
+    skos:prefLabel "has CompatibilityExpression" ;
+    skos:definition "Binds Compatibility to its CompatibilityExpression attribute." ;
+    skos:scopeNote "Use typed CompatibilityExpression descriptors rather than parallel package or capability values." ;
+    skos:example "A Compatibility has a CompatibilityExpression descriptor." .
+
+  provider:Wheel a cf:ControlledValue ;
+    skos:prefLabel "Wheel" ;
+    skos:definition "Python wheel artifact family described by the owning manifest." ;
+    skos:scopeNote "Used as rdf:value of the corresponding provider attribute." ;
+    skos:example "A wheel family need not declare its enclosing wheel digest." .
+
+  provider:PythonVersion a cf:ControlledValue ;
+    skos:prefLabel "PythonVersion" ;
+    skos:definition "Python interpreter version evaluated using PEP 440 specifiers." ;
+    skos:scopeNote "Used as rdf:value of the corresponding provider attribute." ;
+    skos:example "An explicit target environment provides the PythonVersion dimension." .
+
+  provider:RuntimeImplementation a cf:ControlledValue ;
+    skos:prefLabel "RuntimeImplementation" ;
+    skos:definition "Interpreter implementation token, for example cpython or pypy." ;
+    skos:scopeNote "Used as rdf:value of the corresponding provider attribute." ;
+    skos:example "An explicit target environment provides the RuntimeImplementation dimension." .
+
+  provider:PlatformSystem a cf:ControlledValue ;
+    skos:prefLabel "PlatformSystem" ;
+    skos:definition "Operating-system token, for example linux, windows or darwin." ;
+    skos:scopeNote "Used as rdf:value of the corresponding provider attribute." ;
+    skos:example "An explicit target environment provides the PlatformSystem dimension." .
+
+  provider:PlatformMachine a cf:ControlledValue ;
+    skos:prefLabel "PlatformMachine" ;
+    skos:definition "Architecture token, for example x86_64 or aarch64." ;
+    skos:scopeNote "Used as rdf:value of the corresponding provider attribute." ;
+    skos:example "An explicit target environment provides the PlatformMachine dimension." .
+}

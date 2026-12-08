@@ -1,0 +1,71 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix cf: <https://cogniflow.odea-project.org/cf#> .
+@prefix workspace: <urn:cf:workspace:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+workspace:concepts {
+  workspace:Workspace a owl:Class, cf:Concept ; skos:prefLabel "Workspace" ; skos:definition "A bounded domain in which workspace records are identified and revised." .
+  workspace:WorkspaceIdentifier a owl:Class, cf:Attribute ; skos:prefLabel "Workspace identifier" ; skos:definition "An identifier for a workspace." .
+  workspace:WorkspaceStore a owl:Class, cf:Attribute ; skos:prefLabel "Workspace store" ; skos:definition "A capability for persisting workspace records." .
+  workspace:WorkspaceRecord a owl:Class, cf:Attribute ; skos:prefLabel "Workspace record" ; skos:definition "A namespaced key and JSON value with a revision." .
+  workspace:WorkspaceNamespace a owl:Class, cf:Attribute ; skos:prefLabel "Workspace namespace" ; skos:definition "A bounded namespace for workspace records." .
+  workspace:WorkspaceRecordKey a owl:Class, cf:Attribute ; skos:prefLabel "Workspace record key" ; skos:definition "A bounded key within a workspace namespace." .
+  workspace:WorkspaceRecordValue a owl:Class, cf:Attribute ; skos:prefLabel "Workspace record value" ; skos:definition "A JSON-compatible value held by a workspace record." .
+  workspace:WorkspaceRevision a owl:Class, cf:Attribute ; skos:prefLabel "Workspace revision" ; skos:definition "A monotonic revision assigned to a workspace record." .
+  workspace:PersistentWorkspace a rdfs:Class ; rdfs:subClassOf workspace:Workspace ; skos:prefLabel "Persistent workspace" ; skos:definition "A workspace whose records survive process restart." .
+  workspace:EphemeralWorkspace a rdfs:Class ; rdfs:subClassOf workspace:Workspace ; skos:prefLabel "Ephemeral workspace" ; skos:definition "A workspace whose lifetime is bounded by its owner." .
+  workspace:StorageBackend a owl:Class, cf:Attribute ; skos:prefLabel "Storage backend" ; skos:definition "An implementation mechanism for workspace persistence." .
+
+  workspace:WorkspaceConceptDomain a cf:ConceptDomain ; cf:definesConcept workspace:Workspace ; cf:definesAttribute workspace:WorkspaceIdentifier, workspace:WorkspaceStore, workspace:WorkspaceRecord, workspace:WorkspaceNamespace, workspace:WorkspaceRecordKey, workspace:WorkspaceRecordValue, workspace:WorkspaceRevision, workspace:StorageBackend ; cf:definesRelation workspace:hasWorkspaceIdentifier, workspace:hasWorkspaceStore, workspace:hasWorkspaceRecord, workspace:hasWorkspaceNamespace, workspace:hasWorkspaceRecordKey, workspace:hasWorkspaceRecordValue, workspace:hasWorkspaceRevision, workspace:hasStorageBackend ; cf:definesShape workspace:WorkspaceConceptShape, workspace:WorkspaceInstanceShape ; skos:prefLabel "workspace concept domain" ; skos:definition "Vocabulary for bounded workspaces, their storage and revisioned records." .
+  workspace:hasWorkspaceIdentifier a rdf:Property, cf:Relation ; rdfs:domain workspace:Workspace ; rdfs:range workspace:WorkspaceIdentifier ; skos:prefLabel "has workspace identifier" ; skos:definition "Binds the WorkspaceIdentifier descriptor within a workspace." .
+  workspace:hasWorkspaceStore a rdf:Property, cf:Relation ; rdfs:domain workspace:Workspace ; rdfs:range workspace:WorkspaceStore ; skos:prefLabel "has workspace store" ; skos:definition "Binds the WorkspaceStore descriptor within a workspace." .
+  workspace:hasWorkspaceRecord a rdf:Property, cf:Relation ; rdfs:domain workspace:Workspace ; rdfs:range workspace:WorkspaceRecord ; skos:prefLabel "has workspace record" ; skos:definition "Binds the WorkspaceRecord descriptor within a workspace." .
+  workspace:hasWorkspaceNamespace a rdf:Property, cf:Relation ; rdfs:domain workspace:WorkspaceRecord ; rdfs:range workspace:WorkspaceNamespace ; skos:prefLabel "has workspace namespace" ; skos:definition "Binds the WorkspaceNamespace descriptor within a workspace." .
+  workspace:hasWorkspaceRecordKey a rdf:Property, cf:Relation ; rdfs:domain workspace:WorkspaceRecord ; rdfs:range workspace:WorkspaceRecordKey ; skos:prefLabel "has workspace record key" ; skos:definition "Binds the WorkspaceRecordKey descriptor within a workspace." .
+  workspace:hasWorkspaceRecordValue a rdf:Property, cf:Relation ; rdfs:domain workspace:WorkspaceRecord ; rdfs:range workspace:WorkspaceRecordValue ; skos:prefLabel "has workspace record value" ; skos:definition "Binds the WorkspaceRecordValue descriptor within a workspace." .
+  workspace:hasWorkspaceRevision a rdf:Property, cf:Relation ; rdfs:domain workspace:WorkspaceRecord ; rdfs:range workspace:WorkspaceRevision ; skos:prefLabel "has workspace revision" ; skos:definition "Binds the WorkspaceRevision descriptor within a workspace." .
+  workspace:hasStorageBackend a rdf:Property, cf:Relation ; rdfs:domain workspace:Workspace ; rdfs:range workspace:StorageBackend ; skos:prefLabel "has storage backend" ; skos:definition "Binds the StorageBackend descriptor within a workspace." .
+}
+
+<urn:cf:documentation:cf_concept_workspace> {
+  workspace:Workspace skos:scopeNote "Use Workspace in the cf_concept_workspace contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "workspace:Workspace a owl:Class ." .
+  workspace:WorkspaceIdentifier skos:scopeNote "Use WorkspaceIdentifier in the cf_concept_workspace contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "workspace:WorkspaceIdentifier a owl:Class ." .
+  workspace:WorkspaceStore skos:scopeNote "Use WorkspaceStore in the cf_concept_workspace contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "workspace:WorkspaceStore a owl:Class ." .
+  workspace:WorkspaceRecord skos:scopeNote "Use WorkspaceRecord in the cf_concept_workspace contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "workspace:WorkspaceRecord a owl:Class ." .
+  workspace:WorkspaceNamespace skos:scopeNote "Use WorkspaceNamespace in the cf_concept_workspace contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "workspace:WorkspaceNamespace a owl:Class ." .
+  workspace:WorkspaceRecordKey skos:scopeNote "Use WorkspaceRecordKey in the cf_concept_workspace contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "workspace:WorkspaceRecordKey a owl:Class ." .
+  workspace:WorkspaceRecordValue skos:scopeNote "Use WorkspaceRecordValue in the cf_concept_workspace contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "workspace:WorkspaceRecordValue a owl:Class ." .
+  workspace:WorkspaceRevision skos:scopeNote "Use WorkspaceRevision in the cf_concept_workspace contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "workspace:WorkspaceRevision a owl:Class ." .
+  workspace:PersistentWorkspace skos:scopeNote "Use PersistentWorkspace in the cf_concept_workspace contract as rdfs:Class; its identity is stable independently of a running installation." ; skos:example "workspace:PersistentWorkspace a rdfs:Class ." .
+  workspace:EphemeralWorkspace skos:scopeNote "Use EphemeralWorkspace in the cf_concept_workspace contract as rdfs:Class; its identity is stable independently of a running installation." ; skos:example "workspace:EphemeralWorkspace a rdfs:Class ." .
+  workspace:StorageBackend skos:scopeNote "Use StorageBackend in the cf_concept_workspace contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "workspace:StorageBackend a owl:Class ." .
+  workspace:WorkspaceConceptDomain skos:scopeNote "Use WorkspaceConceptDomain in the cf_concept_workspace contract as cf:ConceptDomain; its identity is stable independently of a running installation." ; skos:example "workspace:WorkspaceConceptDomain a cf:ConceptDomain ." .
+  workspace:hasWorkspaceIdentifier skos:scopeNote "Use hasWorkspaceIdentifier in the cf_concept_workspace contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "workspace:hasWorkspaceIdentifier a rdf:Property ." .
+  workspace:hasWorkspaceStore skos:scopeNote "Use hasWorkspaceStore in the cf_concept_workspace contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "workspace:hasWorkspaceStore a rdf:Property ." .
+  workspace:hasWorkspaceRecord skos:scopeNote "Use hasWorkspaceRecord in the cf_concept_workspace contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "workspace:hasWorkspaceRecord a rdf:Property ." .
+  workspace:hasWorkspaceNamespace skos:scopeNote "Use hasWorkspaceNamespace in the cf_concept_workspace contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "workspace:hasWorkspaceNamespace a rdf:Property ." .
+  workspace:hasWorkspaceRecordKey skos:scopeNote "Use hasWorkspaceRecordKey in the cf_concept_workspace contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "workspace:hasWorkspaceRecordKey a rdf:Property ." .
+  workspace:hasWorkspaceRecordValue skos:scopeNote "Use hasWorkspaceRecordValue in the cf_concept_workspace contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "workspace:hasWorkspaceRecordValue a rdf:Property ." .
+  workspace:hasWorkspaceRevision skos:scopeNote "Use hasWorkspaceRevision in the cf_concept_workspace contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "workspace:hasWorkspaceRevision a rdf:Property ." .
+  workspace:hasStorageBackend skos:scopeNote "Use hasStorageBackend in the cf_concept_workspace contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "workspace:hasStorageBackend a rdf:Property ." .
+}
+
+workspace:CompatibilityVocabulary {
+  workspace:hasNamespace a rdf:Property ; rdfs:domain workspace:WorkspaceRecord ; rdfs:range workspace:WorkspaceNamespace ; rdfs:seeAlso workspace:hasWorkspaceNamespace ;
+    skos:prefLabel "hasNamespace" ;
+    skos:definition "Established workspace-record predicate binding its WorkspaceNamespace descriptor." ;
+    skos:scopeNote "Retained for existing record callers and validation shapes. The canonical CF structural relation uses the full range-attribute name." ;
+    skos:example "A workspace record uses workspace:hasNamespace to bind a workspace:WorkspaceNamespace descriptor." .
+  workspace:hasKey a rdf:Property ; rdfs:domain workspace:WorkspaceRecord ; rdfs:range workspace:WorkspaceRecordKey ; rdfs:seeAlso workspace:hasWorkspaceRecordKey ;
+    skos:prefLabel "hasKey" ;
+    skos:definition "Established workspace-record predicate binding its WorkspaceRecordKey descriptor." ;
+    skos:scopeNote "Retained for existing record callers and validation shapes. The canonical CF structural relation uses the full range-attribute name." ;
+    skos:example "A workspace record uses workspace:hasKey to bind a workspace:WorkspaceRecordKey descriptor." .
+  workspace:hasRevision a rdf:Property ; rdfs:domain workspace:WorkspaceRecord ; rdfs:range workspace:WorkspaceRevision ; rdfs:seeAlso workspace:hasWorkspaceRevision ;
+    skos:prefLabel "hasRevision" ;
+    skos:definition "Established workspace-record predicate binding its WorkspaceRevision descriptor." ;
+    skos:scopeNote "Retained for existing record callers and validation shapes. The canonical CF structural relation uses the full range-attribute name." ;
+    skos:example "A workspace record uses workspace:hasRevision to bind a workspace:WorkspaceRevision descriptor." .
+}
