@@ -1,0 +1,409 @@
+@prefix cf: <https://cogniflow.odea-project.org/cf#> .
+@prefix cfpkg: <https://cogniflow.odea-project.org/cf#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+cfpkg:PackageConceptDomain {
+    cfpkg:PackageConceptDomain
+        a cf:ConceptDomain ;
+        cf:definesConcept cfpkg:CfPackage ;
+        cf:definesAttribute
+            cfpkg:PackageManifest,
+            cfpkg:PackageDescription,
+            cfpkg:PackageAuthor,
+            cfpkg:PackageAuthorName,
+            cfpkg:PackageAuthorIdentifier,
+
+            cfpkg:DistributionName,
+            cfpkg:PythonPackageName,
+            cfpkg:PackageVersion,
+            cfpkg:ImplementationLanguage,
+            cfpkg:PackageRole,
+            cfpkg:PackageContribution,
+            cfpkg:PackageTemplate,
+            cfpkg:TemplateName,
+            cfpkg:TemplateVersion,
+            cfpkg:PackageStructureRule,
+            cfpkg:RequiredPath,
+            cfpkg:OptionalPath,
+            cfpkg:PackageConformanceReport ;
+        cf:definesRelation
+            cfpkg:hasPackageManifest,
+            cfpkg:hasPackageDescription,
+            cfpkg:hasPackageAuthor,
+            cfpkg:hasPackageAuthorName,
+            cfpkg:hasPackageAuthorIdentifier,
+
+            cfpkg:hasDistributionName,
+            cfpkg:hasPythonPackageName,
+            cfpkg:hasPackageVersion,
+            cfpkg:hasImplementationLanguage,
+            cfpkg:hasPackageRole,
+            cfpkg:hasPackageContribution,
+            cfpkg:hasPackageTemplate,
+            cfpkg:hasTemplateName,
+            cfpkg:hasTemplateVersion,
+            cfpkg:hasPackageStructureRule,
+            cfpkg:hasRequiredPath,
+            cfpkg:hasOptionalPath,
+            cfpkg:hasPackageConformanceReport ;
+        cf:definesControlledValue
+            cfpkg:CoreOntologyRole,
+            cfpkg:ConceptPackageRole,
+            cfpkg:SpecificationPackageRole ;
+        cf:definesShape cfpkg:CfPackageConceptShape, cfpkg:CfPackageInstanceShape ;
+        skos:prefLabel "Cogniflow package concept domain" ;
+        skos:definition "Concept domain for the structure of versioned Cogniflow packages." ;
+        skos:scopeNote "Use this domain to describe packages through manifests, broad roles, concrete semantic contributions, templates, structure rules, and conformance reports." ;
+        skos:example "pkg:cf_concept_package can be modeled as a cfpkg:CfPackage with a manifest, a concept-package role, and semantic contributions." .
+
+    cfpkg:CfPackage
+        a owl:Class, cf:Concept ;
+        skos:prefLabel "Cogniflow package" ;
+        skos:definition "A versioned Cogniflow module described through package metadata, broad roles, contributions, templates, and validation artifacts." ;
+        skos:scopeNote "Use this concept for packages that participate in Cogniflow semantic discovery and validation." ;
+        skos:example "pkg:cf_concept_package can be an instance of cfpkg:CfPackage." .
+
+    cfpkg:PackageManifest
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "package manifest" ;
+        skos:definition "Structured attribute containing package identity and version metadata." ;
+        skos:scopeNote "Use this attribute to group package metadata such as distribution name, Python package name, package version, and implementation language." ;
+        skos:example "A package manifest can contain distribution and Python package names for cf_concept_package." .
+
+    cfpkg:DistributionName
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "distribution name" ;
+        skos:definition "Attribute representing the installable distribution name of a package." ;
+        skos:scopeNote "Use this attribute for package-manager distribution identifiers." ;
+        skos:example "The distribution name attribute can carry cf-concept-package." .
+
+    cfpkg:PythonPackageName
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "Python package name" ;
+        skos:definition "Attribute representing the importable Python package name of a package." ;
+        skos:scopeNote "Use this attribute for the top-level Python import name when the package is distributed as Python code." ;
+        skos:example "The Python package name attribute can carry cf_concept_package." .
+
+    cfpkg:PackageVersion
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "package version" ;
+        skos:definition "Attribute representing the semantic version of a package." ;
+        skos:scopeNote "Use this attribute for package versions that participate in graph construction, indexing, and validation." ;
+        skos:example "The package version attribute can carry 0.1.0." .
+
+    cfpkg:ImplementationLanguage
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "implementation language" ;
+        skos:definition "Attribute representing the primary implementation language of a package." ;
+        skos:scopeNote "Use this optional manifest attribute when a package has a relevant implementation language such as Python or Rust." ;
+        skos:example "A package manifest can carry Python as its implementation language." .
+
+    cfpkg:PackageRole
+        a owl:Class, cf:Attribute ;
+        cf:allowedValue
+            cfpkg:CoreOntologyRole,
+            cfpkg:ConceptPackageRole,
+            cfpkg:SpecificationPackageRole ;
+        skos:prefLabel "package role" ;
+        skos:definition "Attribute representing a broad architectural role declared by a package." ;
+        skos:scopeNote "Use this attribute to classify packages coarsely without modeling package function as capabilities." ;
+        skos:example "A concept package can declare cfpkg:ConceptPackageRole." .
+
+    cfpkg:PackageContribution
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "package contribution" ;
+        skos:definition "Structured attribute representing a semantic asset contributed by a package." ;
+        skos:scopeNote "Use this attribute to group package-provided semantic assets such as templates, shapes, or concept-domain assets." ;
+        skos:example "A contribution can group a package template contributed by cf_package_template_basic." .
+
+    cfpkg:PackageTemplate
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "package template" ;
+        skos:definition "Structured attribute representing a reusable template for Cogniflow package structure." ;
+        skos:scopeNote "Use this attribute for package-provided templates that specify required and optional paths or structure rules." ;
+        skos:example "The basic Cogniflow Python package template can be represented as a package template attribute." .
+
+    cfpkg:TemplateName
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "template name" ;
+        skos:definition "Attribute representing the stable name of a package template." ;
+        skos:scopeNote "Use this attribute to identify templates independently of version and resource IRI." ;
+        skos:example "A template name attribute can carry cf-python-package-basic." .
+
+    cfpkg:TemplateVersion
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "template version" ;
+        skos:definition "Attribute representing the version of a package template." ;
+        skos:scopeNote "Use this attribute to distinguish versions of the same package template name." ;
+        skos:example "A template version attribute can carry 1.0.0." .
+
+    cfpkg:PackageStructureRule
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "package structure rule" ;
+        skos:definition "Structured attribute representing one package-structure requirement or allowance." ;
+        skos:scopeNote "Use this attribute inside package templates when path constraints need to be represented as named resources." ;
+        skos:example "A package structure rule can represent that a semantics file is required." .
+
+    cfpkg:RequiredPath
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "required path" ;
+        skos:definition "Attribute representing a path that conforming packages must provide." ;
+        skos:scopeNote "Use this attribute for mandatory paths defined by a package template." ;
+        skos:example "A required path attribute can carry src/PYTHON_PACKAGE/__init__.py." .
+
+    cfpkg:OptionalPath
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "optional path" ;
+        skos:definition "Attribute representing a path that conforming packages may provide." ;
+        skos:scopeNote "Use this attribute for optional paths allowed by a package template." ;
+        skos:example "An optional path attribute can carry docs/." .
+
+    cfpkg:PackageConformanceReport
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "package conformance report" ;
+        skos:definition "Structured attribute representing the result of checking whether a package conforms to a package template or package rule set." ;
+        skos:scopeNote "Use this attribute to attach validation or conformance findings to a package without treating reports as package concepts." ;
+        skos:example "A package conformance report can describe that a package is missing a required semantics file." .
+
+    cfpkg:hasPackageManifest
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfpkg:CfPackage ;
+        rdfs:range cfpkg:PackageManifest ;
+        skos:prefLabel "has package manifest" ;
+        skos:definition "Links a Cogniflow package to its package manifest attribute." ;
+        skos:scopeNote "Use this relation to attach exactly one manifest to a package." ;
+        skos:example "pkg:cf_concept_package cfpkg:hasPackageManifest pkg:cf_concept_package_manifest." .
+
+    cfpkg:hasDistributionName
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfpkg:PackageManifest ;
+        rdfs:range cfpkg:DistributionName ;
+        skos:prefLabel "has distribution name" ;
+        skos:definition "Links a package manifest to its distribution-name attribute." ;
+        skos:scopeNote "Use this relation to attach the installable distribution name to a package manifest." ;
+        skos:example "A package manifest can have a distribution-name attribute." .
+
+    cfpkg:hasPythonPackageName
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfpkg:PackageManifest ;
+        rdfs:range cfpkg:PythonPackageName ;
+        skos:prefLabel "has Python package name" ;
+        skos:definition "Links a package manifest to its Python-package-name attribute." ;
+        skos:scopeNote "Use this relation to attach the importable Python package name to a package manifest." ;
+        skos:example "A package manifest can have a Python-package-name attribute." .
+
+    cfpkg:hasPackageVersion
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfpkg:PackageManifest ;
+        rdfs:range cfpkg:PackageVersion ;
+        skos:prefLabel "has package version" ;
+        skos:definition "Links a package manifest to its package-version attribute." ;
+        skos:scopeNote "Use this relation to attach the package version to a package manifest." ;
+        skos:example "A package manifest can have a package-version attribute." .
+
+    cfpkg:hasImplementationLanguage
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfpkg:PackageManifest ;
+        rdfs:range cfpkg:ImplementationLanguage ;
+        skos:prefLabel "has implementation language" ;
+        skos:definition "Links a package manifest to its implementation-language attribute." ;
+        skos:scopeNote "Use this optional relation when the implementation language is semantically relevant." ;
+        skos:example "A package manifest can have an implementation-language attribute with value Python." .
+
+    cfpkg:hasPackageRole
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfpkg:CfPackage ;
+        rdfs:range cfpkg:PackageRole ;
+        skos:prefLabel "has package role" ;
+        skos:definition "Links a Cogniflow package to one of its package-role attributes." ;
+        skos:scopeNote "Use this relation to attach broad package roles to a package." ;
+        skos:example "A package can have a package-role attribute whose value is cfpkg:ConceptPackageRole." .
+
+    cfpkg:hasPackageContribution
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfpkg:CfPackage ;
+        rdfs:range cfpkg:PackageContribution ;
+        skos:prefLabel "has package contribution" ;
+        skos:definition "Links a Cogniflow package to one of its package-contribution attributes." ;
+        skos:scopeNote "Use this relation to attach contributed semantic assets to a package." ;
+        skos:example "A template package can have a package-contribution attribute." .
+
+    cfpkg:hasPackageTemplate
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfpkg:PackageContribution ;
+        rdfs:range cfpkg:PackageTemplate ;
+        skos:prefLabel "has package template" ;
+        skos:definition "Links a package contribution to a package-template attribute." ;
+        skos:scopeNote "Use this relation when a contribution contributes a reusable package template." ;
+        skos:example "A contribution can have a package-template attribute." .
+
+    cfpkg:hasTemplateName
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfpkg:PackageTemplate ;
+        rdfs:range cfpkg:TemplateName ;
+        skos:prefLabel "has template name" ;
+        skos:definition "Links a package template to its template-name attribute." ;
+        skos:scopeNote "Use this relation to attach a stable template name to a package template." ;
+        skos:example "A package template can have a template-name attribute." .
+
+    cfpkg:hasTemplateVersion
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfpkg:PackageTemplate ;
+        rdfs:range cfpkg:TemplateVersion ;
+        skos:prefLabel "has template version" ;
+        skos:definition "Links a package template to its template-version attribute." ;
+        skos:scopeNote "Use this relation to attach a version to a package template." ;
+        skos:example "A package template can have a template-version attribute." .
+
+    cfpkg:hasPackageStructureRule
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfpkg:PackageTemplate ;
+        rdfs:range cfpkg:PackageStructureRule ;
+        skos:prefLabel "has package structure rule" ;
+        skos:definition "Links a package template to one of its package-structure-rule attributes." ;
+        skos:scopeNote "Use this relation to attach required or optional path rules to a package template." ;
+        skos:example "A package template can have a package-structure-rule attribute." .
+
+    cfpkg:hasRequiredPath
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfpkg:PackageStructureRule ;
+        rdfs:range cfpkg:RequiredPath ;
+        skos:prefLabel "has required path" ;
+        skos:definition "Links a package structure rule to a required-path attribute." ;
+        skos:scopeNote "Use this relation for paths that conforming packages must provide." ;
+        skos:example "A structure rule can have a required-path attribute." .
+
+    cfpkg:hasOptionalPath
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfpkg:PackageStructureRule ;
+        rdfs:range cfpkg:OptionalPath ;
+        skos:prefLabel "has optional path" ;
+        skos:definition "Links a package structure rule to an optional-path attribute." ;
+        skos:scopeNote "Use this relation for paths that conforming packages may provide." ;
+        skos:example "A structure rule can have an optional-path attribute." .
+
+    cfpkg:hasPackageConformanceReport
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfpkg:CfPackage ;
+        rdfs:range cfpkg:PackageConformanceReport ;
+        skos:prefLabel "has package conformance report" ;
+        skos:definition "Links a Cogniflow package to a package-conformance-report attribute." ;
+        skos:scopeNote "Use this relation to attach conformance or validation reports to a package." ;
+        skos:example "A package can have a package-conformance-report attribute." .
+
+    cfpkg:CoreOntologyRole
+        a cf:ControlledValue ;
+        skos:prefLabel "core ontology role" ;
+        skos:definition "Controlled role value for the root package that defines Cogniflow's generic semantic vocabulary." ;
+        skos:scopeNote "Use this role for the core ontology package only." ;
+        skos:example "pkg:cf_ontology can use cfpkg:CoreOntologyRole." .
+
+    cfpkg:ConceptPackageRole
+        a cf:ControlledValue ;
+        skos:prefLabel "concept package role" ;
+        skos:definition "Controlled role value for packages that define concept domains, attributes, relations, and validation shapes." ;
+        skos:scopeNote "Use this role for packages that contribute Cogniflow concept-domain vocabulary." ;
+        skos:example "pkg:cf_concept_package can use cfpkg:ConceptPackageRole." .
+
+    cfpkg:SpecificationPackageRole
+        a cf:ControlledValue ;
+        skos:prefLabel "specification package role" ;
+        skos:definition "Controlled role value for packages that contribute concrete semantic specifications or implementation artifacts without defining core ontology or concept-domain vocabulary." ;
+        skos:scopeNote "Use this role for packages that contribute package templates, service specifications, runtime specifications, client specifications, gateway specifications, or other concrete semantic artifacts." ;
+        skos:example "pkg:cf_package_template_basic can use cfpkg:SpecificationPackageRole." .
+
+    cfpkg:PackageDescription
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "package description" ;
+        skos:definition "A human-readable explanation of the purpose and functionality of a package." ;
+        skos:scopeNote "Use this mandatory manifest attribute for package discovery; text may have a language tag." ;
+        skos:example "A description explains that the registry submits packages and retrieves their semantic catalogue." .
+
+    cfpkg:hasPackageDescription
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfpkg:PackageManifest ;
+        rdfs:range cfpkg:PackageDescription ;
+        skos:prefLabel "has package description" ;
+        skos:definition "Links a PackageManifest to its package description attribute." ;
+        skos:scopeNote "Use this mandatory manifest attribute for package discovery; text may have a language tag." ;
+        skos:example "A PackageManifest can link to a PackageDescription attribute." .
+
+    cfpkg:PackageAuthor
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "package author" ;
+        skos:definition "A declared author or authoring team associated with a package." ;
+        skos:scopeNote "Use one structured attribute per author. Authorship is self-declared and does not establish GitLab registrator identity or verified ownership." ;
+        skos:example "A package can declare its maintainers team as one author." .
+
+    cfpkg:hasPackageAuthor
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfpkg:PackageManifest ;
+        rdfs:range cfpkg:PackageAuthor ;
+        skos:prefLabel "has package author" ;
+        skos:definition "Links a PackageManifest to its package author attribute." ;
+        skos:scopeNote "Use one structured attribute per author. Authorship is self-declared and does not establish GitLab registrator identity or verified ownership." ;
+        skos:example "A PackageManifest can link to a PackageAuthor attribute." .
+
+    cfpkg:PackageAuthorName
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "package author name" ;
+        skos:definition "The non-empty display name of a declared package author or team." ;
+        skos:scopeNote "Use the name declared by the package publisher; do not substitute an authenticated registrator." ;
+        skos:example "Cogniflow Maintainers can be the declared name of an authoring team." .
+
+    cfpkg:hasPackageAuthorName
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfpkg:PackageAuthor ;
+        rdfs:range cfpkg:PackageAuthorName ;
+        skos:prefLabel "has package author name" ;
+        skos:definition "Links a PackageAuthor to its package author name attribute." ;
+        skos:scopeNote "Use the name declared by the package publisher; do not substitute an authenticated registrator." ;
+        skos:example "A PackageAuthor can link to a PackageAuthorName attribute." .
+
+    cfpkg:PackageAuthorIdentifier
+        a owl:Class, cf:Attribute ;
+        skos:prefLabel "package author identifier" ;
+        skos:definition "An optional IRI identifying a declared author or team." ;
+        skos:scopeNote "Use an explicit identifier such as an ORCID or project profile IRI. It remains a declaration, not a verified account binding." ;
+        skos:example "https://orcid.org/0000-0002-1825-0097 is an example identifier format, not an assigned package author." .
+
+    cfpkg:hasPackageAuthorIdentifier
+        a rdf:Property, cf:Relation ;
+        rdfs:domain cfpkg:PackageAuthor ;
+        rdfs:range cfpkg:PackageAuthorIdentifier ;
+        skos:prefLabel "has package author identifier" ;
+        skos:definition "Links a PackageAuthor to its package author identifier attribute." ;
+        skos:scopeNote "Use an explicit identifier such as an ORCID or project profile IRI. It remains a declaration, not a verified account binding." ;
+        skos:example "A PackageAuthor can link to a PackageAuthorIdentifier attribute." .
+}
+
+cfpkg:PackageCompatibilityVocabulary {
+  cfpkg:CfPackageTemplate a owl:Class ; rdfs:subClassOf cfpkg:PackageTemplate ;
+    skos:prefLabel "legacy package template class" ;
+    skos:definition "Established class name for package-template descriptions; PackageTemplate is its canonical structural attribute." ;
+    skos:scopeNote "Retained for existing template readers. New descriptions also explicitly type their template as PackageTemplate." ;
+    skos:example "template:cf_python_package_basic_v1 is a CfPackageTemplate and PackageTemplate." .
+  cfpkg:templateName a rdf:Property ; rdfs:seeAlso cfpkg:hasTemplateName ;
+    skos:prefLabel "templateName" ;
+    skos:definition "Legacy literal-valued predicate carrying the template name." ;
+    skos:scopeNote "Retained for existing readers; this is not a CF structural relation. Canonical hasX relations bind typed descriptors instead of literals." ;
+    skos:example "The basic template retains cfpkg:templateName alongside cfpkg:hasTemplateName descriptors." .
+  cfpkg:templateVersion a rdf:Property ; rdfs:seeAlso cfpkg:hasTemplateVersion ;
+    skos:prefLabel "templateVersion" ;
+    skos:definition "Legacy literal-valued predicate carrying the template contract version." ;
+    skos:scopeNote "Retained for existing readers; this is not a CF structural relation. Canonical hasX relations bind typed descriptors instead of literals." ;
+    skos:example "The basic template retains cfpkg:templateVersion alongside cfpkg:hasTemplateVersion descriptors." .
+  cfpkg:definesRequiredPath a rdf:Property ; rdfs:seeAlso cfpkg:hasRequiredPath ;
+    skos:prefLabel "definesRequiredPath" ;
+    skos:definition "Legacy literal-valued predicate carrying a required package-relative path." ;
+    skos:scopeNote "Retained for existing readers; this is not a CF structural relation. Canonical hasX relations bind typed descriptors instead of literals." ;
+    skos:example "The basic template retains cfpkg:definesRequiredPath alongside cfpkg:hasRequiredPath descriptors." .
+  cfpkg:definesOptionalPath a rdf:Property ; rdfs:seeAlso cfpkg:hasOptionalPath ;
+    skos:prefLabel "definesOptionalPath" ;
+    skos:definition "Legacy literal-valued predicate carrying an optional package-relative path." ;
+    skos:scopeNote "Retained for existing readers; this is not a CF structural relation. Canonical hasX relations bind typed descriptors instead of literals." ;
+    skos:example "The basic template retains cfpkg:definesOptionalPath alongside cfpkg:hasOptionalPath descriptors." .
+}

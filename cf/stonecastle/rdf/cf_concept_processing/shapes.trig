@@ -1,0 +1,126 @@
+@prefix cf: <https://cogniflow.odea-project.org/cf#> .
+@prefix cfproc: <https://cogniflow.odea-project.org/cf#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+cfproc:ProcessingShapes {
+    # Canonical relation ownership is independent of subclass traversal.
+    [ a sh:NodeShape ; sh:targetNode cfproc:hasPipelineNode ;
+      sh:property [ sh:path rdfs:domain ; sh:hasValue cfproc:ProcessingUnit ; sh:maxCount 1 ] ;
+      sh:property [ sh:path rdfs:range ; sh:hasValue cfproc:PipelineNode ; sh:maxCount 1 ] ] .
+    cfproc:ProcessingUnitConceptShape
+        a sh:NodeShape, cf:Shape, cf:ConceptShape ;
+        sh:targetNode cfproc:ProcessingUnit ;
+        sh:property [ sh:path [ sh:inversePath rdfs:domain ] ; sh:hasValue cfproc:hasPort ] ;
+        skos:prefLabel "processing unit concept shape" ;
+        skos:definition "Validates that ProcessingUnit declares Port as a structural attribute." .
+
+    cfproc:ProcessingUnitInstanceShape
+        a sh:NodeShape, cf:Shape, cf:InstanceShape ;
+        sh:targetClass cfproc:ProcessingUnit ;
+        sh:property [ sh:path cfproc:hasPort ; sh:class cfproc:Port ] ;
+        skos:prefLabel "processing unit instance shape" ;
+        skos:definition "Validates processing-unit instances with structured port descriptors." .
+
+    cfproc:PortConceptShape
+        a sh:NodeShape, cf:Shape ;
+        sh:targetNode cfproc:Port ;
+        sh:property [ sh:path [ sh:inversePath rdfs:domain ] ; sh:hasValue cfproc:hasPortRole ] ;
+        skos:prefLabel "port concept shape" ;
+        skos:definition "Validates that Port declares PortRole as a nested attribute." .
+
+    cfproc:PortRoleConceptShape
+        a sh:NodeShape, cf:Shape ;
+        sh:targetNode cfproc:PortRole ;
+        sh:property [ sh:path cf:allowedValue ; sh:hasValue cfproc:Input ] ;
+        sh:property [ sh:path cf:allowedValue ; sh:hasValue cfproc:Output ] ;
+        sh:property [ sh:path cf:allowedValue ; sh:hasValue cfproc:Parameter ] ;
+        skos:prefLabel "port role concept shape" ;
+        skos:definition "Validates the controlled values allowed by PortRole." .
+
+    cfproc:ProcessingStepConceptShape
+        a sh:NodeShape, cf:Shape ;
+        sh:targetNode cfproc:ProcessingStep ;
+        sh:property [ sh:path rdfs:subClassOf ; sh:hasValue cfproc:ProcessingUnit ] ;
+        skos:prefLabel "processing step concept shape" ;
+        skos:definition "Validates that ProcessingStep is a subclass of ProcessingUnit." .
+
+    cfproc:ProcessingPipelineConceptShape
+        a sh:NodeShape, cf:Shape ;
+        sh:targetNode cfproc:ProcessingPipeline ;
+        sh:property [ sh:path rdfs:subClassOf ; sh:hasValue cfproc:ProcessingUnit ] ;
+        sh:property [ sh:path rdfs:subClassOf ; sh:node [ sh:property [ sh:path [ sh:inversePath rdfs:domain ] ; sh:hasValue cfproc:hasPipelineNode ] ] ] ;
+        skos:prefLabel "processing pipeline concept shape" ;
+        skos:definition "Validates that ProcessingPipeline is a ProcessingUnit with PipelineNode as a structural attribute." .
+
+    cfproc:PipelineNodeConceptShape
+        a sh:NodeShape, cf:Shape ;
+        sh:targetNode cfproc:PipelineNode ;
+        sh:property [ sh:path rdf:type ; sh:hasValue cf:Attribute ] ;
+        sh:property [ sh:path [ sh:inversePath rdfs:domain ] ; sh:hasValue cfproc:hasRunTarget ] ;
+        skos:prefLabel "pipeline node concept shape" ;
+        skos:definition "Validates that PipelineNode is a CF attribute owning a hasRunTarget relation; hasNode and runs remain compatibility predicates." .
+
+    cfproc:RunsPropertyShape
+        a sh:NodeShape, cf:Shape ;
+        sh:targetNode cfproc:runs ;
+        sh:property [ sh:path rdfs:domain ; sh:hasValue cfproc:PipelineNode ] ;
+        sh:property [ sh:path rdfs:range ; sh:hasValue cfproc:ProcessingUnit ] ;
+        skos:prefLabel "runs property shape" ;
+        skos:definition "Validates the source and target typing for the runs RDF property." .
+}
+
+<urn:cf:documentation:cf_concept_processing> {
+  cfproc:ProcessingUnitConceptShape skos:definition "Processing Unit Concept Shape: sh:NodeShape resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use ProcessingUnitConceptShape in the cf_concept_processing contract as sh:NodeShape; its identity is stable independently of a running installation." ; skos:example "cfproc:ProcessingUnitConceptShape a sh:NodeShape ." .
+  cfproc:ProcessingUnitInstanceShape skos:definition "Processing Unit Instance Shape: sh:NodeShape resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use ProcessingUnitInstanceShape in the cf_concept_processing contract as sh:NodeShape; its identity is stable independently of a running installation." ; skos:example "cfproc:ProcessingUnitInstanceShape a sh:NodeShape ." .
+  cfproc:PortConceptShape skos:definition "Port Concept Shape: sh:NodeShape resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use PortConceptShape in the cf_concept_processing contract as sh:NodeShape; its identity is stable independently of a running installation." ; skos:example "cfproc:PortConceptShape a sh:NodeShape ." .
+  cfproc:PortRoleConceptShape skos:definition "Port Role Concept Shape: sh:NodeShape resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use PortRoleConceptShape in the cf_concept_processing contract as sh:NodeShape; its identity is stable independently of a running installation." ; skos:example "cfproc:PortRoleConceptShape a sh:NodeShape ." .
+  cfproc:ProcessingStepConceptShape skos:definition "Processing Step Concept Shape: sh:NodeShape resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use ProcessingStepConceptShape in the cf_concept_processing contract as sh:NodeShape; its identity is stable independently of a running installation." ; skos:example "cfproc:ProcessingStepConceptShape a sh:NodeShape ." .
+  cfproc:ProcessingPipelineConceptShape skos:definition "Processing Pipeline Concept Shape: sh:NodeShape resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use ProcessingPipelineConceptShape in the cf_concept_processing contract as sh:NodeShape; its identity is stable independently of a running installation." ; skos:example "cfproc:ProcessingPipelineConceptShape a sh:NodeShape ." .
+  cfproc:PipelineNodeConceptShape skos:definition "Pipeline Node Concept Shape: sh:NodeShape resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use PipelineNodeConceptShape in the cf_concept_processing contract as sh:NodeShape; its identity is stable independently of a running installation." ; skos:example "cfproc:PipelineNodeConceptShape a sh:NodeShape ." .
+  cfproc:RunsPropertyShape skos:definition "Runs Property Shape: sh:NodeShape resource in the cf_concept_processing semantic contract." ; skos:scopeNote "Use RunsPropertyShape in the cf_concept_processing contract as sh:NodeShape; its identity is stable independently of a running installation." ; skos:example "cfproc:RunsPropertyShape a sh:NodeShape ." .
+}
+
+cfproc:ProcessingPortShapes {
+    cfproc:ProcessingPortShape a sh:NodeShape, cf:Shape ;
+        sh:targetClass cfproc:Port ;
+        sh:property [ sh:path cfproc:hasPortRole ; sh:class cfproc:PortRole ; sh:maxCount 1 ;
+            sh:node [ sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( cfproc:Input cfproc:Output cfproc:Parameter ) ] ] ] ;
+        sh:property [ sh:path cfproc:hasPortKey ; sh:class cfproc:PortKey ; sh:maxCount 1 ;
+            sh:node [ sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ;
+        skos:prefLabel "structured processing port shape" ;
+        skos:definition "Checks that port roles and keys use typed descriptors rather than direct controlled values or literals." ;
+        skos:scopeNote "Ports may omit these fields, but any supplied canonical role or key must follow the CF structural grammar. Legacy portKey literals remain supported separately." ;
+        skos:example "A values port binds a PortRole descriptor whose rdf:value is Input." .
+}
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+cfproc:ProcessingEndpointShapes {
+[ a sh:NodeShape ; sh:targetSubjectsOf cfproc:hasConnectionSourceNodeReference ; sh:class cfproc:ProcessingConnection ; sh:property [ sh:path cfproc:hasConnectionSourceNodeReference ; sh:class cfproc:ConnectionSourceNodeReference ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cfproc:ConnectionSourceNodeReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cfproc:hasConnectionSourcePortReference ; sh:class cfproc:ProcessingConnection ; sh:property [ sh:path cfproc:hasConnectionSourcePortReference ; sh:class cfproc:ConnectionSourcePortReference ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cfproc:ConnectionSourcePortReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cfproc:hasConnectionTargetNodeReference ; sh:class cfproc:ProcessingConnection ; sh:property [ sh:path cfproc:hasConnectionTargetNodeReference ; sh:class cfproc:ConnectionTargetNodeReference ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cfproc:ConnectionTargetNodeReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cfproc:hasConnectionTargetPortReference ; sh:class cfproc:ProcessingConnection ; sh:property [ sh:path cfproc:hasConnectionTargetPortReference ; sh:class cfproc:ConnectionTargetPortReference ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cfproc:ConnectionTargetPortReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cfproc:hasPortSemanticType ; sh:class cfproc:Port ; sh:property [ sh:path cfproc:hasPortSemanticType ; sh:class cfproc:PortSemanticType ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cfproc:PortSemanticType ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cfproc:hasPortRequired ; sh:class cfproc:Port ; sh:property [ sh:path cfproc:hasPortRequired ; sh:class cfproc:PortRequired ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cfproc:PortRequired ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ] .
+}
+
+cf:ProcessingBoundaryShapes {
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasPipelineBoundaryMapping ; sh:class cf:ProcessingUnit ; sh:property [ sh:path cf:hasPipelineBoundaryMapping ; sh:class cf:PipelineBoundaryMapping ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasBoundaryExternalPortReference ; sh:class cf:PipelineBoundaryMapping ; sh:property [ sh:path cf:hasBoundaryExternalPortReference ; sh:class cf:BoundaryExternalPortReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:BoundaryExternalPortReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasBoundaryNodeReference ; sh:class cf:PipelineBoundaryMapping ; sh:property [ sh:path cf:hasBoundaryNodeReference ; sh:class cf:BoundaryNodeReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:BoundaryNodeReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasBoundaryInternalPortReference ; sh:class cf:PipelineBoundaryMapping ; sh:property [ sh:path cf:hasBoundaryInternalPortReference ; sh:class cf:BoundaryInternalPortReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:BoundaryInternalPortReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+}
+
+cf:ProcessingBoundaryRequiredFields {
+[ a sh:NodeShape ; sh:targetClass cf:PipelineBoundaryMapping ; sh:property [ sh:path cf:hasBoundaryExternalPortReference ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasBoundaryNodeReference ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasBoundaryInternalPortReference ; sh:minCount 1 ; sh:maxCount 1 ] ] .
+}

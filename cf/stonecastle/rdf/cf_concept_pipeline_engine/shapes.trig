@@ -1,0 +1,254 @@
+@prefix cf: <https://cogniflow.odea-project.org/cf#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+cf:PipelineEngineShapes {
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasEngineContract ; sh:class cf:PipelineEngine ; sh:property [ sh:path cf:hasEngineContract ; sh:class cf:EngineContract ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasEngineValidationProfile ; sh:class cf:EngineContract ; sh:property [ sh:path cf:hasEngineValidationProfile ; sh:class cf:EngineValidationProfile ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:EngineValidationProfile ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( cf:DraftDefinition cf:ExecutableSlice cf:CompleteGraph ) ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasEngineResourcePolicy ; sh:class cf:EngineContract ; sh:property [ sh:path cf:hasEngineResourcePolicy ; sh:class cf:EngineResourcePolicy ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasEnginePolicyKind ; sh:class cf:EngineResourcePolicy ; sh:property [ sh:path cf:hasEnginePolicyKind ; sh:class cf:EnginePolicyKind ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:EnginePolicyKind ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( cf:ImmutableFilePolicy cf:ExclusiveArtifactPolicy cf:SnapshotTablePolicy cf:NoSnapshotTablePolicy ) ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasEngineCompatibilityRule ; sh:class cf:EngineResourcePolicy ; sh:property [ sh:path cf:hasEngineCompatibilityRule ; sh:class cf:EngineCompatibilityRule ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasEngineLeftMode ; sh:class cf:EngineCompatibilityRule ; sh:property [ sh:path cf:hasEngineLeftMode ; sh:class cf:EngineLeftMode ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:EngineLeftMode ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( cf:ImmutableRead cf:ExclusiveWrite cf:SnapshotRead cf:TransactionalWrite ) ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasEngineRightMode ; sh:class cf:EngineCompatibilityRule ; sh:property [ sh:path cf:hasEngineRightMode ; sh:class cf:EngineRightMode ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:EngineRightMode ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( cf:ImmutableRead cf:ExclusiveWrite cf:SnapshotRead cf:TransactionalWrite ) ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasCoordinationSnapshot ; sh:class cf:PipelineEngine ; sh:property [ sh:path cf:hasCoordinationSnapshot ; sh:class cf:CoordinationSnapshot ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasSnapshotRevision ; sh:class cf:CoordinationSnapshot ; sh:property [ sh:path cf:hasSnapshotRevision ; sh:class cf:SnapshotRevision ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:SnapshotRevision ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasSnapshotTime ; sh:class cf:CoordinationSnapshot ; sh:property [ sh:path cf:hasSnapshotTime ; sh:class cf:SnapshotTime ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:SnapshotTime ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasSnapshotRunObservationReference ; sh:class cf:CoordinationSnapshot ; sh:property [ sh:path cf:hasSnapshotRunObservationReference ; sh:class cf:SnapshotRunObservationReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:SnapshotRunObservationReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasSnapshotGrantObservationReference ; sh:class cf:CoordinationSnapshot ; sh:property [ sh:path cf:hasSnapshotGrantObservationReference ; sh:class cf:SnapshotGrantObservationReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:SnapshotGrantObservationReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+cf:PipelineEngineConceptShape a sh:NodeShape, cf:Shape, cf:ConceptShape ; sh:targetNode cf:PipelineEngine ; sh:property [ sh:path rdf:type ; sh:hasValue cf:Concept ] ; skos:prefLabel "Pipeline Engine Concept Shape" ; skos:definition "Checks the central concept identity." ; skos:scopeNote "Candidate POST-37A contract; owned vocabulary, not a runtime guarantee." ; skos:example "Use cf:PipelineEngineConceptShape in a typed candidate description." .
+cf:PipelineEngineInstanceShape a sh:NodeShape, cf:Shape, cf:InstanceShape ; sh:targetClass cf:PipelineEngine ; sh:nodeKind sh:IRI ; skos:prefLabel "Pipeline Engine Instance Shape" ; skos:definition "Checks independently named PipelineEngine instances." ; skos:scopeNote "Candidate POST-37A contract; owned vocabulary, not a runtime guarantee." ; skos:example "Use cf:PipelineEngineInstanceShape in a typed candidate description." .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasRunInvocation ; sh:class cf:PipelineRun ; sh:property [ sh:path cf:hasRunInvocation ; sh:class cf:RunInvocation ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasFrozenDefinitionReference ; sh:class cf:RunInvocation ; sh:property [ sh:path cf:hasFrozenDefinitionReference ; sh:class cf:FrozenDefinitionReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:FrozenDefinitionReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasInvocationInputVersionReference ; sh:class cf:RunInvocation ; sh:property [ sh:path cf:hasInvocationInputVersionReference ; sh:class cf:InvocationInputVersionReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:InvocationInputVersionReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasRunEffectiveParameters ; sh:class cf:RunInvocation ; sh:property [ sh:path cf:hasRunEffectiveParameters ; sh:class cf:RunEffectiveParameters ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:RunEffectiveParameters ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasFrozenPlanReference ; sh:class cf:PipelineRun ; sh:property [ sh:path cf:hasFrozenPlanReference ; sh:class cf:FrozenPlanReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:FrozenPlanReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasRunNodeExecution ; sh:class cf:PipelineRun ; sh:property [ sh:path cf:hasRunNodeExecution ; sh:class cf:RunNodeExecution ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasNodeOccurrenceReference ; sh:class cf:RunNodeExecution ; sh:property [ sh:path cf:hasNodeOccurrenceReference ; sh:class cf:NodeOccurrenceReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:NodeOccurrenceReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasSelectedOperationReference ; sh:class cf:RunNodeExecution ; sh:property [ sh:path cf:hasSelectedOperationReference ; sh:class cf:SelectedOperationReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:SelectedOperationReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasSelectedImplementationReference ; sh:class cf:RunNodeExecution ; sh:property [ sh:path cf:hasSelectedImplementationReference ; sh:class cf:SelectedImplementationReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:SelectedImplementationReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasConsumedInputVersionReference ; sh:class cf:RunNodeExecution ; sh:property [ sh:path cf:hasConsumedInputVersionReference ; sh:class cf:ConsumedInputVersionReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ConsumedInputVersionReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasProducedArtifactReference ; sh:class cf:RunNodeExecution ; sh:property [ sh:path cf:hasProducedArtifactReference ; sh:class cf:ProducedArtifactReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ProducedArtifactReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasRunStateObservation ; sh:class cf:PipelineRun ; sh:property [ sh:path cf:hasRunStateObservation ; sh:class cf:RunStateObservation ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasRunObservationRevision ; sh:class cf:RunStateObservation ; sh:property [ sh:path cf:hasRunObservationRevision ; sh:class cf:RunObservationRevision ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:RunObservationRevision ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasRunObservedAt ; sh:class cf:RunStateObservation ; sh:property [ sh:path cf:hasRunObservedAt ; sh:class cf:RunObservedAt ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:RunObservedAt ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasRunObservedState ; sh:class cf:RunStateObservation ; sh:property [ sh:path cf:hasRunObservedState ; sh:class cf:RunObservedState ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:RunObservedState ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( cf:RunQueued cf:RunReady cf:RunRunning cf:RunPaused cf:RunCancelled cf:RunCompleted cf:RunFailed cf:RunWaiting ) ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasRunCommand ; sh:class cf:PipelineRun ; sh:property [ sh:path cf:hasRunCommand ; sh:class cf:RunCommand ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasRunCommandKind ; sh:class cf:RunCommand ; sh:property [ sh:path cf:hasRunCommandKind ; sh:class cf:RunCommandKind ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:RunCommandKind ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( cf:PauseRun cf:ResumeRun cf:CancelRun ) ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasExpectedRunRevision ; sh:class cf:RunCommand ; sh:property [ sh:path cf:hasExpectedRunRevision ; sh:class cf:ExpectedRunRevision ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ExpectedRunRevision ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasRunCommandOutcome ; sh:class cf:PipelineRun ; sh:property [ sh:path cf:hasRunCommandOutcome ; sh:class cf:RunCommandOutcome ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasOutcomeCommandReference ; sh:class cf:RunCommandOutcome ; sh:property [ sh:path cf:hasOutcomeCommandReference ; sh:class cf:OutcomeCommandReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:OutcomeCommandReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasOutcomeObservationReference ; sh:class cf:RunCommandOutcome ; sh:property [ sh:path cf:hasOutcomeObservationReference ; sh:class cf:OutcomeObservationReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:OutcomeObservationReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasRunCommandDisposition ; sh:class cf:RunCommandOutcome ; sh:property [ sh:path cf:hasRunCommandDisposition ; sh:class cf:RunCommandDisposition ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:RunCommandDisposition ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( cf:CommandAccepted cf:CommandRejected cf:CommandSuperseded ) ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasRunResourceClaim ; sh:class cf:PipelineRun ; sh:property [ sh:path cf:hasRunResourceClaim ; sh:class cf:RunResourceClaim ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasClaimResourceReference ; sh:class cf:RunResourceClaim ; sh:property [ sh:path cf:hasClaimResourceReference ; sh:class cf:ClaimResourceReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ClaimResourceReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasClaimVersionReference ; sh:class cf:RunResourceClaim ; sh:property [ sh:path cf:hasClaimVersionReference ; sh:class cf:ClaimVersionReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ClaimVersionReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasClaimScope ; sh:class cf:RunResourceClaim ; sh:property [ sh:path cf:hasClaimScope ; sh:class cf:ClaimScope ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ClaimScope ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasClaimAccessMode ; sh:class cf:RunResourceClaim ; sh:property [ sh:path cf:hasClaimAccessMode ; sh:class cf:ClaimAccessMode ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ClaimAccessMode ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( cf:ImmutableRead cf:ExclusiveWrite cf:SnapshotRead cf:TransactionalWrite ) ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasClaimPolicyReference ; sh:class cf:RunResourceClaim ; sh:property [ sh:path cf:hasClaimPolicyReference ; sh:class cf:ClaimPolicyReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ClaimPolicyReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasClaimLifetime ; sh:class cf:RunResourceClaim ; sh:property [ sh:path cf:hasClaimLifetime ; sh:class cf:ClaimLifetime ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ClaimLifetime ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasRunGrantObservation ; sh:class cf:PipelineRun ; sh:property [ sh:path cf:hasRunGrantObservation ; sh:class cf:RunGrantObservation ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasGrantIdentityReference ; sh:class cf:RunGrantObservation ; sh:property [ sh:path cf:hasGrantIdentityReference ; sh:class cf:GrantIdentityReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:GrantIdentityReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasGrantedClaimReference ; sh:class cf:RunGrantObservation ; sh:property [ sh:path cf:hasGrantedClaimReference ; sh:class cf:GrantedClaimReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:GrantedClaimReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasGrantObservationRevision ; sh:class cf:RunGrantObservation ; sh:property [ sh:path cf:hasGrantObservationRevision ; sh:class cf:GrantObservationRevision ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:GrantObservationRevision ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasGrantObservedAt ; sh:class cf:RunGrantObservation ; sh:property [ sh:path cf:hasGrantObservedAt ; sh:class cf:GrantObservedAt ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:GrantObservedAt ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasGrantObservedStatus ; sh:class cf:RunGrantObservation ; sh:property [ sh:path cf:hasGrantObservedStatus ; sh:class cf:GrantObservedStatus ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:GrantObservedStatus ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( cf:GrantActive cf:GrantReleased ) ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasGrantValidFrom ; sh:class cf:RunGrantObservation ; sh:property [ sh:path cf:hasGrantValidFrom ; sh:class cf:GrantValidFrom ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:GrantValidFrom ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasGrantValidUntil ; sh:class cf:RunGrantObservation ; sh:property [ sh:path cf:hasGrantValidUntil ; sh:class cf:GrantValidUntil ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:GrantValidUntil ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasRunPauseLeasePolicy ; sh:class cf:PipelineRun ; sh:property [ sh:path cf:hasRunPauseLeasePolicy ; sh:class cf:RunPauseLeasePolicy ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:RunPauseLeasePolicy ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( cf:ReleaseExclusiveOnPause ) ] ] .
+cf:PipelineRunConceptShape a sh:NodeShape, cf:Shape, cf:ConceptShape ; sh:targetNode cf:PipelineRun ; sh:property [ sh:path rdf:type ; sh:hasValue cf:Concept ] ; skos:prefLabel "Pipeline Run Concept Shape" ; skos:definition "Checks the central concept identity." ; skos:scopeNote "Candidate POST-37A contract; owned vocabulary, not a runtime guarantee." ; skos:example "Use cf:PipelineRunConceptShape in a typed candidate description." .
+cf:PipelineRunInstanceShape a sh:NodeShape, cf:Shape, cf:InstanceShape ; sh:targetClass cf:PipelineRun ; sh:nodeKind sh:IRI ; skos:prefLabel "Pipeline Run Instance Shape" ; skos:definition "Checks independently named PipelineRun instances." ; skos:scopeNote "Candidate POST-37A contract; owned vocabulary, not a runtime guarantee." ; skos:example "Use cf:PipelineRunInstanceShape in a typed candidate description." .
+[ a sh:NodeShape ; sh:targetClass cf:PipelineEngine ; sh:property [ sh:path cf:hasEngineContract ; sh:minCount 1 ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:EngineContract ; sh:property [ sh:path cf:hasEngineValidationProfile ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasEngineResourcePolicy ; sh:minCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:EngineResourcePolicy ; sh:property [ sh:path cf:hasEnginePolicyKind ; sh:minCount 1 ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:EngineCompatibilityRule ; sh:property [ sh:path cf:hasEngineLeftMode ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasEngineRightMode ; sh:minCount 1 ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:CoordinationSnapshot ; sh:property [ sh:path cf:hasSnapshotRevision ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasSnapshotTime ; sh:minCount 1 ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:PipelineRun ; sh:property [ sh:path cf:hasRunInvocation ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasFrozenPlanReference ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasRunPauseLeasePolicy ; sh:minCount 1 ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:RunInvocation ; sh:property [ sh:path cf:hasFrozenDefinitionReference ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasInvocationInputVersionReference ; sh:minCount 1 ] ; sh:property [ sh:path cf:hasRunEffectiveParameters ; sh:minCount 1 ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:RunNodeExecution ; sh:property [ sh:path cf:hasNodeOccurrenceReference ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasSelectedOperationReference ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasSelectedImplementationReference ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasConsumedInputVersionReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:RunStateObservation ; sh:property [ sh:path cf:hasRunObservationRevision ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasRunObservedAt ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasRunObservedState ; sh:minCount 1 ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:RunCommand ; sh:property [ sh:path cf:hasRunCommandKind ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasExpectedRunRevision ; sh:minCount 1 ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:RunCommandOutcome ; sh:property [ sh:path cf:hasOutcomeCommandReference ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasOutcomeObservationReference ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasRunCommandDisposition ; sh:minCount 1 ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:RunResourceClaim ; sh:property [ sh:path cf:hasClaimResourceReference ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasClaimVersionReference ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasClaimScope ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasClaimAccessMode ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasClaimPolicyReference ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasClaimLifetime ; sh:minCount 1 ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:RunGrantObservation ; sh:property [ sh:path cf:hasGrantIdentityReference ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasGrantedClaimReference ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasGrantObservationRevision ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasGrantObservedAt ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasGrantObservedStatus ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasGrantValidFrom ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasGrantValidUntil ; sh:minCount 1 ; sh:maxCount 1 ] ] .
+}
+
+cf:PipelineSemanticsBShapes {
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasExecutionOccurrencePath ; sh:class cf:RunNodeExecution ; sh:property [ sh:path cf:hasExecutionOccurrencePath ; sh:class cf:ExecutionOccurrencePath ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ExecutionOccurrencePath ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasExecutionEffectiveParameters ; sh:class cf:RunNodeExecution ; sh:property [ sh:path cf:hasExecutionEffectiveParameters ; sh:class cf:ExecutionEffectiveParameters ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ExecutionEffectiveParameters ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasSelectedInterfaceReference ; sh:class cf:RunNodeExecution ; sh:property [ sh:path cf:hasSelectedInterfaceReference ; sh:class cf:SelectedInterfaceReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:SelectedInterfaceReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasSelectedAffordanceReference ; sh:class cf:RunNodeExecution ; sh:property [ sh:path cf:hasSelectedAffordanceReference ; sh:class cf:SelectedAffordanceReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:SelectedAffordanceReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasSelectedContractReference ; sh:class cf:RunNodeExecution ; sh:property [ sh:path cf:hasSelectedContractReference ; sh:class cf:SelectedContractReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:SelectedContractReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasExecutionInputBinding ; sh:class cf:RunNodeExecution ; sh:property [ sh:path cf:hasExecutionInputBinding ; sh:class cf:ExecutionInputBinding ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasExecutionOutputBinding ; sh:class cf:RunNodeExecution ; sh:property [ sh:path cf:hasExecutionOutputBinding ; sh:class cf:ExecutionOutputBinding ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasBindingInputPortReference ; sh:class cf:ExecutionInputBinding ; sh:property [ sh:path cf:hasBindingInputPortReference ; sh:class cf:BindingInputPortReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:BindingInputPortReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasBindingConsumedVersionReference ; sh:class cf:ExecutionInputBinding ; sh:property [ sh:path cf:hasBindingConsumedVersionReference ; sh:class cf:BindingConsumedVersionReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:BindingConsumedVersionReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasBindingOutputPortReference ; sh:class cf:ExecutionOutputBinding ; sh:property [ sh:path cf:hasBindingOutputPortReference ; sh:class cf:BindingOutputPortReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:BindingOutputPortReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasBindingProducedVersionReference ; sh:class cf:ExecutionOutputBinding ; sh:property [ sh:path cf:hasBindingProducedVersionReference ; sh:class cf:BindingProducedVersionReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:BindingProducedVersionReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasExecutionReuseReference ; sh:class cf:RunNodeExecution ; sh:property [ sh:path cf:hasExecutionReuseReference ; sh:class cf:ExecutionReuseReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ExecutionReuseReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasCommandTargetReference ; sh:class cf:RunCommand ; sh:property [ sh:path cf:hasCommandTargetReference ; sh:class cf:CommandTargetReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:CommandTargetReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasCommandOrder ; sh:class cf:RunCommand ; sh:property [ sh:path cf:hasCommandOrder ; sh:class cf:CommandOrder ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:CommandOrder ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasOutcomeDecisionRevision ; sh:class cf:RunCommandOutcome ; sh:property [ sh:path cf:hasOutcomeDecisionRevision ; sh:class cf:OutcomeDecisionRevision ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:OutcomeDecisionRevision ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasRunCausalObservation ; sh:class cf:PipelineRun ; sh:property [ sh:path cf:hasRunCausalObservation ; sh:class cf:RunCausalObservation ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasCausalObservationKind ; sh:class cf:RunCausalObservation ; sh:property [ sh:path cf:hasCausalObservationKind ; sh:class cf:CausalObservationKind ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:CausalObservationKind ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( cf:QueueObserved cf:StartObserved cf:ResourceWaitObserved cf:CompletionObserved cf:FailureObserved ) ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasCausalPriorRevision ; sh:class cf:RunCausalObservation ; sh:property [ sh:path cf:hasCausalPriorRevision ; sh:class cf:CausalPriorRevision ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:CausalPriorRevision ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasCausalResultReference ; sh:class cf:RunCausalObservation ; sh:property [ sh:path cf:hasCausalResultReference ; sh:class cf:CausalResultReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:CausalResultReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasCausalSourceReference ; sh:class cf:RunCausalObservation ; sh:property [ sh:path cf:hasCausalSourceReference ; sh:class cf:CausalSourceReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:CausalSourceReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasCausalExecutionReference ; sh:class cf:RunCausalObservation ; sh:property [ sh:path cf:hasCausalExecutionReference ; sh:class cf:CausalExecutionReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:CausalExecutionReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasClaimDatabaseReference ; sh:class cf:RunResourceClaim ; sh:property [ sh:path cf:hasClaimDatabaseReference ; sh:class cf:ClaimDatabaseReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ClaimDatabaseReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasClaimTableReference ; sh:class cf:RunResourceClaim ; sh:property [ sh:path cf:hasClaimTableReference ; sh:class cf:ClaimTableReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ClaimTableReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasClaimSnapshotReference ; sh:class cf:RunResourceClaim ; sh:property [ sh:path cf:hasClaimSnapshotReference ; sh:class cf:ClaimSnapshotReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ClaimSnapshotReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasGrantResourceVersionReference ; sh:class cf:RunGrantObservation ; sh:property [ sh:path cf:hasGrantResourceVersionReference ; sh:class cf:GrantResourceVersionReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:GrantResourceVersionReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasGrantWritePreconditionReference ; sh:class cf:RunGrantObservation ; sh:property [ sh:path cf:hasGrantWritePreconditionReference ; sh:class cf:GrantWritePreconditionReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:GrantWritePreconditionReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasPublicationAttempt ; sh:class cf:PipelineRun ; sh:property [ sh:path cf:hasPublicationAttempt ; sh:class cf:PublicationAttempt ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasPublicationKeyReference ; sh:class cf:PublicationAttempt ; sh:property [ sh:path cf:hasPublicationKeyReference ; sh:class cf:PublicationKeyReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:PublicationKeyReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasPublicationOrder ; sh:class cf:PublicationAttempt ; sh:property [ sh:path cf:hasPublicationOrder ; sh:class cf:PublicationOrder ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:PublicationOrder ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasPublicationExpectedRevision ; sh:class cf:PublicationAttempt ; sh:property [ sh:path cf:hasPublicationExpectedRevision ; sh:class cf:PublicationExpectedRevision ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:PublicationExpectedRevision ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasPublicationCurrentRevision ; sh:class cf:PublicationAttempt ; sh:property [ sh:path cf:hasPublicationCurrentRevision ; sh:class cf:PublicationCurrentRevision ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:PublicationCurrentRevision ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasPublicationResultRevision ; sh:class cf:PublicationAttempt ; sh:property [ sh:path cf:hasPublicationResultRevision ; sh:class cf:PublicationResultRevision ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:PublicationResultRevision ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasPublicationArtifactReference ; sh:class cf:PublicationAttempt ; sh:property [ sh:path cf:hasPublicationArtifactReference ; sh:class cf:PublicationArtifactReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:PublicationArtifactReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasPublicationWinnerReference ; sh:class cf:PublicationAttempt ; sh:property [ sh:path cf:hasPublicationWinnerReference ; sh:class cf:PublicationWinnerReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:PublicationWinnerReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasPublicationDisposition ; sh:class cf:PublicationAttempt ; sh:property [ sh:path cf:hasPublicationDisposition ; sh:class cf:PublicationDisposition ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:PublicationDisposition ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( cf:PublicationSucceeded cf:PublicationRejected ) ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasEngineImplementationContract ; sh:class cf:EngineContract ; sh:property [ sh:path cf:hasEngineImplementationContract ; sh:class cf:EngineImplementationContract ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasImplementationOperationReference ; sh:class cf:EngineImplementationContract ; sh:property [ sh:path cf:hasImplementationOperationReference ; sh:class cf:ImplementationOperationReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ImplementationOperationReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasImplementationArtifactReference ; sh:class cf:EngineImplementationContract ; sh:property [ sh:path cf:hasImplementationArtifactReference ; sh:class cf:ImplementationArtifactReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ImplementationArtifactReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasImplementationInterfaceReference ; sh:class cf:EngineImplementationContract ; sh:property [ sh:path cf:hasImplementationInterfaceReference ; sh:class cf:ImplementationInterfaceReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ImplementationInterfaceReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasImplementationAffordanceReference ; sh:class cf:EngineImplementationContract ; sh:property [ sh:path cf:hasImplementationAffordanceReference ; sh:class cf:ImplementationAffordanceReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ImplementationAffordanceReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasImplementationPure ; sh:class cf:EngineImplementationContract ; sh:property [ sh:path cf:hasImplementationPure ; sh:class cf:ImplementationPure ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ImplementationPure ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasImplementationStateful ; sh:class cf:EngineImplementationContract ; sh:property [ sh:path cf:hasImplementationStateful ; sh:class cf:ImplementationStateful ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ImplementationStateful ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasImplementationEffectful ; sh:class cf:EngineImplementationContract ; sh:property [ sh:path cf:hasImplementationEffectful ; sh:class cf:ImplementationEffectful ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ImplementationEffectful ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasImplementationEffectTraits ; sh:class cf:EngineImplementationContract ; sh:property [ sh:path cf:hasImplementationEffectTraits ; sh:class cf:ImplementationEffectTraits ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ImplementationEffectTraits ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasEnginePolicyDatabaseReference ; sh:class cf:EngineResourcePolicy ; sh:property [ sh:path cf:hasEnginePolicyDatabaseReference ; sh:class cf:EnginePolicyDatabaseReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:EnginePolicyDatabaseReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasEnginePolicyTableReference ; sh:class cf:EngineResourcePolicy ; sh:property [ sh:path cf:hasEnginePolicyTableReference ; sh:class cf:EnginePolicyTableReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:EnginePolicyTableReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasEnginePolicyAdapterReference ; sh:class cf:EngineResourcePolicy ; sh:property [ sh:path cf:hasEnginePolicyAdapterReference ; sh:class cf:EnginePolicyAdapterReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:EnginePolicyAdapterReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+}
+
+cf:PipelineSemanticsBRequiredFields {
+[ a sh:NodeShape ; sh:targetClass cf:RunNodeExecution ; sh:property [ sh:path cf:hasExecutionOccurrencePath ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasExecutionEffectiveParameters ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasSelectedContractReference ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasSelectedInterfaceReference ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasSelectedAffordanceReference ; sh:minCount 1 ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:RunCommand ; sh:property [ sh:path cf:hasCommandTargetReference ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasCommandOrder ; sh:minCount 1 ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:RunCommandOutcome ; sh:property [ sh:path cf:hasOutcomeDecisionRevision ; sh:minCount 1 ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ExecutionInputBinding ; sh:property [ sh:path cf:hasBindingInputPortReference ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasBindingConsumedVersionReference ; sh:minCount 1 ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:ExecutionOutputBinding ; sh:property [ sh:path cf:hasBindingOutputPortReference ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasBindingProducedVersionReference ; sh:minCount 1 ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:RunCausalObservation ; sh:property [ sh:path cf:hasCausalObservationKind ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasCausalPriorRevision ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasCausalResultReference ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasCausalSourceReference ; sh:minCount 1 ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:PublicationAttempt ; sh:property [ sh:path cf:hasPublicationKeyReference ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasPublicationOrder ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasPublicationExpectedRevision ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasPublicationCurrentRevision ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasPublicationResultRevision ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasPublicationArtifactReference ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasPublicationWinnerReference ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasPublicationDisposition ; sh:minCount 1 ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:RunGrantObservation ; sh:property [ sh:path cf:hasGrantResourceVersionReference ; sh:minCount 1 ; sh:maxCount 1 ] ] .
+}
+
+cf:PipelineCausalSourceShapes {
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasCausalSourceKind ; sh:class cf:RunCausalObservation ; sh:property [ sh:path cf:hasCausalSourceKind ; sh:class cf:CausalSourceKind ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:CausalSourceKind ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( cf:SystemSourceObservation cf:NodeSourceObservation cf:WorkerFailureSourceObservation ) ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasCausalNodeState ; sh:class cf:RunCausalObservation ; sh:property [ sh:path cf:hasCausalNodeState ; sh:class cf:CausalNodeState ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:CausalNodeState ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( cf:ObservedNodeReady cf:ObservedNodeRunning cf:ObservedNodeCompleted cf:ObservedNodeFailed ) ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:RunCausalObservation ; sh:property [ sh:path cf:hasCausalSourceKind ; sh:minCount 1 ; sh:maxCount 1 ] ] .
+}
+
+cf:IndependentNodeHistoryShapes {
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasNodeStateObservation ; sh:class cf:RunNodeExecution ; sh:property [ sh:path cf:hasNodeStateObservation ; sh:class cf:NodeStateObservation ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasNodeObservationRevision ; sh:class cf:NodeStateObservation ; sh:property [ sh:path cf:hasNodeObservationRevision ; sh:class cf:NodeObservationRevision ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:NodeObservationRevision ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasNodeObservedAt ; sh:class cf:NodeStateObservation ; sh:property [ sh:path cf:hasNodeObservedAt ; sh:class cf:NodeObservedAt ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:NodeObservedAt ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasNodeObservedState ; sh:class cf:NodeStateObservation ; sh:property [ sh:path cf:hasNodeObservedState ; sh:class cf:NodeObservedState ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:NodeObservedState ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( cf:ObservedNodeReady cf:ObservedNodeRunning cf:ObservedNodeCompleted cf:ObservedNodeFailed ) ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasNodeObservationCauseReference ; sh:class cf:NodeStateObservation ; sh:property [ sh:path cf:hasNodeObservationCauseReference ; sh:class cf:NodeObservationCauseReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:NodeObservationCauseReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasNodeLifecycleEvent ; sh:class cf:RunNodeExecution ; sh:property [ sh:path cf:hasNodeLifecycleEvent ; sh:class cf:NodeLifecycleEvent ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasNodeEventKind ; sh:class cf:NodeLifecycleEvent ; sh:property [ sh:path cf:hasNodeEventKind ; sh:class cf:NodeEventKind ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:NodeEventKind ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( cf:NodeReadyObserved cf:NodeStartedObserved cf:NodeCompletedObserved cf:NodeFailedObserved ) ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasNodeEventPriorRevision ; sh:class cf:NodeLifecycleEvent ; sh:property [ sh:path cf:hasNodeEventPriorRevision ; sh:class cf:NodeEventPriorRevision ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:NodeEventPriorRevision ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasNodeEventResultReference ; sh:class cf:NodeLifecycleEvent ; sh:property [ sh:path cf:hasNodeEventResultReference ; sh:class cf:NodeEventResultReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:NodeEventResultReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasNodeEventSourceReference ; sh:class cf:NodeLifecycleEvent ; sh:property [ sh:path cf:hasNodeEventSourceReference ; sh:class cf:NodeEventSourceReference ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:NodeEventSourceReference ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasNodeEventSourceKind ; sh:class cf:NodeLifecycleEvent ; sh:property [ sh:path cf:hasNodeEventSourceKind ; sh:class cf:NodeEventSourceKind ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:NodeEventSourceKind ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( cf:SystemSourceObservation cf:NodeSourceObservation cf:WorkerFailureSourceObservation ) ] ] .
+[ a sh:NodeShape ; sh:targetSubjectsOf cf:hasRunExecutionTargetPath ; sh:class cf:PipelineRun ; sh:property [ sh:path cf:hasRunExecutionTargetPath ; sh:class cf:RunExecutionTargetPath ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:RunExecutionTargetPath ; sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:NodeStateObservation ; sh:nodeKind sh:IRI ; sh:property [ sh:path cf:hasNodeObservationRevision ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasNodeObservedAt ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasNodeObservedState ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasNodeObservationCauseReference ; sh:minCount 1 ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:NodeLifecycleEvent ; sh:nodeKind sh:IRI ; sh:property [ sh:path cf:hasNodeEventKind ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasNodeEventResultReference ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasNodeEventSourceReference ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path cf:hasNodeEventSourceKind ; sh:minCount 1 ; sh:maxCount 1 ] ] .
+[ a sh:NodeShape ; sh:targetClass cf:NodeLifecycleEvent ; sh:property [ sh:path cf:hasNodeEventPriorRevision ; sh:maxCount 1 ] ] .
+}

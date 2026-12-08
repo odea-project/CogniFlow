@@ -1,0 +1,27 @@
+.ontology-shell { padding-block: 48px 80px; }
+.ontology-shell h1 { margin-block: 10px 18px; font-size: clamp(2.6rem, 6vw, 5rem); text-wrap: initial; overflow-wrap: anywhere; }
+.ontology-shell h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); letter-spacing: -.04em; }
+.definition { max-width: 62ch; font-size: 1.12rem; color: var(--muted); }
+.iri { margin-bottom: 15px; }
+.iri code { display: inline-block; padding: 5px 9px; color: var(--forest); background: var(--mint); border-radius: 6px; }
+.browser-actions { margin-top: 20px; }
+.browser-card { margin-top: 22px; background: var(--surface); border-radius: 15px; border: 1px solid var(--line); padding: clamp(16px, 3vw, 30px); }
+.browser-card h2 + p { margin-top: 9px; }
+.browser-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(160px, .34fr); gap: 12px; margin-block: 18px 12px; }
+.browser-filters label { display: grid; gap: 3px; font-weight: 650; }
+.browser-filters input, .browser-filters select { font: inherit; color: var(--ink); min-width: 0; min-height: 46px; background: var(--canvas); border: 1px solid #aebfb2; padding: 7px 10px; border-radius: 8px; }
+.browser-filters select { padding-right: 28px; appearance: none; background: var(--canvas) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m3 6 5 5 5-5' stroke='%23133a2e' stroke-width='1.5'/%3E%3C/svg%3E") right 8px center / 14px no-repeat; }
+.browser-filters input:focus-visible, .browser-filters select:focus-visible { outline: 3px solid #49806b; outline-offset: 3px; }
+#query-status, .term-muted { color: var(--muted); }
+.term-list { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 9px; max-height: 38rem; overflow: auto; margin-block: 10px 0; }
+.term-list li { border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; overflow-wrap: anywhere; }
+.term-list a { font-weight: 700; text-underline-offset: .17em; }
+.term-list span { display: block; color: var(--muted); font-size: .875rem; }
+.download-list { columns: 3 180px; }
+.download-list > li { break-inside: avoid; margin-bottom: 10px; font-weight: 650; }
+.download-list ul { padding-inline-start: 20px; font-weight: 400; }
+.browser-card table { width: 100%; border-collapse: collapse; margin-top: 12px; overflow-wrap: anywhere; }
+.browser-card :is(th, td) { padding: 9px 5px; border-top: 1px solid var(--line); vertical-align: top; text-align: start; }
+.browser-card th { color: var(--forest); width: 25%; }
+.browser-card td { padding-left: 12px; }
+@media (max-width: 560px) { .browser-filters { grid-template-columns: 1fr; } .ontology-shell { padding-block: 32px 52px; } }

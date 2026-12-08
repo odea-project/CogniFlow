@@ -1,0 +1,87 @@
+@prefix cf: <https://cogniflow.odea-project.org/cf#> .
+@prefix provider: <https://cogniflow.odea-project.org/provider#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+provider:ProviderShapes {
+  provider:ProviderConceptShape a sh:NodeShape, cf:Shape, cf:ConceptShape ;
+    sh:targetNode provider:Provider ;
+    sh:property [ sh:path rdf:type ; sh:hasValue owl:Class ] ;
+    sh:property [ sh:path rdf:type ; sh:hasValue cf:Concept ] ;
+    sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ] ;
+    sh:property [ sh:path skos:definition ; sh:minCount 1 ] ;
+    sh:property [ sh:path skos:scopeNote ; sh:minCount 1 ] ;
+    sh:property [ sh:path skos:example ; sh:minCount 1 ] ;
+    skos:prefLabel "provider concept shape" ;
+    skos:definition "Validates the documented Provider vocabulary definition." ;
+    skos:scopeNote "Use alongside core grammar and documentation shapes." ;
+    skos:example "Provider is the only concept defined by this domain." .
+
+  provider:ProviderInstanceShape a sh:NodeShape, cf:Shape, cf:InstanceShape ;
+    sh:targetClass provider:Provider ;
+    sh:targetSubjectsOf provider:hasOwningPackage, provider:hasRealizedOperation, provider:hasInstallableArtifact ;
+    sh:nodeKind sh:IRI ; sh:pattern "^[A-Za-z][A-Za-z0-9+.-]*:[^ <>]+$" ;
+    sh:closed true ; sh:ignoredProperties ( rdf:type skos:prefLabel skos:definition skos:scopeNote skos:example ) ;
+    sh:property [ sh:path rdf:type ; sh:hasValue provider:Provider ] ;
+    sh:property [ sh:path provider:hasOwningPackage ; sh:class provider:OwningPackage ; sh:minCount 1 ; sh:maxCount 1 ;
+      sh:node [ sh:property [ sh:path rdf:value ; sh:nodeKind sh:IRI ; sh:class cf:CfPackage ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:node [ sh:property [ sh:path cf:hasPackageManifest ; sh:class cf:PackageManifest ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ] ] ;
+    sh:property [ sh:path provider:hasRealizedOperation ; sh:class provider:RealizedOperation ; sh:minCount 1 ;
+      sh:node [ sh:property [ sh:path rdf:value ; sh:nodeKind sh:IRI ; sh:class cf:ServiceOperation ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:node [
+          sh:property [ sh:path cf:hasOperationCapability ; sh:class cf:OperationCapability ; sh:minCount 1 ; sh:node [ sh:property [ sh:path rdf:value ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ;
+          sh:property [ sh:path cf:hasExecutionAffordance ; sh:class cf:ExecutionAffordance ; sh:minCount 1 ; sh:maxCount 1 ]
+        ] ] ] ] ;
+    sh:property [ sh:path provider:hasInstallableArtifact ; sh:class provider:InstallableArtifact ; sh:minCount 1 ; sh:maxCount 1 ; sh:node provider:ArtifactShape ] ;
+    sh:sparql [ sh:message "Artifact must reuse its owning package manifest." ; sh:select """
+      PREFIX provider: <https://cogniflow.odea-project.org/provider#>
+      PREFIX cf: <https://cogniflow.odea-project.org/cf#>
+      PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+      SELECT $this WHERE {
+        $this provider:hasOwningPackage/rdf:value/cf:hasPackageManifest ?owner ;
+              provider:hasInstallableArtifact/cf:hasPackageManifest ?artifact .
+        FILTER (?owner != ?artifact)
+      }
+    """ ] ;
+    skos:prefLabel "provider instance shape" ;
+    skos:definition "Validates provider identity and references to existing package and operation authority." ;
+    skos:scopeNote "Multiple conforming providers are valid; compatibility expression parsing is additionally required by the reference validator." ;
+    skos:example "Two eligible providers of health remain ambiguous." .
+
+  provider:ArtifactShape a sh:NodeShape, cf:Shape ;
+    sh:targetClass provider:InstallableArtifact ;
+    sh:nodeKind sh:IRI ; sh:pattern "^[A-Za-z][A-Za-z0-9+.-]*:[^ <>]+$" ;
+    sh:closed true ; sh:ignoredProperties ( rdf:type skos:prefLabel skos:definition skos:scopeNote skos:example ) ;
+    sh:property [ sh:path cf:hasPackageManifest ; sh:class cf:PackageManifest ; sh:minCount 1 ; sh:maxCount 1 ;
+      sh:node [
+        sh:property [ sh:path cf:hasDistributionName ; sh:class cf:DistributionName ; sh:minCount 1 ; sh:maxCount 1 ; sh:node [ sh:property [ sh:path rdf:value ; sh:datatype xsd:string ; sh:pattern "^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$" ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ;
+        sh:property [ sh:path cf:hasPackageVersion ; sh:class cf:PackageVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:node [ sh:property [ sh:path rdf:value ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ;
+        sh:property [ sh:path cf:hasPythonPackageName ; sh:class cf:PythonPackageName ; sh:minCount 1 ; sh:maxCount 1 ; sh:node [ sh:property [ sh:path rdf:value ; sh:datatype xsd:string ; sh:pattern "^[A-Za-z_][A-Za-z0-9_]*$" ; sh:minCount 1 ; sh:maxCount 1 ] ] ]
+      ] ] ;
+    sh:property [ sh:path provider:hasArtifactKind ; sh:class provider:ArtifactKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:node [ sh:property [ sh:path rdf:value ; sh:in ( provider:Wheel ) ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ;
+    sh:property [ sh:path provider:hasCompatibility ; sh:class provider:Compatibility ; sh:minCount 1 ; sh:node provider:CompatibilityShape ] ;
+    sh:sparql [ sh:message "PythonVersion compatibility must be explicit." ; sh:select """
+      PREFIX provider: <https://cogniflow.odea-project.org/provider#>
+      PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+      SELECT $this WHERE {
+        FILTER NOT EXISTS { $this provider:hasCompatibility/provider:hasCompatibilityDimension/rdf:value provider:PythonVersion }
+      }
+    """ ] ;
+    skos:prefLabel "artifact family shape" ;
+    skos:definition "Validates a wheel family using package manifest identity and explicit compatibility." ;
+    skos:scopeNote "No self-authorizing digest or remote artifact receipt is admitted in embedded descriptions." ;
+    skos:example "A provider artifact references the same manifest as its package." .
+
+  provider:CompatibilityShape a sh:NodeShape, cf:Shape ;
+    sh:targetClass provider:Compatibility ;
+    sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:path provider:hasCompatibilityDimension ; sh:class provider:CompatibilityDimension ; sh:minCount 1 ; sh:maxCount 1 ; sh:node [ sh:property [ sh:path rdf:value ; sh:in ( provider:PythonVersion provider:RuntimeImplementation provider:PlatformSystem provider:PlatformMachine ) ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ;
+    sh:property [ sh:path provider:hasCompatibilityExpression ; sh:class provider:CompatibilityExpression ; sh:minCount 1 ; sh:maxCount 1 ; sh:node [ sh:property [ sh:path rdf:value ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ;
+    skos:prefLabel "compatibility shape" ;
+    skos:definition "Validates declarative dimension and expression descriptors." ;
+    skos:scopeNote "The reference validator parses Python specifiers and exact tokens without executing provider code." ;
+    skos:example "PythonVersion >=3.13 and PlatformSystem linux are conjunctive constraints." .
+}

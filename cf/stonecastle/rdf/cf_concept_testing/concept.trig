@@ -1,0 +1,82 @@
+@prefix cf: <https://cogniflow.odea-project.org/cf#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+cf:TestingConceptDomain {
+  cf:TestingConceptDomain a cf:ConceptDomain ;
+    cf:definesConcept cf:TestCase ;
+    cf:definesAttribute cf:TestIdentity, cf:TestFamily, cf:SourceFile, cf:VerificationTier, cf:ProtectedAuthority, cf:ProtectedInvariant, cf:ExecutionCharacteristics, cf:RelevanceStatus, cf:RelevanceEvidence, cf:EvidenceKind, cf:EvidenceDetail ;
+    cf:definesRelation cf:hasTestIdentity, cf:hasTestFamily, cf:hasSourceFile, cf:hasVerificationTier, cf:hasProtectedAuthority, cf:hasProtectedInvariant, cf:hasExecutionCharacteristics, cf:hasRelevanceStatus, cf:hasRelevanceEvidence, cf:hasEvidenceKind, cf:hasEvidenceDetail ;
+    cf:definesControlledValue cf:FAST, cf:FULL, cf:RELEASE, cf:ACTIVE, cf:DUPLICATE, cf:ORPHAN, cf:FOSSIL, cf:REVIEW_REQUIRED ;
+    cf:definesShape cf:TestCaseConceptShape, cf:TestCaseInstanceShape, cf:RelevanceEvidenceShape ;
+    skos:prefLabel "testing concept domain" ; skos:definition "Identity, cumulative verification cost and evidence-driven relevance of a test case." .
+  cf:TestCase a owl:Class, cf:Concept ;
+    skos:prefLabel "test case" ; skos:definition "A stable collected verification case protecting a current invariant or retained for explicit review." .
+  cf:TestIdentity a owl:Class, cf:Attribute ; skos:prefLabel "test identity" ; skos:definition "Stable pytest node ID or explicit closed-family classification template identity." .
+  cf:TestFamily a owl:Class, cf:Attribute ; skos:prefLabel "test family" ; skos:definition "Explicit ownership family; not inferred from milestone age." .
+  cf:SourceFile a owl:Class, cf:Attribute ; skos:prefLabel "source file" ; skos:definition "Repository-relative collection owner." .
+  cf:VerificationTier a owl:Class, cf:Attribute ; cf:allowedValue cf:FAST, cf:FULL, cf:RELEASE ; skos:prefLabel "verification tier" ; skos:definition "Minimum cumulative execution tier." .
+  cf:ProtectedAuthority a owl:Class, cf:Attribute ; skos:prefLabel "protected authority" ; skos:definition "Current semantic, contract, release or runtime authority path." .
+  cf:ProtectedInvariant a owl:Class, cf:Attribute ; skos:prefLabel "protected invariant" ; skos:definition "Behavior or contract preserved by the case." .
+  cf:ExecutionCharacteristics a owl:Class, cf:Attribute ; skos:prefLabel "execution characteristics" ; skos:definition "Auditable runtime, process and isolation characteristics." .
+  cf:RelevanceStatus a owl:Class, cf:Attribute ; cf:allowedValue cf:ACTIVE, cf:DUPLICATE, cf:ORPHAN, cf:FOSSIL, cf:REVIEW_REQUIRED ; skos:prefLabel "relevance status" ; skos:definition "Conservative lifecycle assessment, independent of duration." .
+  cf:RelevanceEvidence a owl:Class, cf:Attribute ; skos:prefLabel "relevance evidence" ; skos:definition "One explicit supporting signal; multiple independent retirement signals are required for deletion." .
+  cf:EvidenceKind a owl:Class, cf:Attribute ; skos:prefLabel "evidence kind" ; skos:definition "Independent signal category." .
+  cf:EvidenceDetail a owl:Class, cf:Attribute ; skos:prefLabel "evidence detail" ; skos:definition "Auditable explanation or referenced authority." .
+  cf:hasTestIdentity a rdf:Property, cf:Relation ; rdfs:domain cf:TestCase ; rdfs:range cf:TestIdentity ; skos:prefLabel "has test identity" ; skos:definition "Binds the stable identity descriptor." .
+  cf:hasTestFamily a rdf:Property, cf:Relation ; rdfs:domain cf:TestCase ; rdfs:range cf:TestFamily ; skos:prefLabel "has test family" ; skos:definition "Binds ownership family." .
+  cf:hasSourceFile a rdf:Property, cf:Relation ; rdfs:domain cf:TestCase ; rdfs:range cf:SourceFile ; skos:prefLabel "has source file" ; skos:definition "Binds collection source." .
+  cf:hasVerificationTier a rdf:Property, cf:Relation ; rdfs:domain cf:TestCase ; rdfs:range cf:VerificationTier ; skos:prefLabel "has verification tier" ; skos:definition "Binds minimum cumulative tier." .
+  cf:hasProtectedAuthority a rdf:Property, cf:Relation ; rdfs:domain cf:TestCase ; rdfs:range cf:ProtectedAuthority ; skos:prefLabel "has protected authority" ; skos:definition "Binds current authority." .
+  cf:hasProtectedInvariant a rdf:Property, cf:Relation ; rdfs:domain cf:TestCase ; rdfs:range cf:ProtectedInvariant ; skos:prefLabel "has protected invariant" ; skos:definition "Binds the preserved invariant." .
+  cf:hasExecutionCharacteristics a rdf:Property, cf:Relation ; rdfs:domain cf:TestCase ; rdfs:range cf:ExecutionCharacteristics ; skos:prefLabel "has execution characteristics" ; skos:definition "Binds cost and serial isolation evidence." .
+  cf:hasRelevanceStatus a rdf:Property, cf:Relation ; rdfs:domain cf:TestCase ; rdfs:range cf:RelevanceStatus ; skos:prefLabel "has relevance status" ; skos:definition "Binds lifecycle assessment." .
+  cf:hasRelevanceEvidence a rdf:Property, cf:Relation ; rdfs:domain cf:TestCase ; rdfs:range cf:RelevanceEvidence ; skos:prefLabel "has relevance evidence" ; skos:definition "Binds independent evidence descriptors." .
+  cf:hasEvidenceKind a rdf:Property, cf:Relation ; rdfs:domain cf:RelevanceEvidence ; rdfs:range cf:EvidenceKind ; skos:prefLabel "has evidence kind" ; skos:definition "Binds signal category." .
+  cf:hasEvidenceDetail a rdf:Property, cf:Relation ; rdfs:domain cf:RelevanceEvidence ; rdfs:range cf:EvidenceDetail ; skos:prefLabel "has evidence detail" ; skos:definition "Binds signal explanation." .
+  cf:FAST a cf:ControlledValue ; skos:prefLabel "FAST" ; skos:definition "Milestone-local deterministic feedback; included in FULL and RELEASE." .
+  cf:FULL a cf:ControlledValue ; skos:prefLabel "FULL" ; skos:definition "Comprehensive deterministic contracts and explicitly selected integration; included in RELEASE." .
+  cf:RELEASE a cf:ControlledValue ; skos:prefLabel "RELEASE" ; skos:definition "Complete collected test authority, including expensive real-runtime coverage." .
+  cf:ACTIVE a cf:ControlledValue ; skos:prefLabel "ACTIVE" ; skos:definition "Protects existing current authority." .
+  cf:DUPLICATE a cf:ControlledValue ; skos:prefLabel "DUPLICATE" ; skos:definition "Behavioral duplication candidate requiring independent ownership review." .
+  cf:ORPHAN a cf:ControlledValue ; skos:prefLabel "ORPHAN" ; skos:definition "Authority is absent; retained pending review." .
+  cf:FOSSIL a cf:ControlledValue ; skos:prefLabel "FOSSIL" ; skos:definition "Explicit removed-architecture evidence; never inferred from age." .
+  cf:REVIEW_REQUIRED a cf:ControlledValue ; skos:prefLabel "REVIEW_REQUIRED" ; skos:definition "Ambiguous or unowned case retained visibly." .
+}
+
+<urn:cf:documentation:cf_concept_testing> {
+  cf:TestingConceptDomain skos:definition "Testing Concept Domain: cf:ConceptDomain resource in the cf_concept_testing semantic contract." ; skos:scopeNote "Use TestingConceptDomain in the cf_concept_testing contract as cf:ConceptDomain; its identity is stable independently of a running installation." ; skos:example "cf:TestingConceptDomain a cf:ConceptDomain ." .
+  cf:TestCase skos:definition "Test Case: owl:Class resource in the cf_concept_testing semantic contract." ; skos:scopeNote "Use TestCase in the cf_concept_testing contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "cf:TestCase a owl:Class ." .
+  cf:TestIdentity skos:scopeNote "Use TestIdentity in the cf_concept_testing contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "cf:TestIdentity a owl:Class ." .
+  cf:TestFamily skos:scopeNote "Use TestFamily in the cf_concept_testing contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "cf:TestFamily a owl:Class ." .
+  cf:SourceFile skos:scopeNote "Use SourceFile in the cf_concept_testing contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "cf:SourceFile a owl:Class ." .
+  cf:VerificationTier skos:scopeNote "Use VerificationTier in the cf_concept_testing contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "cf:VerificationTier a owl:Class ." .
+  cf:ProtectedAuthority skos:scopeNote "Use ProtectedAuthority in the cf_concept_testing contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "cf:ProtectedAuthority a owl:Class ." .
+  cf:ProtectedInvariant skos:scopeNote "Use ProtectedInvariant in the cf_concept_testing contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "cf:ProtectedInvariant a owl:Class ." .
+  cf:ExecutionCharacteristics skos:scopeNote "Use ExecutionCharacteristics in the cf_concept_testing contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "cf:ExecutionCharacteristics a owl:Class ." .
+  cf:RelevanceStatus skos:scopeNote "Use RelevanceStatus in the cf_concept_testing contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "cf:RelevanceStatus a owl:Class ." .
+  cf:RelevanceEvidence skos:scopeNote "Use RelevanceEvidence in the cf_concept_testing contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "cf:RelevanceEvidence a owl:Class ." .
+  cf:EvidenceKind skos:scopeNote "Use EvidenceKind in the cf_concept_testing contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "cf:EvidenceKind a owl:Class ." .
+  cf:EvidenceDetail skos:scopeNote "Use EvidenceDetail in the cf_concept_testing contract as owl:Class; its identity is stable independently of a running installation." ; skos:example "cf:EvidenceDetail a owl:Class ." .
+  cf:hasTestIdentity skos:scopeNote "Use hasTestIdentity in the cf_concept_testing contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "cf:hasTestIdentity a rdf:Property ." .
+  cf:hasTestFamily skos:scopeNote "Use hasTestFamily in the cf_concept_testing contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "cf:hasTestFamily a rdf:Property ." .
+  cf:hasSourceFile skos:scopeNote "Use hasSourceFile in the cf_concept_testing contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "cf:hasSourceFile a rdf:Property ." .
+  cf:hasVerificationTier skos:scopeNote "Use hasVerificationTier in the cf_concept_testing contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "cf:hasVerificationTier a rdf:Property ." .
+  cf:hasProtectedAuthority skos:scopeNote "Use hasProtectedAuthority in the cf_concept_testing contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "cf:hasProtectedAuthority a rdf:Property ." .
+  cf:hasProtectedInvariant skos:scopeNote "Use hasProtectedInvariant in the cf_concept_testing contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "cf:hasProtectedInvariant a rdf:Property ." .
+  cf:hasExecutionCharacteristics skos:scopeNote "Use hasExecutionCharacteristics in the cf_concept_testing contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "cf:hasExecutionCharacteristics a rdf:Property ." .
+  cf:hasRelevanceStatus skos:scopeNote "Use hasRelevanceStatus in the cf_concept_testing contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "cf:hasRelevanceStatus a rdf:Property ." .
+  cf:hasRelevanceEvidence skos:scopeNote "Use hasRelevanceEvidence in the cf_concept_testing contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "cf:hasRelevanceEvidence a rdf:Property ." .
+  cf:hasEvidenceKind skos:scopeNote "Use hasEvidenceKind in the cf_concept_testing contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "cf:hasEvidenceKind a rdf:Property ." .
+  cf:hasEvidenceDetail skos:scopeNote "Use hasEvidenceDetail in the cf_concept_testing contract as rdf:Property; its identity is stable independently of a running installation." ; skos:example "cf:hasEvidenceDetail a rdf:Property ." .
+  cf:FAST skos:scopeNote "Use FAST in the cf_concept_testing contract as cf:ControlledValue; its identity is stable independently of a running installation." ; skos:example "cf:FAST a cf:ControlledValue ." .
+  cf:FULL skos:scopeNote "Use FULL in the cf_concept_testing contract as cf:ControlledValue; its identity is stable independently of a running installation." ; skos:example "cf:FULL a cf:ControlledValue ." .
+  cf:RELEASE skos:scopeNote "Use RELEASE in the cf_concept_testing contract as cf:ControlledValue; its identity is stable independently of a running installation." ; skos:example "cf:RELEASE a cf:ControlledValue ." .
+  cf:ACTIVE skos:scopeNote "Use ACTIVE in the cf_concept_testing contract as cf:ControlledValue; its identity is stable independently of a running installation." ; skos:example "cf:ACTIVE a cf:ControlledValue ." .
+  cf:DUPLICATE skos:scopeNote "Use DUPLICATE in the cf_concept_testing contract as cf:ControlledValue; its identity is stable independently of a running installation." ; skos:example "cf:DUPLICATE a cf:ControlledValue ." .
+  cf:ORPHAN skos:scopeNote "Use ORPHAN in the cf_concept_testing contract as cf:ControlledValue; its identity is stable independently of a running installation." ; skos:example "cf:ORPHAN a cf:ControlledValue ." .
+  cf:FOSSIL skos:scopeNote "Use FOSSIL in the cf_concept_testing contract as cf:ControlledValue; its identity is stable independently of a running installation." ; skos:example "cf:FOSSIL a cf:ControlledValue ." .
+  cf:REVIEW_REQUIRED skos:scopeNote "Use REVIEW_REQUIRED in the cf_concept_testing contract as cf:ControlledValue; its identity is stable independently of a running installation." ; skos:example "cf:REVIEW_REQUIRED a cf:ControlledValue ." .
+}

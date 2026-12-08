@@ -1,0 +1,68 @@
+@prefix cf: <https://cogniflow.odea-project.org/cf#> .
+@prefix cfpkg: <https://cogniflow.odea-project.org/cf#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+cfpkg:PackageShapes {
+    cfpkg:CfPackageConceptShape
+        a sh:NodeShape, cf:Shape, cf:ConceptShape ;
+        sh:targetNode cfpkg:CfPackage ;
+        sh:property [ sh:path rdf:type ; sh:hasValue owl:Class ] ;
+        sh:property [ sh:path rdf:type ; sh:hasValue cf:Concept ] ;
+        sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ] ;
+        sh:property [ sh:path skos:definition ; sh:minCount 1 ] ;
+        sh:property [ sh:path skos:scopeNote ; sh:minCount 1 ] ;
+        sh:property [ sh:path skos:example ; sh:minCount 1 ] ;
+        skos:prefLabel "Cogniflow package concept shape" ;
+        skos:definition "Validates the vocabulary-level definition of the Cogniflow package concept." ;
+        skos:scopeNote "Use this shape to validate that cfpkg:CfPackage is the single package concept." ;
+        skos:example "cfpkg:PackageConceptDomain should define cfpkg:CfPackage and cfpkg:CfPackageInstanceShape." .
+
+    cfpkg:CfPackageInstanceShape
+        a sh:NodeShape, cf:Shape, cf:InstanceShape ;
+        sh:targetClass cfpkg:CfPackage ;
+        sh:property [
+            sh:path cfpkg:hasPackageManifest ;
+            sh:class cfpkg:PackageManifest ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:node [
+                sh:property [ sh:path cfpkg:hasDistributionName ; sh:class cfpkg:DistributionName ; sh:minCount 1 ; sh:maxCount 1 ; sh:node [ sh:property [ sh:path rdf:value ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ;
+                sh:property [ sh:path cfpkg:hasPythonPackageName ; sh:class cfpkg:PythonPackageName ; sh:minCount 1 ; sh:maxCount 1 ; sh:node [ sh:property [ sh:path rdf:value ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ;
+                sh:property [ sh:path cfpkg:hasPackageVersion ; sh:class cfpkg:PackageVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:node [ sh:property [ sh:path rdf:value ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ;
+                sh:property [
+                    sh:path cfpkg:hasPackageDescription ; sh:class cfpkg:PackageDescription ;
+                    sh:minCount 1 ; sh:maxCount 1 ;
+                    sh:message "Package manifest requires one non-empty semantic description." ;
+                    sh:node [ sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ;
+                        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+                        sh:pattern "\\S" ; sh:maxLength 8192 ] ]
+                ] ;
+                sh:property [
+                    sh:path cfpkg:hasPackageAuthor ; sh:class cfpkg:PackageAuthor ;
+                    sh:minCount 1 ; sh:maxCount 16 ;
+                    sh:message "Package manifest requires at least one declared author or authoring team." ;
+                    sh:node [
+                        sh:property [ sh:path cfpkg:hasPackageAuthorName ; sh:class cfpkg:PackageAuthorName ;
+                            sh:minCount 1 ; sh:maxCount 1 ;
+                            sh:node [ sh:property [ sh:path rdf:value ; sh:datatype xsd:string ;
+                                sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ; sh:maxLength 256 ] ] ] ;
+                        sh:property [ sh:path cfpkg:hasPackageAuthorIdentifier ; sh:class cfpkg:PackageAuthorIdentifier ;
+                            sh:maxCount 4 ; sh:node [ sh:property [ sh:path rdf:value ;
+                                sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ; sh:maxLength 1024 ] ] ]
+                    ]
+                ] ;
+                sh:property [ sh:path cfpkg:hasImplementationLanguage ; sh:class cfpkg:ImplementationLanguage ; sh:node [ sh:property [ sh:path rdf:value ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ;
+            ] ;
+        ] ;
+        sh:property [ sh:path cfpkg:hasPackageRole ; sh:class cfpkg:PackageRole ; sh:node [ sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( cfpkg:CoreOntologyRole cfpkg:ConceptPackageRole cfpkg:SpecificationPackageRole ) ] ] ] ;
+        sh:property [ sh:path cfpkg:hasPackageContribution ; sh:class cfpkg:PackageContribution ] ;
+        sh:property [ sh:path cfpkg:hasPackageConformanceReport ; sh:class cfpkg:PackageConformanceReport ] ;
+        skos:prefLabel "Cogniflow package instance shape" ;
+        skos:definition "Validates concrete Cogniflow package instances represented through package attributes and hasX relations." ;
+        skos:scopeNote "Use this shape to validate that package instances have a manifest and optional broad roles or concrete contributions." ;
+        skos:example "A valid package can have a manifest, package role, and package-contribution attributes." .
+}

@@ -1,0 +1,55 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix cf: <https://cogniflow.odea-project.org/cf#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+cf:TestingShapes {
+ cf:TestCaseConceptShape a sh:NodeShape, cf:Shape, cf:ConceptShape ; sh:targetNode cf:TestCase ;
+   sh:property [sh:path [ sh:inversePath rdfs:domain ]; sh:hasValue cf:hasTestIdentity] ;
+   sh:property [sh:path [ sh:inversePath rdfs:domain ]; sh:hasValue cf:hasVerificationTier] ;
+   sh:property [sh:path [ sh:inversePath rdfs:domain ]; sh:hasValue cf:hasRelevanceStatus] ;
+   skos:prefLabel "test case concept shape" ; skos:definition "Requires identity, tier and relevance declarations on the central concept." .
+ cf:TestCaseInstanceShape a sh:NodeShape, cf:Shape, cf:InstanceShape ; sh:targetClass cf:TestCase ;
+   sh:property [sh:path cf:hasTestIdentity; sh:class cf:TestIdentity; sh:node cf:TestingTextValueShape; sh:minCount 1; sh:maxCount 1] ;
+   sh:property [sh:path cf:hasTestFamily; sh:class cf:TestFamily; sh:node cf:TestingTextValueShape; sh:minCount 1; sh:maxCount 1] ;
+   sh:property [sh:path cf:hasSourceFile; sh:class cf:SourceFile; sh:node cf:TestingTextValueShape; sh:minCount 1; sh:maxCount 1] ;
+   sh:property [sh:path cf:hasExecutionCharacteristics; sh:class cf:ExecutionCharacteristics; sh:node cf:TestingTextValueShape; sh:minCount 1; sh:maxCount 1] ;
+   sh:property [sh:path cf:hasVerificationTier; sh:class cf:VerificationTier; sh:node cf:TestingTierValueShape; sh:minCount 1; sh:maxCount 1] ;
+   sh:property [sh:path cf:hasRelevanceStatus; sh:class cf:RelevanceStatus; sh:node cf:TestingStatusValueShape; sh:minCount 1; sh:maxCount 1] ;
+   sh:property [sh:path cf:hasProtectedAuthority; sh:class cf:ProtectedAuthority; sh:node cf:TestingTextValueShape; sh:maxCount 1] ;
+   sh:property [sh:path cf:hasProtectedInvariant; sh:class cf:ProtectedInvariant; sh:node cf:TestingTextValueShape; sh:maxCount 1] ;
+   sh:property [sh:path cf:hasRelevanceEvidence; sh:class cf:RelevanceEvidence; sh:node cf:RelevanceEvidenceShape] ;
+   sh:or (
+     [sh:property [sh:path (cf:hasRelevanceStatus rdf:value); sh:hasValue cf:ACTIVE];
+      sh:property [sh:path cf:hasProtectedAuthority; sh:minCount 1];
+      sh:property [sh:path cf:hasProtectedInvariant; sh:minCount 1]]
+     [sh:property [sh:path (cf:hasRelevanceStatus rdf:value); sh:in (cf:DUPLICATE cf:ORPHAN cf:FOSSIL cf:REVIEW_REQUIRED)];
+      sh:property [sh:path cf:hasRelevanceEvidence; sh:minCount 1]]
+   ) ;
+   skos:prefLabel "test case instance shape" ; skos:definition "Fails closed on missing identity, invalid tier/status, missing active authority or non-active evidence." .
+ cf:TestingTextValueShape a sh:NodeShape, cf:Shape ;
+   sh:targetClass cf:TestIdentity, cf:TestFamily, cf:SourceFile, cf:ExecutionCharacteristics, cf:ProtectedAuthority, cf:ProtectedInvariant, cf:EvidenceKind, cf:EvidenceDetail ;
+   sh:property [sh:path rdf:value; sh:datatype xsd:string; sh:minLength 1; sh:minCount 1; sh:maxCount 1] ;
+   skos:prefLabel "testing text value shape" ; skos:definition "Requires one nonempty string value." .
+ cf:TestingTierValueShape a sh:NodeShape, cf:Shape ; sh:targetClass cf:VerificationTier ;
+   sh:property [sh:path rdf:value; sh:in (cf:FAST cf:FULL cf:RELEASE); sh:minCount 1; sh:maxCount 1] ;
+   skos:prefLabel "testing tier value shape" ; skos:definition "Rejects unknown execution tiers." .
+ cf:TestingStatusValueShape a sh:NodeShape, cf:Shape ; sh:targetClass cf:RelevanceStatus ;
+   sh:property [sh:path rdf:value; sh:in (cf:ACTIVE cf:DUPLICATE cf:ORPHAN cf:FOSSIL cf:REVIEW_REQUIRED); sh:minCount 1; sh:maxCount 1] ;
+   skos:prefLabel "testing status value shape" ; skos:definition "Rejects unknown relevance states." .
+ cf:RelevanceEvidenceShape a sh:NodeShape, cf:Shape ; sh:targetClass cf:RelevanceEvidence ;
+   sh:property [sh:path cf:hasEvidenceKind; sh:class cf:EvidenceKind; sh:node cf:TestingTextValueShape; sh:minCount 1; sh:maxCount 1] ;
+   sh:property [sh:path cf:hasEvidenceDetail; sh:class cf:EvidenceDetail; sh:node cf:TestingTextValueShape; sh:minCount 1; sh:maxCount 1] ;
+   skos:prefLabel "relevance evidence shape" ; skos:definition "Requires both independent signal kind and auditable detail." .
+}
+
+<urn:cf:documentation:cf_concept_testing> {
+  cf:TestCaseConceptShape skos:definition "Test Case Concept Shape: sh:NodeShape resource in the cf_concept_testing semantic contract." ; skos:scopeNote "Use TestCaseConceptShape in the cf_concept_testing contract as sh:NodeShape; its identity is stable independently of a running installation." ; skos:example "cf:TestCaseConceptShape a sh:NodeShape ." .
+  cf:TestCaseInstanceShape skos:definition "Test Case Instance Shape: sh:NodeShape resource in the cf_concept_testing semantic contract." ; skos:scopeNote "Use TestCaseInstanceShape in the cf_concept_testing contract as sh:NodeShape; its identity is stable independently of a running installation." ; skos:example "cf:TestCaseInstanceShape a sh:NodeShape ." .
+  cf:TestingTextValueShape skos:definition "Testing Text Value Shape: sh:NodeShape resource in the cf_concept_testing semantic contract." ; skos:scopeNote "Use TestingTextValueShape in the cf_concept_testing contract as sh:NodeShape; its identity is stable independently of a running installation." ; skos:example "cf:TestingTextValueShape a sh:NodeShape ." .
+  cf:TestingTierValueShape skos:definition "Testing Tier Value Shape: sh:NodeShape resource in the cf_concept_testing semantic contract." ; skos:scopeNote "Use TestingTierValueShape in the cf_concept_testing contract as sh:NodeShape; its identity is stable independently of a running installation." ; skos:example "cf:TestingTierValueShape a sh:NodeShape ." .
+  cf:TestingStatusValueShape skos:definition "Testing Status Value Shape: sh:NodeShape resource in the cf_concept_testing semantic contract." ; skos:scopeNote "Use TestingStatusValueShape in the cf_concept_testing contract as sh:NodeShape; its identity is stable independently of a running installation." ; skos:example "cf:TestingStatusValueShape a sh:NodeShape ." .
+  cf:RelevanceEvidenceShape skos:definition "Relevance Evidence Shape: sh:NodeShape resource in the cf_concept_testing semantic contract." ; skos:scopeNote "Use RelevanceEvidenceShape in the cf_concept_testing contract as sh:NodeShape; its identity is stable independently of a running installation." ; skos:example "cf:RelevanceEvidenceShape a sh:NodeShape ." .
+}

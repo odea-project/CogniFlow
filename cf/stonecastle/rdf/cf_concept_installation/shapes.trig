@@ -1,0 +1,137 @@
+@prefix cf: <https://cogniflow.odea-project.org/cf#> .
+@prefix profile: <urn:cf:profile:> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+profile:InstallationProfileShapes {
+  profile:InstallationProfileConceptShape a sh:NodeShape, cf:Shape, cf:ConceptShape ;
+    sh:targetNode profile:InstallationProfile ;
+    sh:property [ sh:path rdf:type ; sh:hasValue owl:Class ] ;
+    sh:property [ sh:path rdf:type ; sh:hasValue cf:Concept ] ;
+    sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ] ;
+    sh:property [ sh:path skos:definition ; sh:minCount 1 ] ;
+    sh:property [ sh:path skos:scopeNote ; sh:minCount 1 ] ;
+    sh:property [ sh:path skos:example ; sh:minCount 1 ] ;
+    skos:prefLabel "installation profile concept shape" ;
+    skos:definition "Validates the vocabulary-level definition of the installation-profile concept." ;
+    skos:scopeNote "Use this shape to check that InstallationProfile is the documented concept of this domain." ;
+    skos:example "InstallationProfile is typed as both owl:Class and cf:Concept and carries SKOS documentation." .
+
+  profile:InstallationProfileInstanceShape a sh:NodeShape, cf:Shape, cf:InstanceShape ;
+    sh:targetClass profile:InstallationProfile ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:path skos:prefLabel ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path skos:definition ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path skos:scopeNote ; sh:datatype xsd:string ; sh:minLength 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path skos:example ; sh:datatype xsd:string ; sh:minLength 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path profile:hasProfileIdentifier ; sh:class profile:ProfileIdentifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:node [ sh:property [ sh:path rdf:value ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ;
+    sh:property [ sh:path profile:hasProfileVersion ; sh:class profile:ProfileVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:node [ sh:property [ sh:path rdf:value ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ;
+    sh:property [ sh:path profile:hasCapabilityRequest ; sh:class profile:CapabilityRequest ; sh:minCount 1 ; sh:node [ sh:property [ sh:path rdf:value ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ;
+    sh:property [ sh:path profile:hasPostInstallVerificationCapability ; sh:class profile:PostInstallVerificationCapability ; sh:maxCount 1 ; sh:node [ sh:property [ sh:path rdf:value ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] ] ] ;
+    skos:prefLabel "installation profile instance shape" ;
+    skos:definition "Validates concrete installation profiles expressed through typed attributes and canonical relations." ;
+    skos:scopeNote "Use this shape for locally indexed bootstrap profile documents before provider discovery." ;
+    skos:example "A valid minimal profile has one identifier, one version, and capability-request attributes." .
+
+  profile:ProfileCatalogConceptShape a sh:NodeShape, cf:Shape, cf:ConceptShape ;
+    sh:targetNode profile:ProfileCatalog ;
+    sh:property [ sh:path rdf:type ; sh:hasValue owl:Class ] ;
+    sh:property [ sh:path rdf:type ; sh:hasValue cf:Concept ] ;
+    sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ] ;
+    sh:property [ sh:path skos:definition ; sh:minCount 1 ] ;
+    sh:property [ sh:path skos:scopeNote ; sh:minCount 1 ] ;
+    sh:property [ sh:path skos:example ; sh:minCount 1 ] ;
+    skos:prefLabel "profile catalog concept shape" ;
+    skos:definition "Validates the vocabulary-level definition of a profile catalog." ;
+    skos:scopeNote "Use this shape for the catalog concept, separately from concrete catalog instances." ;
+    skos:example "ProfileCatalog is a documented owl:Class and cf:Concept." .
+
+  profile:ProfileCatalogShape a sh:NodeShape, cf:Shape, cf:InstanceShape ;
+    sh:targetClass profile:ProfileCatalog ;
+    sh:property [ sh:path profile:hasProfileEntry ; sh:class profile:ProfileCatalogEntry ; sh:minCount 1 ] ;
+    skos:prefLabel "profile catalog shape" ;
+    skos:definition "Validates that a semantic profile catalog contains typed profile entries." ;
+    skos:scopeNote "Use this shape when a profile catalog is represented in RDF in addition to the bootstrap JSON index." ;
+    skos:example "A valid catalog has at least one ProfileCatalogEntry attribute." .
+}
+
+<urn:cf:installation:PlanShapes> {
+  <urn:cf:installation:PlanConceptShape> a sh:NodeShape, cf:Shape, cf:ConceptShape ;
+    sh:targetNode <urn:cf:installation:InstallationPlan> ;
+    sh:property [ sh:path rdf:type ; sh:hasValue owl:Class ] ;
+    sh:property [ sh:path rdf:type ; sh:hasValue cf:Concept ] ;
+    skos:prefLabel "installation plan concept shape" ;
+    skos:definition "Validates the installation plan class as a Cogniflow concept." ;
+    skos:scopeNote "Apply this shape to the vocabulary definition." ;
+    skos:example "The plan concept is an OWL class and a Cogniflow concept." .
+
+  <urn:cf:installation:PlanInstanceShape> a sh:NodeShape, cf:Shape, cf:InstanceShape ;
+    sh:targetClass <urn:cf:installation:InstallationPlan> ;
+    sh:property [
+      sh:path <urn:cf:installation:hasPlannedProfile> ;
+      sh:class <urn:cf:installation:PlannedProfile> ; sh:minCount 1 ; sh:maxCount 1 ;
+      sh:node [ sh:property [
+        sh:path rdf:value ; sh:class profile:InstallationProfile ; sh:nodeKind sh:IRI ;
+        sh:minCount 1 ; sh:maxCount 1
+      ] ]
+    ] ;
+    sh:property [
+      sh:path <urn:cf:installation:hasPlanDigest> ;
+      sh:class <urn:cf:installation:PlanDigest> ; sh:minCount 1 ; sh:maxCount 1 ;
+      sh:node [ sh:property [
+        sh:path rdf:value ; sh:datatype xsd:string ;
+        sh:pattern "^[0-9a-f]{64}$" ; sh:minCount 1 ; sh:maxCount 1
+      ] ]
+    ] ;
+    skos:prefLabel "installation plan instance shape" ;
+    skos:definition "Requires one installation profile and one canonical plan digest." ;
+    skos:scopeNote "Validates a semantic descriptor of the existing bootstrap plan." ;
+    skos:example "A plan descriptor identifies its profile and its exact canonical JSON bytes." .
+}
+
+<urn:cf:installation:BootstrapProcessShapes> {
+  <urn:cf:installation:BootstrapProcessConceptShape> a sh:NodeShape, cf:Shape, cf:ConceptShape ;
+    sh:targetNode <urn:cf:installation:BootstrapProcess> ;
+    sh:property [ sh:path rdf:type ; sh:hasValue owl:Class ] ;
+    sh:property [ sh:path rdf:type ; sh:hasValue cf:Concept ] ;
+    skos:prefLabel "bootstrap process concept shape" ;
+    skos:definition "Checks the class used to describe bootstrap subprocesses." ;
+    skos:scopeNote "Apply to the vocabulary definition." ;
+    skos:example "BootstrapProcess is both an OWL class and a Cogniflow concept." .
+
+  <urn:cf:installation:BootstrapProcessInstanceShape> a sh:NodeShape, cf:Shape, cf:InstanceShape ;
+    sh:targetClass <urn:cf:installation:BootstrapProcess> ;
+    sh:nodeKind sh:IRI ;
+    skos:prefLabel "bootstrap process instance shape" ;
+    skos:definition "Requires a console command, protocol and method for each bootstrap subprocess." ;
+    skos:scopeNote "Apply to executable process declarations." ;
+    skos:example "A planning process declares its script, protocol version and request method." ;
+    sh:property [
+      sh:path <urn:cf:installation:hasProcessCommand> ; sh:class <urn:cf:installation:ProcessCommand> ;
+      sh:minCount 1 ; sh:maxCount 1 ;
+      sh:node [ sh:property [
+        sh:path rdf:value ; sh:datatype xsd:string ; sh:pattern "^[a-z][a-z0-9-]*$" ;
+        sh:minCount 1 ; sh:maxCount 1
+      ] ]
+    ] ;
+    sh:property [
+      sh:path <urn:cf:installation:hasProcessProtocol> ; sh:class <urn:cf:installation:ProcessProtocol> ;
+      sh:minCount 1 ; sh:maxCount 1 ;
+      sh:node [ sh:property [
+        sh:path rdf:value ; sh:datatype xsd:string ; sh:pattern "^cf[.]bootstrap[.][a-z][a-z-]*[.]v[1-9][0-9]*$" ;
+        sh:minCount 1 ; sh:maxCount 1
+      ] ]
+    ] ;
+    sh:property [
+      sh:path <urn:cf:installation:hasProcessMethod> ; sh:class <urn:cf:installation:ProcessMethod> ;
+      sh:minCount 1 ; sh:maxCount 1 ;
+      sh:node [ sh:property [
+        sh:path rdf:value ; sh:datatype xsd:string ; sh:pattern "^[a-z][a-z-]*/[a-z][a-z-]*$" ;
+        sh:minCount 1 ; sh:maxCount 1
+      ] ]
+    ] .
+}
